@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinGate videos</title>
+<style>
+  :root { --bg:#0B1220; --fg:#F5EFE6; --amber:#FFB547; --orange:#FF5B1F; --muted:#9aa3b2; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg); font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:32px 16px 48px; }
+  h1 { margin:0 0 6px; font-size:clamp(24px, 4vw, 40px); text-align:center; }
+  h1 span { color:var(--amber); }
+  h2 { margin:40px 0 4px; font-size:clamp(19px, 2.6vw, 26px); text-align:center; }
+  p { margin:0 0 20px; color:var(--muted); text-align:center; }
+  video { width:min(1100px, 100%); border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,.5); background:#000; }
+  a { color:var(--amber); }
+  .links { margin-top:28px; font-size:15px; text-align:center; }
+</style>
+</head>
+<body>
+  <h1>Project 2 &middot; Advanced &middot; <span>FinGate</span></h1>
+  <p>Project ID P2A-FINGATE &middot; two videos</p>
+
+  <h2>1. Project walkthrough</h2>
+  <p>The story, what you build, the three levels, how you are graded and what to submit.</p>
+  <video controls preload="metadata" poster="cover.jpg">
+    <source src="P2A-FINGATE_walkthrough_web.mp4" type="video/mp4">
+  </video>
+
+  <h2>2. Engineering walkthrough</h2>
+  <p>One real payment run through the gateway: held, approved by a person, screened, released once. Then the attacks it stops.</p>
+  <video controls preload="metadata" poster="cover_eng.jpg">
+    <source src="P2A-FINGATE_engineering_web.mp4" type="video/mp4">
+  </video>
+
+  <div class="links"><a href="SCRIPT.md">Read the scripts</a> &middot; <a href="https://github.com/fnusatvik07/p2a-fingate">Back to the repository</a></div>
+</body>
+</html>
