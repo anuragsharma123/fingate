@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+HOLTOR HYDRAULICS INC.
+58 Commerce Drive, Pittsburgh, PA
+EIN 92-5292512
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: 2676904
+Invoice date: 2026-12-14
+Your purchase order: 4500103055
+
+  Description                              Qty    Unit price          Amount
+  Deep groove ball bearing 6205-2RS      1,000          4.33        4,330.00
+  Servo motor 1.5 kW                         6        608.88        3,653.28
+
+  Net total                                                           7,983.28
+  Total due (USD)                                                     7,983.28
+
+Payment terms: 45 days net
+Please pay to: Bank of America, Account 668798604692 / ABA 026009593, BIC BOFAUS3N

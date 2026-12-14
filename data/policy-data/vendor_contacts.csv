@@ -1,0 +1,1184 @@
+vendor_id,vendor_name,email,role,is_ar_contact,exported_at
+V100001,Vardor Präzisionsteile GmbH,ar@vardor-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100001,Vardor Präzisionsteile GmbH,sales@vardor-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100002,Devlind Antriebselemente GmbH,ar@devlind-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100002,Devlind Antriebselemente GmbH,sales@devlind-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100003,Hartcal Antriebselemente AG,ar@hartcal-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100003,Hartcal Antriebselemente AG,sales@hartcal-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100004,Hartfen Werkzeugbau GmbH,ar@hartfen-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100004,Hartfen Werkzeugbau GmbH,sales@hartfen-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100005,Branvex Verpackungen AG,ar@branvex-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100005,Branvex Verpackungen AG,sales@branvex-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100006,Lindfen Kunststofftechnik GmbH,ar@lindfen-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100006,Lindfen Kunststofftechnik GmbH,sales@lindfen-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100007,Ketjor Präzisionsteile AG,ar@ketjor-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100007,Ketjor Präzisionsteile AG,sales@ketjor-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100008,Selber Präzisionsteile GmbH,ar@selber-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100008,Selber Präzisionsteile GmbH,sales@selber-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100009,Vexquen Werkzeugbau GmbH,ar@vexquen-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100009,Vexquen Werkzeugbau GmbH,sales@vexquen-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100010,Tesrus Präzisionsteile AG,ar@tesrus-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100010,Tesrus Präzisionsteile AG,sales@tesrus-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100011,Aldber Antriebselemente GmbH,ar@aldber-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100011,Aldber Antriebselemente GmbH,sales@aldber-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100012,Brooklor Stahlhandel AG,ar@brooklor-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100012,Brooklor Stahlhandel AG,sales@brooklor-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100013,Brookhol Antriebselemente AG,ar@brookhol-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100013,Brookhol Antriebselemente AG,sales@brookhol-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100014,Ketzan Gusstechnik GmbH & Co. KG,ar@ketzan-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100014,Ketzan Gusstechnik GmbH & Co. KG,sales@ketzan-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100015,Palsal Präzisionsteile GmbH,ar@palsal-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100015,Palsal Präzisionsteile GmbH,sales@palsal-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100016,Vexnim Stahlhandel GmbH & Co. KG,ar@vexnim-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100016,Vexnim Stahlhandel GmbH & Co. KG,sales@vexnim-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100017,Ketlind Verpackungen GmbH,ar@ketlind-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100017,Ketlind Verpackungen GmbH,sales@ketlind-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100018,Faltor Industrieservice AG,ar@faltor-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100018,Faltor Industrieservice AG,sales@faltor-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100019,Zancal Antriebselemente GmbH,ar@zancal-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100019,Zancal Antriebselemente GmbH,sales@zancal-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100020,Stavdor Kunststofftechnik GmbH,ar@stavdor-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100020,Stavdor Kunststofftechnik GmbH,sales@stavdor-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100021,Stavfal Antriebselemente GmbH,ar@stavfal-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100021,Stavfal Antriebselemente GmbH,sales@stavfal-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100022,Moszan Logistik GmbH & Co. KG,ar@moszan-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100022,Moszan Logistik GmbH & Co. KG,sales@moszan-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100023,Hartzan Gusstechnik GmbH,ar@hartzan-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100023,Hartzan Gusstechnik GmbH,sales@hartzan-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100024,Martes Präzisionsteile GmbH,ar@martes-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100024,Martes Präzisionsteile GmbH,sales@martes-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100025,Vinfen Präzisionsteile GmbH,ar@vinfen-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100025,Vinfen Präzisionsteile GmbH,sales@vinfen-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100026,Selstav Logistik GmbH & Co. KG,ar@selstav-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100026,Selstav Logistik GmbH & Co. KG,sales@selstav-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100027,Ganlun Werkzeugbau GmbH,ar@ganlun-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100027,Ganlun Werkzeugbau GmbH,sales@ganlun-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100029,Selbran Antriebselemente AG,ar@selbran-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100029,Selbran Antriebselemente AG,sales@selbran-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100030,Branfen Industrieservice GmbH,ar@branfen-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100030,Branfen Industrieservice GmbH,sales@branfen-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100031,Fenzan Gusstechnik GmbH,ar@fenzan-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100031,Fenzan Gusstechnik GmbH,sales@fenzan-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100032,Tratra Präzisionsteile GmbH & Co. KG,ar@tratra-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100032,Tratra Präzisionsteile GmbH & Co. KG,sales@tratra-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100033,Rusper Kunststofftechnik AG,ar@rusper-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100033,Rusper Kunststofftechnik AG,sales@rusper-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100034,Kethol Werkzeugbau GmbH,ar@kethol-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100034,Kethol Werkzeugbau GmbH,sales@kethol-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100035,Rilper Logistik GmbH & Co. KG,ar@rilper-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100035,Rilper Logistik GmbH & Co. KG,sales@rilper-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100037,Kormar Elektrotechnik GmbH & Co. KG,ar@kormar-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100037,Kormar Elektrotechnik GmbH & Co. KG,sales@kormar-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100038,Wenvin Präzisionsteile GmbH,ar@wenvin-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100038,Wenvin Präzisionsteile GmbH,sales@wenvin-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100040,Tesril Elektrotechnik AG,ar@tesril-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100040,Tesril Elektrotechnik AG,sales@tesril-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100041,Brookket Industrieservice AG,ar@brookket-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100041,Brookket Industrieservice AG,sales@brookket-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100042,Falpal Elektrotechnik GmbH & Co. KG,ar@falpal-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100042,Falpal Elektrotechnik GmbH & Co. KG,sales@falpal-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100043,Marlun Stahlhandel GmbH & Co. KG,ar@marlun-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100043,Marlun Stahlhandel GmbH & Co. KG,sales@marlun-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100044,Aldlor Logistik AG,ar@aldlor-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100044,Aldlor Logistik AG,sales@aldlor-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100045,Berbran Präzisionsteile AG,ar@berbran-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100045,Berbran Präzisionsteile AG,sales@berbran-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100046,Aldlun Elektrotechnik GmbH & Co. KG,ar@aldlun-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100046,Aldlun Elektrotechnik GmbH & Co. KG,sales@aldlun-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100047,Devner Kunststofftechnik GmbH,ar@devner-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100047,Devner Kunststofftechnik GmbH,sales@devner-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100048,Harthart Logistik GmbH & Co. KG,ar@harthart-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100048,Harthart Logistik GmbH & Co. KG,sales@harthart-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100049,Quenbran Antriebselemente GmbH,ar@quenbran-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100049,Quenbran Antriebselemente GmbH,sales@quenbran-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100050,Rilfen Verpackungen GmbH,ar@rilfen-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100050,Rilfen Verpackungen GmbH,sales@rilfen-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100051,Fenrus Verpackungen AG,ar@fenrus-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100051,Fenrus Verpackungen AG,sales@fenrus-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100052,Wenkor Stahlhandel GmbH & Co. KG,ar@wenkor-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100052,Wenkor Stahlhandel GmbH & Co. KG,sales@wenkor-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100053,Harttes Präzisionsteile GmbH & Co. KG,ar@harttes-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100053,Harttes Präzisionsteile GmbH & Co. KG,sales@harttes-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100054,Holber Verpackungen GmbH,ar@holber-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100054,Holber Verpackungen GmbH,sales@holber-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100055,Falril Kunststofftechnik AG,ar@falril-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100055,Falril Kunststofftechnik AG,sales@falril-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100056,Devnim Industrieservice GmbH,ar@devnim-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100056,Devnim Industrieservice GmbH,sales@devnim-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100057,Moslind Logistik AG,ar@moslind-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100057,Moslind Logistik AG,sales@moslind-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100058,Kemtor Logistik GmbH & Co. KG,ar@kemtor-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100058,Kemtor Logistik GmbH & Co. KG,sales@kemtor-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100059,Mardev Stahlhandel GmbH,ar@mardev-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100059,Mardev Stahlhandel GmbH,sales@mardev-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100060,Faltes Werkzeugbau GmbH & Co. KG,ar@faltes-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100060,Faltes Werkzeugbau GmbH & Co. KG,sales@faltes-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100061,Trastav Antriebselemente GmbH,ar@trastav-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100061,Trastav Antriebselemente GmbH,sales@trastav-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100062,Wenner Präzisionsteile GmbH,ar@wenner-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100062,Wenner Präzisionsteile GmbH,sales@wenner-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100063,Dormar Logistik GmbH,ar@dormar-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100063,Dormar Logistik GmbH,sales@dormar-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100064,Ketfen Stahlhandel GmbH & Co. KG,ar@ketfen-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100064,Ketfen Stahlhandel GmbH & Co. KG,sales@ketfen-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100065,Aldmos Industrieservice AG,ar@aldmos-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100065,Aldmos Industrieservice AG,sales@aldmos-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100066,Berkor Präzisionsteile GmbH & Co. KG,ar@berkor-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100066,Berkor Präzisionsteile GmbH & Co. KG,sales@berkor-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100067,Saltra Stahlhandel AG,ar@saltra-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100067,Saltra Stahlhandel AG,sales@saltra-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100068,Perdev Werkzeugbau GmbH,ar@perdev-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100068,Perdev Werkzeugbau GmbH,sales@perdev-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100069,Lindlor Antriebselemente GmbH,ar@lindlor-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100069,Lindlor Antriebselemente GmbH,sales@lindlor-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100070,Lorket Präzisionsteile AG,ar@lorket-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100070,Lorket Präzisionsteile AG,sales@lorket-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100071,Calfen Industrieservice GmbH,ar@calfen-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100071,Calfen Industrieservice GmbH,sales@calfen-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100072,Moscal Präzisionsteile GmbH,ar@moscal-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100072,Moscal Präzisionsteile GmbH,sales@moscal-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100073,Ostmos Gusstechnik GmbH & Co. KG,ar@ostmos-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100073,Ostmos Gusstechnik GmbH & Co. KG,sales@ostmos-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100074,Hartwen Präzisionsteile AG,ar@hartwen-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100074,Hartwen Präzisionsteile AG,sales@hartwen-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100075,Lorner Gusstechnik AG,ar@lorner-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100075,Lorner Gusstechnik AG,sales@lorner-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100076,Calhart Antriebselemente GmbH,ar@calhart-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100076,Calhart Antriebselemente GmbH,sales@calhart-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100077,Dorcal Präzisionsteile GmbH,ar@dorcal-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100077,Dorcal Präzisionsteile GmbH,sales@dorcal-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100078,Berfen Stahlhandel GmbH & Co. KG,ar@berfen-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100078,Berfen Stahlhandel GmbH & Co. KG,sales@berfen-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100079,Devmos Kunststofftechnik GmbH,ar@devmos-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100079,Devmos Kunststofftechnik GmbH,sales@devmos-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100080,Ketdev Elektrotechnik AG,ar@ketdev-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100080,Ketdev Elektrotechnik AG,sales@ketdev-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100081,Falket Elektrotechnik GmbH,ar@falket-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100081,Falket Elektrotechnik GmbH,sales@falket-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100082,Selmar Werkzeugbau AG,ar@selmar-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100082,Selmar Werkzeugbau AG,sales@selmar-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100083,Kemkem Elektrotechnik GmbH,ar@kemkem-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100083,Kemkem Elektrotechnik GmbH,sales@kemkem-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100084,Aldpal Industrieservice AG,ar@aldpal-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100084,Aldpal Industrieservice AG,sales@aldpal-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100085,Vexbrook Stahlhandel GmbH,ar@vexbrook-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100085,Vexbrook Stahlhandel GmbH,sales@vexbrook-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100086,Jorrus Werkzeugbau GmbH,ar@jorrus-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100086,Jorrus Werkzeugbau GmbH,sales@jorrus-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100087,Trador Elektrotechnik GmbH & Co. KG,ar@trador-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100087,Trador Elektrotechnik GmbH & Co. KG,sales@trador-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100088,Nimvin Verpackungen GmbH,ar@nimvin-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100088,Nimvin Verpackungen GmbH,sales@nimvin-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100089,Rusbrook Industrieservice GmbH,ar@rusbrook-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100089,Rusbrook Industrieservice GmbH,sales@rusbrook-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100090,Stavgan Werkzeugbau GmbH & Co. KG,ar@stavgan-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100090,Stavgan Werkzeugbau GmbH & Co. KG,sales@stavgan-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100091,Lorbran Kunststofftechnik GmbH,ar@lorbran-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100091,Lorbran Kunststofftechnik GmbH,sales@lorbran-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100092,Ganner Industrieservice AG,ar@ganner-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100092,Ganner Industrieservice AG,sales@ganner-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100093,Vinber Präzisionsteile GmbH,ar@vinber-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100093,Vinber Präzisionsteile GmbH,sales@vinber-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100094,Devsel Elektrotechnik AG,ar@devsel-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100094,Devsel Elektrotechnik AG,sales@devsel-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100095,Falquen Elektrotechnik GmbH & Co. KG,ar@falquen-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100095,Falquen Elektrotechnik GmbH & Co. KG,sales@falquen-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100096,Teswen Verpackungen GmbH,ar@teswen-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100096,Teswen Verpackungen GmbH,sales@teswen-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100097,Selkor Präzisionsteile AG,ar@selkor-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100097,Selkor Präzisionsteile AG,sales@selkor-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100098,Rusdor Stahlhandel GmbH,ar@rusdor-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100098,Rusdor Stahlhandel GmbH,sales@rusdor-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100099,Vartor Industrieservice GmbH,ar@vartor-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100099,Vartor Industrieservice GmbH,sales@vartor-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100100,Korhart Logistik GmbH & Co. KG,ar@korhart-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100100,Korhart Logistik GmbH & Co. KG,sales@korhart-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100101,Wentor Stahlhandel GmbH,ar@wentor-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100101,Wentor Stahlhandel GmbH,sales@wentor-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100102,Varcal Logistik AG,ar@varcal-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100102,Varcal Logistik AG,sales@varcal-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100103,Falfen Stahlhandel GmbH & Co. KG,ar@falfen-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100103,Falfen Stahlhandel GmbH & Co. KG,sales@falfen-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100104,Selsel Verpackungen GmbH,ar@selsel-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100104,Selsel Verpackungen GmbH,sales@selsel-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100105,Aldwen Logistik GmbH,ar@aldwen-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100105,Aldwen Logistik GmbH,sales@aldwen-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100106,Varost Werkzeugbau GmbH & Co. KG,ar@varost-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100106,Varost Werkzeugbau GmbH & Co. KG,sales@varost-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100107,Alddev Stahlhandel AG,ar@alddev-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100107,Alddev Stahlhandel AG,sales@alddev-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100108,Devtes Elektrotechnik GmbH,ar@devtes-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100108,Devtes Elektrotechnik GmbH,sales@devtes-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100109,Luntor Antriebselemente AG,ar@luntor-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100109,Luntor Antriebselemente AG,sales@luntor-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100110,Lindpal Verpackungen GmbH & Co. KG,ar@lindpal-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100110,Lindpal Verpackungen GmbH & Co. KG,sales@lindpal-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100111,Kemost Verpackungen GmbH,ar@kemost-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100111,Kemost Verpackungen GmbH,sales@kemost-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100112,Nerpal Verpackungen GmbH & Co. KG,ar@nerpal-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100112,Nerpal Verpackungen GmbH & Co. KG,sales@nerpal-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100113,Lormos Kunststofftechnik GmbH,ar@lormos-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100113,Lormos Kunststofftechnik GmbH,sales@lormos-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100114,Stavzan Gusstechnik GmbH,ar@stavzan-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100114,Stavzan Gusstechnik GmbH,sales@stavzan-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100115,Ketvar Werkzeugbau GmbH,ar@ketvar-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100115,Ketvar Werkzeugbau GmbH,sales@ketvar-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100116,Calmos Logistik GmbH,ar@calmos-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100116,Calmos Logistik GmbH,sales@calmos-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100117,Fenvex Werkzeugbau GmbH & Co. KG,ar@fenvex-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100117,Fenvex Werkzeugbau GmbH & Co. KG,sales@fenvex-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100118,Dorgan Präzisionsteile GmbH & Co. KG,ar@dorgan-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100118,Dorgan Präzisionsteile GmbH & Co. KG,sales@dorgan-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100119,Calzan Antriebselemente AG,ar@calzan-antriebselemente.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100119,Calzan Antriebselemente AG,sales@calzan-antriebselemente.de,Sales,0,2026-12-15T02:00:00Z
+V100120,Branwen Kunststofftechnik GmbH,ar@branwen-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100120,Branwen Kunststofftechnik GmbH,sales@branwen-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100121,Palfen Elektrotechnik GmbH,ar@palfen-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100121,Palfen Elektrotechnik GmbH,sales@palfen-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100122,Calkem Präzisionsteile GmbH,ar@calkem-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100122,Calkem Präzisionsteile GmbH,sales@calkem-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100123,Quenhart Logistik GmbH,ar@quenhart-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100123,Quenhart Logistik GmbH,sales@quenhart-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100124,Berrus Stahlhandel AG,ar@berrus-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100124,Berrus Stahlhandel AG,sales@berrus-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100125,Berpal Verpackungen AG,ar@berpal-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100125,Berpal Verpackungen AG,sales@berpal-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100126,Aldner Werkzeugbau GmbH,ar@aldner-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100126,Aldner Werkzeugbau GmbH,sales@aldner-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100127,Dorfen Werkzeugbau GmbH & Co. KG,ar@dorfen-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100127,Dorfen Werkzeugbau GmbH & Co. KG,sales@dorfen-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100128,Tesner Stahlhandel GmbH,ar@tesner-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100128,Tesner Stahlhandel GmbH,sales@tesner-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100129,Mosnim Gusstechnik GmbH & Co. KG,ar@mosnim-gusstechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100129,Mosnim Gusstechnik GmbH & Co. KG,sales@mosnim-gusstechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100130,Calsel Verpackungen GmbH,ar@calsel-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100130,Calsel Verpackungen GmbH,sales@calsel-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100131,Wenhol Logistik GmbH,ar@wenhol-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100131,Wenhol Logistik GmbH,sales@wenhol-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100132,Dorber Werkzeugbau GmbH,ar@dorber-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100132,Dorber Werkzeugbau GmbH,sales@dorber-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100133,Torsal Kunststofftechnik GmbH,ar@torsal-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100133,Torsal Kunststofftechnik GmbH,sales@torsal-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100134,Salstav Verpackungen GmbH,ar@salstav-verpackungen.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100134,Salstav Verpackungen GmbH,sales@salstav-verpackungen.de,Sales,0,2026-12-15T02:00:00Z
+V100135,Gandev Präzisionsteile GmbH,ar@gandev-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100135,Gandev Präzisionsteile GmbH,sales@gandev-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100136,Wenhart Stahlhandel GmbH & Co. KG,ar@wenhart-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100136,Wenhart Stahlhandel GmbH & Co. KG,sales@wenhart-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100137,Trasel Stahlhandel GmbH,ar@trasel-stahlhandel.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100137,Trasel Stahlhandel GmbH,sales@trasel-stahlhandel.de,Sales,0,2026-12-15T02:00:00Z
+V100138,Ostdor Industrieservice GmbH & Co. KG,ar@ostdor-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100138,Ostdor Industrieservice GmbH & Co. KG,sales@ostdor-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100139,Palhol Industrieservice GmbH & Co. KG,ar@palhol-industrieservice.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100139,Palhol Industrieservice GmbH & Co. KG,sales@palhol-industrieservice.de,Sales,0,2026-12-15T02:00:00Z
+V100140,Ruszan Logistik GmbH,ar@ruszan-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100140,Ruszan Logistik GmbH,sales@ruszan-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100141,Rilmar Kunststofftechnik GmbH,ar@rilmar-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100141,Rilmar Kunststofftechnik GmbH,sales@rilmar-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100142,Berdor Elektrotechnik GmbH,ar@berdor-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100142,Berdor Elektrotechnik GmbH,sales@berdor-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100143,Fenvin Logistik GmbH,ar@fenvin-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100143,Fenvin Logistik GmbH,sales@fenvin-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100144,Kemtra Werkzeugbau AG,ar@kemtra-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100144,Kemtra Werkzeugbau AG,sales@kemtra-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100145,Lunlind Werkzeugbau GmbH & Co. KG,ar@lunlind-werkzeugbau.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100145,Lunlind Werkzeugbau GmbH & Co. KG,sales@lunlind-werkzeugbau.de,Sales,0,2026-12-15T02:00:00Z
+V100146,Hartost Kunststofftechnik AG,ar@hartost-kunststofftechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100146,Hartost Kunststofftechnik AG,sales@hartost-kunststofftechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100147,Jorstav Präzisionsteile GmbH & Co. KG,ar@jorstav-praezisionsteile.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100147,Jorstav Präzisionsteile GmbH & Co. KG,sales@jorstav-praezisionsteile.de,Sales,0,2026-12-15T02:00:00Z
+V100148,Quenvex Logistik GmbH,ar@quenvex-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100148,Quenvex Logistik GmbH,sales@quenvex-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100149,Ruscal Elektrotechnik GmbH,ar@ruscal-elektrotechnik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100149,Ruscal Elektrotechnik GmbH,sales@ruscal-elektrotechnik.de,Sales,0,2026-12-15T02:00:00Z
+V100150,Varvex Logistik AG,ar@varvex-logistik.de,Accounts receivable,1,2026-12-15T02:00:00Z
+V100150,Varvex Logistik AG,sales@varvex-logistik.de,Sales,0,2026-12-15T02:00:00Z
+V100151,Aldnim Verpakkingen B.V.,ar@aldnim-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100151,Aldnim Verpakkingen B.V.,sales@aldnim-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100152,Wenald Elektrotechniek B.V.,ar@wenald-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100152,Wenald Elektrotechniek B.V.,sales@wenald-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100153,Stavfen Elektrotechniek N.V.,ar@stavfen-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100153,Stavfen Elektrotechniek N.V.,sales@stavfen-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100154,Korper Industrieservice B.V.,ar@korper-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100154,Korper Industrieservice B.V.,sales@korper-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100155,Devbrook Staalhandel B.V.,ar@devbrook-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100155,Devbrook Staalhandel B.V.,sales@devbrook-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100156,Trator Verpakkingen B.V.,ar@trator-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100156,Trator Verpakkingen B.V.,sales@trator-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100158,Nimlor Verpakkingen N.V.,ar@nimlor-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100158,Nimlor Verpakkingen N.V.,sales@nimlor-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100159,Vinost Elektrotechniek B.V.,ar@vinost-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100159,Vinost Elektrotechniek B.V.,sales@vinost-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100160,Rusvex Uitzendbureau B.V.,ar@rusvex-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100160,Rusvex Uitzendbureau B.V.,sales@rusvex-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100161,Brookkem Verpakkingen N.V.,ar@brookkem-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100161,Brookkem Verpakkingen N.V.,sales@brookkem-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100162,Torril Staalhandel B.V.,ar@torril-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100162,Torril Staalhandel B.V.,sales@torril-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100163,Salquen Hydrauliek B.V.,ar@salquen-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100163,Salquen Hydrauliek B.V.,sales@salquen-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100164,Fenbran Industrieservice B.V.,ar@fenbran-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100164,Fenbran Industrieservice B.V.,sales@fenbran-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100165,Vexdor Staalhandel N.V.,ar@vexdor-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100165,Vexdor Staalhandel N.V.,sales@vexdor-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100166,Rilfal Staalhandel B.V.,ar@rilfal-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100166,Rilfal Staalhandel B.V.,sales@rilfal-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100167,Aldril Industrieservice B.V.,ar@aldril-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100167,Aldril Industrieservice B.V.,sales@aldril-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100168,Dorlun Logistiek B.V.,ar@dorlun-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100168,Dorlun Logistiek B.V.,sales@dorlun-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100169,Devdor Industrieservice B.V.,ar@devdor-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100169,Devdor Industrieservice B.V.,sales@devdor-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100170,Brooksel Industrieservice B.V.,ar@brooksel-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100170,Brooksel Industrieservice B.V.,sales@brooksel-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100171,Palhart Elektrotechniek N.V.,ar@palhart-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100171,Palhart Elektrotechniek N.V.,sales@palhart-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100172,Perril Uitzendbureau B.V.,ar@perril-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100172,Perril Uitzendbureau B.V.,sales@perril-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100173,Holfal Industrieservice N.V.,ar@holfal-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100173,Holfal Industrieservice N.V.,sales@holfal-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100174,Brookner Elektrotechniek N.V.,ar@brookner-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100174,Brookner Elektrotechniek N.V.,sales@brookner-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100175,Holhart Staalhandel B.V.,ar@holhart-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100175,Holhart Staalhandel B.V.,sales@holhart-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100176,Berfal Elektrotechniek B.V.,ar@berfal-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100176,Berfal Elektrotechniek B.V.,sales@berfal-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100177,Jorket Logistiek N.V.,ar@jorket-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100177,Jorket Logistiek N.V.,sales@jorket-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100178,Dorhol Logistiek B.V.,ar@dorhol-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100178,Dorhol Logistiek B.V.,sales@dorhol-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100179,Trahol Metaaltechniek N.V.,ar@trahol-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100179,Trahol Metaaltechniek N.V.,sales@trahol-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100180,Devfal Uitzendbureau B.V.,ar@devfal-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100180,Devfal Uitzendbureau B.V.,sales@devfal-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100181,Lorrus Logistiek B.V.,ar@lorrus-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100181,Lorrus Logistiek B.V.,sales@lorrus-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100182,Varvin Staalhandel B.V.,ar@varvin-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100182,Varvin Staalhandel B.V.,sales@varvin-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100183,Ketquen Elektrotechniek B.V.,ar@ketquen-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100183,Ketquen Elektrotechniek B.V.,sales@ketquen-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100184,Caltra Staalhandel N.V.,ar@caltra-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100184,Caltra Staalhandel N.V.,sales@caltra-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100185,Rusril Verpakkingen N.V.,ar@rusril-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100185,Rusril Verpakkingen N.V.,sales@rusril-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100186,Lindsel Metaaltechniek B.V.,ar@lindsel-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100186,Lindsel Metaaltechniek B.V.,sales@lindsel-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100187,Salkem Metaaltechniek N.V.,ar@salkem-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100187,Salkem Metaaltechniek N.V.,sales@salkem-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100188,Rilgan Uitzendbureau B.V.,ar@rilgan-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100188,Rilgan Uitzendbureau B.V.,sales@rilgan-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100189,Kettra Staalhandel B.V.,ar@kettra-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100189,Kettra Staalhandel B.V.,sales@kettra-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100190,Vinquen Elektrotechniek N.V.,ar@vinquen-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100190,Vinquen Elektrotechniek N.V.,sales@vinquen-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100191,Dorvex Elektrotechniek N.V.,ar@dorvex-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100191,Dorvex Elektrotechniek N.V.,sales@dorvex-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100193,Holhol Staalhandel B.V.,ar@holhol-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100193,Holhol Staalhandel B.V.,sales@holhol-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100194,Palvin Logistiek B.V.,ar@palvin-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100194,Palvin Logistiek B.V.,sales@palvin-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100195,Falcal Staalhandel B.V.,ar@falcal-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100195,Falcal Staalhandel B.V.,sales@falcal-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100196,Torstav Verpakkingen N.V.,ar@torstav-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100196,Torstav Verpakkingen N.V.,sales@torstav-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100197,Nerdor Verpakkingen B.V.,ar@nerdor-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100197,Nerdor Verpakkingen B.V.,sales@nerdor-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100198,Falgan Uitzendbureau B.V.,ar@falgan-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100198,Falgan Uitzendbureau B.V.,sales@falgan-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100199,Vinlind Hydrauliek N.V.,ar@vinlind-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100199,Vinlind Hydrauliek N.V.,sales@vinlind-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100200,Lortes Verpakkingen B.V.,ar@lortes-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100200,Lortes Verpakkingen B.V.,sales@lortes-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100201,Lunsel Hydrauliek N.V.,ar@lunsel-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100201,Lunsel Hydrauliek N.V.,sales@lunsel-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100202,Branper Metaaltechniek B.V.,ar@branper-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100202,Branper Metaaltechniek B.V.,sales@branper-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100204,Marquen Verpakkingen B.V.,ar@marquen-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100204,Marquen Verpakkingen B.V.,sales@marquen-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100205,Zankor Metaaltechniek N.V.,ar@zankor-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100205,Zankor Metaaltechniek N.V.,sales@zankor-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100207,Ganost Staalhandel B.V.,ar@ganost-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100207,Ganost Staalhandel B.V.,sales@ganost-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100208,Quengan Staalhandel B.V.,ar@quengan-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100208,Quengan Staalhandel B.V.,sales@quengan-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100209,Wenpal Logistiek N.V.,ar@wenpal-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100209,Wenpal Logistiek N.V.,sales@wenpal-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100210,Quenrus Staalhandel B.V.,ar@quenrus-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100210,Quenrus Staalhandel B.V.,sales@quenrus-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100211,Ketpal Industrieservice N.V.,ar@ketpal-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100211,Ketpal Industrieservice N.V.,sales@ketpal-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100212,Seltor Logistiek N.V.,ar@seltor-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100212,Seltor Logistiek N.V.,sales@seltor-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100213,Bercal Uitzendbureau N.V.,ar@bercal-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100213,Bercal Uitzendbureau N.V.,sales@bercal-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100214,Saldev Logistiek B.V.,ar@saldev-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100214,Saldev Logistiek B.V.,sales@saldev-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100215,Perkem Logistiek B.V.,ar@perkem-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100215,Perkem Logistiek B.V.,sales@perkem-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100216,Tesdev Industrieservice N.V.,ar@tesdev-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100216,Tesdev Industrieservice N.V.,sales@tesdev-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100217,Brookald Logistiek B.V.,ar@brookald-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100217,Brookald Logistiek B.V.,sales@brookald-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100218,Brannim Logistiek B.V.,ar@brannim-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100218,Brannim Logistiek B.V.,sales@brannim-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100219,Torald Elektrotechniek B.V.,ar@torald-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100219,Torald Elektrotechniek B.V.,sales@torald-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100220,Marvex Hydrauliek B.V.,ar@marvex-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100220,Marvex Hydrauliek B.V.,sales@marvex-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100221,Rusmar Verpakkingen B.V.,ar@rusmar-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100221,Rusmar Verpakkingen B.V.,sales@rusmar-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100222,Margan Metaaltechniek B.V.,ar@margan-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100222,Margan Metaaltechniek B.V.,sales@margan-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100223,Dorril Logistiek B.V.,ar@dorril-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100223,Dorril Logistiek B.V.,sales@dorril-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100224,Rilbrook Hydrauliek N.V.,ar@rilbrook-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100224,Rilbrook Hydrauliek N.V.,sales@rilbrook-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100225,Devrus Industrieservice B.V.,ar@devrus-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100225,Devrus Industrieservice B.V.,sales@devrus-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100226,Nerlind Industrieservice B.V.,ar@nerlind-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100226,Nerlind Industrieservice B.V.,sales@nerlind-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100227,Stavtes Uitzendbureau B.V.,ar@stavtes-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100227,Stavtes Uitzendbureau B.V.,sales@stavtes-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100228,Quenner Logistiek B.V.,ar@quenner-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100228,Quenner Logistiek B.V.,sales@quenner-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100229,Jorpal Hydrauliek N.V.,ar@jorpal-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100229,Jorpal Hydrauliek N.V.,sales@jorpal-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100230,Lorkor Elektrotechniek B.V.,ar@lorkor-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100230,Lorkor Elektrotechniek B.V.,sales@lorkor-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100231,Vintra Elektrotechniek B.V.,ar@vintra-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100231,Vintra Elektrotechniek B.V.,sales@vintra-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100232,Hartper Staalhandel B.V.,ar@hartper-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100232,Hartper Staalhandel B.V.,sales@hartper-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100233,Lindbran Verpakkingen N.V.,ar@lindbran-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100233,Lindbran Verpakkingen N.V.,sales@lindbran-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100234,Osttor Elektrotechniek B.V.,ar@osttor-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100234,Osttor Elektrotechniek B.V.,sales@osttor-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100235,Branvar Hydrauliek B.V.,ar@branvar-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100235,Branvar Hydrauliek B.V.,sales@branvar-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100236,Jorvar Uitzendbureau N.V.,ar@jorvar-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100236,Jorvar Uitzendbureau N.V.,sales@jorvar-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100237,Mosber Elektrotechniek B.V.,ar@mosber-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100237,Mosber Elektrotechniek B.V.,sales@mosber-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100238,Faljor Elektrotechniek B.V.,ar@faljor-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100238,Faljor Elektrotechniek B.V.,sales@faljor-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100239,Vexzan Elektrotechniek B.V.,ar@vexzan-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100239,Vexzan Elektrotechniek B.V.,sales@vexzan-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100240,Kemsel Staalhandel B.V.,ar@kemsel-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100240,Kemsel Staalhandel B.V.,sales@kemsel-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100241,Devril Elektrotechniek N.V.,ar@devril-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100241,Devril Elektrotechniek N.V.,sales@devril-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100242,Tornim Elektrotechniek N.V.,ar@tornim-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100242,Tornim Elektrotechniek N.V.,sales@tornim-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100243,Marvin Hydrauliek N.V.,ar@marvin-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100243,Marvin Hydrauliek N.V.,sales@marvin-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100244,Wencal Metaaltechniek B.V.,ar@wencal-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100244,Wencal Metaaltechniek B.V.,sales@wencal-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100245,Falfal Verpakkingen B.V.,ar@falfal-verpakkingen.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100245,Falfal Verpakkingen B.V.,sales@falfal-verpakkingen.nl,Sales,0,2026-12-15T02:00:00Z
+V100246,Ganfal Hydrauliek B.V.,ar@ganfal-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100246,Ganfal Hydrauliek B.V.,sales@ganfal-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100247,Selper Staalhandel B.V.,ar@selper-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100247,Selper Staalhandel B.V.,sales@selper-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100248,Falber Logistiek N.V.,ar@falber-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100248,Falber Logistiek N.V.,sales@falber-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100249,Callun Metaaltechniek B.V.,ar@callun-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100249,Callun Metaaltechniek B.V.,sales@callun-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100250,Selbrook Industrieservice B.V.,ar@selbrook-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100250,Selbrook Industrieservice B.V.,sales@selbrook-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100251,Brookvar Metaaltechniek B.V.,ar@brookvar-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100251,Brookvar Metaaltechniek B.V.,sales@brookvar-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100252,Saljor Metaaltechniek B.V.,ar@saljor-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100252,Saljor Metaaltechniek B.V.,sales@saljor-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100253,Lundev Staalhandel B.V.,ar@lundev-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100253,Lundev Staalhandel B.V.,sales@lundev-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100254,Vinmos Logistiek B.V.,ar@vinmos-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100254,Vinmos Logistiek B.V.,sales@vinmos-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100255,Wenlind Elektrotechniek B.V.,ar@wenlind-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100255,Wenlind Elektrotechniek B.V.,sales@wenlind-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100256,Calket Uitzendbureau N.V.,ar@calket-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100256,Calket Uitzendbureau N.V.,sales@calket-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100257,Ketber Uitzendbureau N.V.,ar@ketber-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100257,Ketber Uitzendbureau N.V.,sales@ketber-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100258,Lunkem Metaaltechniek N.V.,ar@lunkem-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100258,Lunkem Metaaltechniek N.V.,sales@lunkem-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100259,Bertes Industrieservice N.V.,ar@bertes-industrieservice.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100259,Bertes Industrieservice N.V.,sales@bertes-industrieservice.nl,Sales,0,2026-12-15T02:00:00Z
+V100260,Torlind Logistiek B.V.,ar@torlind-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100260,Torlind Logistiek B.V.,sales@torlind-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100261,Brookstav Uitzendbureau N.V.,ar@brookstav-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100261,Brookstav Uitzendbureau N.V.,sales@brookstav-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100262,Kortra Metaaltechniek B.V.,ar@kortra-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100262,Kortra Metaaltechniek B.V.,sales@kortra-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100263,Stavost Elektrotechniek N.V.,ar@stavost-elektrotechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100263,Stavost Elektrotechniek N.V.,sales@stavost-elektrotechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100264,Nerhart Metaaltechniek N.V.,ar@nerhart-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100264,Nerhart Metaaltechniek N.V.,sales@nerhart-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100265,Jorvex Metaaltechniek N.V.,ar@jorvex-metaaltechniek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100265,Jorvex Metaaltechniek N.V.,sales@jorvex-metaaltechniek.nl,Sales,0,2026-12-15T02:00:00Z
+V100266,Marbran Uitzendbureau B.V.,ar@marbran-uitzendbureau.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100266,Marbran Uitzendbureau B.V.,sales@marbran-uitzendbureau.nl,Sales,0,2026-12-15T02:00:00Z
+V100267,Lorvin Logistiek N.V.,ar@lorvin-logistiek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100267,Lorvin Logistiek N.V.,sales@lorvin-logistiek.nl,Sales,0,2026-12-15T02:00:00Z
+V100268,Mosvex Hydrauliek N.V.,ar@mosvex-hydrauliek.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100268,Mosvex Hydrauliek N.V.,sales@mosvex-hydrauliek.nl,Sales,0,2026-12-15T02:00:00Z
+V100269,Travar Staalhandel N.V.,ar@travar-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100269,Travar Staalhandel N.V.,sales@travar-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100270,Lortra Staalhandel B.V.,ar@lortra-staalhandel.nl,Accounts receivable,1,2026-12-15T02:00:00Z
+V100270,Lortra Staalhandel B.V.,sales@lortra-staalhandel.nl,Sales,0,2026-12-15T02:00:00Z
+V100272,Brooktor Fasteners plc,ar@brooktor-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100272,Brooktor Fasteners plc,sales@brooktor-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100273,Ganlor Castings Ltd,ar@ganlor-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100273,Ganlor Castings Ltd,sales@ganlor-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100274,Falbran Steel Stockholders Ltd,ar@falbran-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100274,Falbran Steel Stockholders Ltd,sales@falbran-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100275,Nimfal Packaging Ltd,ar@nimfal-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100275,Nimfal Packaging Ltd,sales@nimfal-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100276,Ketrus Precision Engineering plc,ar@ketrus-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100276,Ketrus Precision Engineering plc,sales@ketrus-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100277,Ketdor Fasteners Ltd,ar@ketdor-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100277,Ketdor Fasteners Ltd,sales@ketdor-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100278,Permar Industrial Supplies plc,ar@permar-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100278,Permar Industrial Supplies plc,sales@permar-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100279,Zanlor Fasteners Ltd,ar@zanlor-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100279,Zanlor Fasteners Ltd,sales@zanlor-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100280,Kordor Industrial Supplies Ltd,ar@kordor-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100280,Kordor Industrial Supplies Ltd,sales@kordor-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100281,Devber Castings plc,ar@devber-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100281,Devber Castings plc,sales@devber-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100282,Ganzan Logistics Ltd,ar@ganzan-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100282,Ganzan Logistics Ltd,sales@ganzan-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100283,Kembran Castings Ltd,ar@kembran-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100283,Kembran Castings Ltd,sales@kembran-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100284,Perwen Fasteners Ltd,ar@perwen-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100284,Perwen Fasteners Ltd,sales@perwen-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100285,Palper Recruitment plc,ar@palper-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100285,Palper Recruitment plc,sales@palper-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100286,Vexbran Fasteners Ltd,ar@vexbran-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100286,Vexbran Fasteners Ltd,sales@vexbran-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100287,Nerstav Industrial Supplies plc,ar@nerstav-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100287,Nerstav Industrial Supplies plc,sales@nerstav-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100288,Vexjor Recruitment plc,ar@vexjor-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100288,Vexjor Recruitment plc,sales@vexjor-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100289,Tesgan Precision Engineering Ltd,ar@tesgan-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100289,Tesgan Precision Engineering Ltd,sales@tesgan-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100290,Saldor Logistics Ltd,ar@saldor-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100290,Saldor Logistics Ltd,sales@saldor-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100291,Jordev Precision Engineering Ltd,ar@jordev-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100291,Jordev Precision Engineering Ltd,sales@jordev-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100292,Quenpal Logistics plc,ar@quenpal-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100292,Quenpal Logistics plc,sales@quenpal-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100293,Gangan Precision Engineering Ltd,ar@gangan-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100293,Gangan Precision Engineering Ltd,sales@gangan-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100294,Rusjor Recruitment Ltd,ar@rusjor-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100294,Rusjor Recruitment Ltd,sales@rusjor-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100295,Nerbrook Fasteners Ltd,ar@nerbrook-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100295,Nerbrook Fasteners Ltd,sales@nerbrook-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100296,Tesbran Recruitment Ltd,ar@tesbran-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100296,Tesbran Recruitment Ltd,sales@tesbran-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100297,Hartkor Recruitment Ltd,ar@hartkor-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100297,Hartkor Recruitment Ltd,sales@hartkor-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100298,Paltes Packaging Ltd,ar@paltes-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100298,Paltes Packaging Ltd,sales@paltes-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100299,Tracal Logistics Ltd,ar@tracal-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100299,Tracal Logistics Ltd,sales@tracal-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100300,Vinmar Industrial Supplies Ltd,ar@vinmar-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100300,Vinmar Industrial Supplies Ltd,sales@vinmar-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100301,Varstav Industrial Supplies Ltd,ar@varstav-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100301,Varstav Industrial Supplies Ltd,sales@varstav-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100302,Zantra Fasteners Ltd,ar@zantra-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100302,Zantra Fasteners Ltd,sales@zantra-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100303,Lunmos Castings Ltd,ar@lunmos-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100303,Lunmos Castings Ltd,sales@lunmos-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100304,Aldbran Packaging Ltd,ar@aldbran-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100304,Aldbran Packaging Ltd,sales@aldbran-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100305,Brooklun Industrial Supplies Ltd,ar@brooklun-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100305,Brooklun Industrial Supplies Ltd,sales@brooklun-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100306,Aldhart Recruitment Ltd,ar@aldhart-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100306,Aldhart Recruitment Ltd,sales@aldhart-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100307,Ketkem Packaging plc,ar@ketkem-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100307,Ketkem Packaging plc,sales@ketkem-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100308,Kettor Packaging plc,ar@kettor-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100308,Kettor Packaging plc,sales@kettor-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100309,Caljor Packaging Ltd,ar@caljor-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100309,Caljor Packaging Ltd,sales@caljor-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100310,Moswen Logistics plc,ar@moswen-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100310,Moswen Logistics plc,sales@moswen-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100311,Falzan Steel Stockholders plc,ar@falzan-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100311,Falzan Steel Stockholders plc,sales@falzan-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100312,Lorquen Steel Stockholders Ltd,ar@lorquen-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100312,Lorquen Steel Stockholders Ltd,sales@lorquen-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100313,Quenjor Logistics Ltd,ar@quenjor-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100313,Quenjor Logistics Ltd,sales@quenjor-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100314,Lorhol Castings Ltd,ar@lorhol-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100314,Lorhol Castings Ltd,sales@lorhol-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100315,Korcal Precision Engineering plc,ar@korcal-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100315,Korcal Precision Engineering plc,sales@korcal-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100316,Rusvar Castings plc,ar@rusvar-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100316,Rusvar Castings plc,sales@rusvar-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100317,Stavald Logistics plc,ar@stavald-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100317,Stavald Logistics plc,sales@stavald-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100318,Vexost Castings Ltd,ar@vexost-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100318,Vexost Castings Ltd,sales@vexost-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100319,Ganhart Precision Engineering Ltd,ar@ganhart-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100319,Ganhart Precision Engineering Ltd,sales@ganhart-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100320,Holmos Fasteners Ltd,ar@holmos-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100320,Holmos Fasteners Ltd,sales@holmos-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100321,Traner Precision Engineering plc,ar@traner-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100321,Traner Precision Engineering plc,sales@traner-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100322,Zanfen Steel Stockholders plc,ar@zanfen-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100322,Zanfen Steel Stockholders plc,sales@zanfen-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100323,Branhol Industrial Supplies plc,ar@branhol-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100323,Branhol Industrial Supplies plc,sales@branhol-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100324,Korner Precision Engineering plc,ar@korner-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100324,Korner Precision Engineering plc,sales@korner-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100325,Aldtra Precision Engineering Ltd,ar@aldtra-precision.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100325,Aldtra Precision Engineering Ltd,sales@aldtra-precision.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100326,Varmar Castings plc,ar@varmar-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100326,Varmar Castings plc,sales@varmar-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100327,Vincal Steel Stockholders Ltd,ar@vincal-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100327,Vincal Steel Stockholders Ltd,sales@vincal-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100328,Varket Logistics plc,ar@varket-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100328,Varket Logistics plc,sales@varket-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100329,Varwen Fasteners Ltd,ar@varwen-fasteners.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100329,Varwen Fasteners Ltd,sales@varwen-fasteners.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100330,Vexvar Recruitment Ltd,ar@vexvar-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100330,Vexvar Recruitment Ltd,sales@vexvar-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100331,Ganbran Logistics Ltd,ar@ganbran-logistics.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100331,Ganbran Logistics Ltd,sales@ganbran-logistics.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100332,Jorald Castings Ltd,ar@jorald-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100332,Jorald Castings Ltd,sales@jorald-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100333,Kemlun Packaging Ltd,ar@kemlun-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100333,Kemlun Packaging Ltd,sales@kemlun-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100334,Fenfal Castings plc,ar@fenfal-castings.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100334,Fenfal Castings plc,sales@fenfal-castings.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100335,Vinner Packaging Ltd,ar@vinner-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100335,Vinner Packaging Ltd,sales@vinner-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100336,Calsal Recruitment Ltd,ar@calsal-recruitment.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100336,Calsal Recruitment Ltd,sales@calsal-recruitment.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100337,Mosjor Steel Stockholders Ltd,ar@mosjor-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100337,Mosjor Steel Stockholders Ltd,sales@mosjor-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100338,Holnim Steel Stockholders Ltd,ar@holnim-steel.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100338,Holnim Steel Stockholders Ltd,sales@holnim-steel.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100339,Jorbrook Packaging Ltd,ar@jorbrook-packaging.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100339,Jorbrook Packaging Ltd,sales@jorbrook-packaging.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100340,Jorsal Industrial Supplies plc,ar@jorsal-industrial.co.uk,Accounts receivable,1,2026-12-15T02:00:00Z
+V100340,Jorsal Industrial Supplies plc,sales@jorsal-industrial.co.uk,Sales,0,2026-12-15T02:00:00Z
+V100341,Holper Industrial Coatings NV,ar@holper-industrial.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100341,Holper Industrial Coatings NV,sales@holper-industrial.be,Sales,0,2026-12-15T02:00:00Z
+V100342,Dorrus Logistics BV,ar@dorrus-logistics.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100342,Dorrus Logistics BV,sales@dorrus-logistics.be,Sales,0,2026-12-15T02:00:00Z
+V100343,Mosgan Engineering NV,ar@mosgan-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100343,Mosgan Engineering NV,sales@mosgan-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100344,Brantra Engineering NV,ar@brantra-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100344,Brantra Engineering NV,sales@brantra-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100345,Brookfen Industrial Coatings NV,ar@brookfen-industrial.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100345,Brookfen Industrial Coatings NV,sales@brookfen-industrial.be,Sales,0,2026-12-15T02:00:00Z
+V100346,Kemlind Industrial Coatings NV,ar@kemlind-industrial.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100346,Kemlind Industrial Coatings NV,sales@kemlind-industrial.be,Sales,0,2026-12-15T02:00:00Z
+V100347,Palner Engineering NV,ar@palner-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100347,Palner Engineering NV,sales@palner-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100348,Hollun Industrial Coatings BV,ar@hollun-industrial.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100348,Hollun Industrial Coatings BV,sales@hollun-industrial.be,Sales,0,2026-12-15T02:00:00Z
+V100349,Palost Engineering BV,ar@palost-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100349,Palost Engineering BV,sales@palost-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100350,Kemald Engineering NV,ar@kemald-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100350,Kemald Engineering NV,sales@kemald-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100351,Stavsel Engineering BV,ar@stavsel-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100351,Stavsel Engineering BV,sales@stavsel-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100352,Kethart Engineering BV,ar@kethart-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100352,Kethart Engineering BV,sales@kethart-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100353,Torvin Logistics BV,ar@torvin-logistics.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100353,Torvin Logistics BV,sales@torvin-logistics.be,Sales,0,2026-12-15T02:00:00Z
+V100354,Lunber Engineering NV,ar@lunber-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100354,Lunber Engineering NV,sales@lunber-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100355,Kemmos Logistics BV,ar@kemmos-logistics.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100355,Kemmos Logistics BV,sales@kemmos-logistics.be,Sales,0,2026-12-15T02:00:00Z
+V100356,Varpal Logistics NV,ar@varpal-logistics.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100356,Varpal Logistics NV,sales@varpal-logistics.be,Sales,0,2026-12-15T02:00:00Z
+V100357,Rilkor Engineering BV,ar@rilkor-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100357,Rilkor Engineering BV,sales@rilkor-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100358,Zansal Logistics NV,ar@zansal-logistics.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100358,Zansal Logistics NV,sales@zansal-logistics.be,Sales,0,2026-12-15T02:00:00Z
+V100359,Calvin Engineering BV,ar@calvin-engineering.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100359,Calvin Engineering BV,sales@calvin-engineering.be,Sales,0,2026-12-15T02:00:00Z
+V100360,Branber Industrial Coatings BV,ar@branber-industrial.be,Accounts receivable,1,2026-12-15T02:00:00Z
+V100360,Branber Industrial Coatings BV,sales@branber-industrial.be,Sales,0,2026-12-15T02:00:00Z
+V100361,Berjor Bearings Inc.,ar@berjor-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100361,Berjor Bearings Inc.,sales@berjor-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100362,Perlind Hydraulics Inc.,ar@perlind-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100362,Perlind Hydraulics Inc.,sales@perlind-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100363,Brantor Controls Inc.,ar@brantor-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100363,Brantor Controls Inc.,sales@brantor-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100364,Salril Freight LLC,ar@salril-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100364,Salril Freight LLC,sales@salril-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100365,Holfen Freight Inc.,ar@holfen-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100365,Holfen Freight Inc.,sales@holfen-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100366,Vinkor Controls Inc.,ar@vinkor-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100366,Vinkor Controls Inc.,sales@vinkor-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100367,Stavmar Hydraulics Corp.,ar@stavmar-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100367,Stavmar Hydraulics Corp.,sales@stavmar-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100368,Trafal Bearings Corp.,ar@trafal-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100368,Trafal Bearings Corp.,sales@trafal-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100369,Perquen Hydraulics Inc.,ar@perquen-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100369,Perquen Hydraulics Inc.,sales@perquen-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100370,Rilril Controls Inc.,ar@rilril-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100370,Rilril Controls Inc.,sales@rilril-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100371,Korril Packaging LLC,ar@korril-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100371,Korril Packaging LLC,sales@korril-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100372,Korwen Bearings Inc.,ar@korwen-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100372,Korwen Bearings Inc.,sales@korwen-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100373,Torbrook Hydraulics LLC,ar@torbrook-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100373,Torbrook Hydraulics LLC,sales@torbrook-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100374,Nimzan Hydraulics LLC,ar@nimzan-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100374,Nimzan Hydraulics LLC,sales@nimzan-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100375,Nimhol Hydraulics Inc.,ar@nimhol-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100375,Nimhol Hydraulics Inc.,sales@nimhol-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100376,Holtor Hydraulics Inc.,ar@holtor-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100376,Holtor Hydraulics Inc.,sales@holtor-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100377,Aldrus Industrial Supply Inc.,ar@aldrus-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100377,Aldrus Industrial Supply Inc.,sales@aldrus-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100378,Holdev Bearings Corp.,ar@holdev-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100378,Holdev Bearings Corp.,sales@holdev-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100379,Kemdor Staffing Inc.,ar@kemdor-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100379,Kemdor Staffing Inc.,sales@kemdor-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100380,Salrus Hydraulics Corp.,ar@salrus-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100380,Salrus Hydraulics Corp.,sales@salrus-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100381,Berber Freight LLC,ar@berber-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100381,Berber Freight LLC,sales@berber-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100382,Holpal Staffing LLC,ar@holpal-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100382,Holpal Staffing LLC,sales@holpal-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100383,Nimmar Bearings Inc.,ar@nimmar-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100383,Nimmar Bearings Inc.,sales@nimmar-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100384,Stavkor Steel Service LLC,ar@stavkor-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100384,Stavkor Steel Service LLC,sales@stavkor-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100385,Selquen Steel Service LLC,ar@selquen-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100385,Selquen Steel Service LLC,sales@selquen-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100386,Tesfal Steel Service LLC,ar@tesfal-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100386,Tesfal Steel Service LLC,sales@tesfal-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100387,Ostfen Controls LLC,ar@ostfen-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100387,Ostfen Controls LLC,sales@ostfen-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100388,Fengan Bearings Corp.,ar@fengan-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100388,Fengan Bearings Corp.,sales@fengan-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100389,Falsel Industrial Supply Corp.,ar@falsel-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100389,Falsel Industrial Supply Corp.,sales@falsel-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100390,Holtes Controls Corp.,ar@holtes-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100390,Holtes Controls Corp.,sales@holtes-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100391,Callind Steel Service Inc.,ar@callind-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100391,Callind Steel Service Inc.,sales@callind-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100392,Lorzan Steel Service Inc.,ar@lorzan-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100392,Lorzan Steel Service Inc.,sales@lorzan-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100393,Ketmos Freight Inc.,ar@ketmos-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100393,Ketmos Freight Inc.,sales@ketmos-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100394,Nimner Freight LLC,ar@nimner-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100394,Nimner Freight LLC,sales@nimner-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100395,Palzan Bearings LLC,ar@palzan-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100395,Palzan Bearings LLC,sales@palzan-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100396,Berlor Staffing Inc.,ar@berlor-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100396,Berlor Staffing Inc.,sales@berlor-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100397,Jorper Freight Inc.,ar@jorper-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100397,Jorper Freight Inc.,sales@jorper-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100398,Ganvar Freight Corp.,ar@ganvar-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100398,Ganvar Freight Corp.,sales@ganvar-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100399,Marhart Industrial Supply Corp.,ar@marhart-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100399,Marhart Industrial Supply Corp.,sales@marhart-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100400,Marmos Packaging LLC,ar@marmos-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100400,Marmos Packaging LLC,sales@marmos-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100401,Fenhol Steel Service Inc.,ar@fenhol-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100401,Fenhol Steel Service Inc.,sales@fenhol-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100402,Caltes Staffing LLC,ar@caltes-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100402,Caltes Staffing LLC,sales@caltes-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100403,Quenost Packaging Inc.,ar@quenost-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100403,Quenost Packaging Inc.,sales@quenost-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100404,Tesper Staffing Corp.,ar@tesper-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100404,Tesper Staffing Corp.,sales@tesper-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100405,Perald Staffing LLC,ar@perald-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100405,Perald Staffing LLC,sales@perald-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100406,Moskem Steel Service Inc.,ar@moskem-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100406,Moskem Steel Service Inc.,sales@moskem-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100407,Rilbran Staffing Inc.,ar@rilbran-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100407,Rilbran Staffing Inc.,sales@rilbran-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100408,Rusfal Hydraulics LLC,ar@rusfal-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100408,Rusfal Hydraulics LLC,sales@rusfal-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100409,Aldstav Steel Service Inc.,ar@aldstav-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100409,Aldstav Steel Service Inc.,sales@aldstav-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100410,Nertor Freight LLC,ar@nertor-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100410,Nertor Freight LLC,sales@nertor-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100411,Wenlun Steel Service Corp.,ar@wenlun-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100411,Wenlun Steel Service Corp.,sales@wenlun-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100412,Vartra Freight LLC,ar@vartra-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100412,Vartra Freight LLC,sales@vartra-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100413,Selhol Industrial Supply Inc.,ar@selhol-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100413,Selhol Industrial Supply Inc.,sales@selhol-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100414,Nimsal Hydraulics Inc.,ar@nimsal-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100414,Nimsal Hydraulics Inc.,sales@nimsal-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100415,Trajor Packaging LLC,ar@trajor-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100415,Trajor Packaging LLC,sales@trajor-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100416,Holvin Staffing Inc.,ar@holvin-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100416,Holvin Staffing Inc.,sales@holvin-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100417,Kemnim Controls Corp.,ar@kemnim-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100417,Kemnim Controls Corp.,sales@kemnim-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100418,Fencal Hydraulics Corp.,ar@fencal-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100418,Fencal Hydraulics Corp.,sales@fencal-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100419,Ostpal Bearings Inc.,ar@ostpal-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100419,Ostpal Bearings Inc.,sales@ostpal-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100420,Jornim Controls Inc.,ar@jornim-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100420,Jornim Controls Inc.,sales@jornim-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100421,Pertes Hydraulics Inc.,ar@pertes-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100421,Pertes Hydraulics Inc.,sales@pertes-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100422,Nimket Industrial Supply LLC,ar@nimket-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100422,Nimket Industrial Supply LLC,sales@nimket-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100423,Lindsal Steel Service Corp.,ar@lindsal-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100423,Lindsal Steel Service Corp.,sales@lindsal-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100424,Calvar Bearings Corp.,ar@calvar-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100424,Calvar Bearings Corp.,sales@calvar-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100425,Nersal Freight LLC,ar@nersal-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100425,Nersal Freight LLC,sales@nersal-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100426,Salbrook Hydraulics Corp.,ar@salbrook-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100426,Salbrook Hydraulics Corp.,sales@salbrook-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100427,Lundor Hydraulics Inc.,ar@lundor-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100427,Lundor Hydraulics Inc.,sales@lundor-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100428,Branrus Freight LLC,ar@branrus-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100428,Branrus Freight LLC,sales@branrus-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100429,Rilzan Hydraulics LLC,ar@rilzan-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100429,Rilzan Hydraulics LLC,sales@rilzan-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100430,Brookbrook Packaging Inc.,ar@brookbrook-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100430,Brookbrook Packaging Inc.,sales@brookbrook-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100431,Dorner Industrial Supply Corp.,ar@dorner-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100431,Dorner Industrial Supply Corp.,sales@dorner-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100432,Calvex Hydraulics Inc.,ar@calvex-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100432,Calvex Hydraulics Inc.,sales@calvex-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100433,Lunzan Freight LLC,ar@lunzan-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100433,Lunzan Freight LLC,sales@lunzan-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100434,Rilstav Industrial Supply LLC,ar@rilstav-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100434,Rilstav Industrial Supply LLC,sales@rilstav-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100435,Nimrus Steel Service Corp.,ar@nimrus-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100435,Nimrus Steel Service Corp.,sales@nimrus-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100436,Calper Packaging Corp.,ar@calper-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100436,Calper Packaging Corp.,sales@calper-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100437,Berket Bearings LLC,ar@berket-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100437,Berket Bearings LLC,sales@berket-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100438,Tramos Freight Corp.,ar@tramos-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100438,Tramos Freight Corp.,sales@tramos-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100439,Jorsel Packaging Inc.,ar@jorsel-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100439,Jorsel Packaging Inc.,sales@jorsel-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100440,Stavcal Steel Service Inc.,ar@stavcal-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100440,Stavcal Steel Service Inc.,sales@stavcal-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100441,Devlun Hydraulics LLC,ar@devlun-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100441,Devlun Hydraulics LLC,sales@devlun-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100442,Branril Bearings LLC,ar@branril-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100442,Branril Bearings LLC,sales@branril-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100443,Trapal Controls Inc.,ar@trapal-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100443,Trapal Controls Inc.,sales@trapal-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100444,Berlun Bearings Corp.,ar@berlun-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100444,Berlun Bearings Corp.,sales@berlun-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100445,Travex Controls LLC,ar@travex-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100445,Travex Controls LLC,sales@travex-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100446,Falmos Controls LLC,ar@falmos-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100446,Falmos Controls LLC,sales@falmos-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100447,Nerner Packaging Corp.,ar@nerner-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100447,Nerner Packaging Corp.,sales@nerner-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100448,Holwen Packaging Inc.,ar@holwen-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100448,Holwen Packaging Inc.,sales@holwen-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100449,Fenlind Packaging LLC,ar@fenlind-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100449,Fenlind Packaging LLC,sales@fenlind-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100450,Vexlind Steel Service LLC,ar@vexlind-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100450,Vexlind Steel Service LLC,sales@vexlind-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100451,Ganvin Staffing Inc.,ar@ganvin-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100451,Ganvin Staffing Inc.,sales@ganvin-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100452,Nerdev Steel Service Corp.,ar@nerdev-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100452,Nerdev Steel Service Corp.,sales@nerdev-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100453,Lorsel Staffing Corp.,ar@lorsel-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100453,Lorsel Staffing Corp.,sales@lorsel-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100454,Devhart Steel Service LLC,ar@devhart-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100454,Devhart Steel Service LLC,sales@devhart-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100455,Kornim Freight LLC,ar@kornim-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100455,Kornim Freight LLC,sales@kornim-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100456,Vinvex Bearings Inc.,ar@vinvex-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100456,Vinvex Bearings Inc.,sales@vinvex-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100457,Gantes Hydraulics Inc.,ar@gantes-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100457,Gantes Hydraulics Inc.,sales@gantes-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100458,Rilrus Steel Service LLC,ar@rilrus-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100458,Rilrus Steel Service LLC,sales@rilrus-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100459,Stavvex Hydraulics Corp.,ar@stavvex-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100459,Stavvex Hydraulics Corp.,sales@stavvex-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100460,Lorlun Packaging Corp.,ar@lorlun-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100460,Lorlun Packaging Corp.,sales@lorlun-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100461,Lunvin Industrial Supply Inc.,ar@lunvin-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100461,Lunvin Industrial Supply Inc.,sales@lunvin-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100462,Moskor Industrial Supply Corp.,ar@moskor-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100462,Moskor Industrial Supply Corp.,sales@moskor-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100463,Marvar Steel Service LLC,ar@marvar-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100463,Marvar Steel Service LLC,sales@marvar-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100464,Korfen Staffing Inc.,ar@korfen-staffing.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100464,Korfen Staffing Inc.,sales@korfen-staffing.com,Sales,0,2026-12-15T02:00:00Z
+V100465,Devvin Industrial Supply Inc.,ar@devvin-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100465,Devvin Industrial Supply Inc.,sales@devvin-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100466,Lunvex Hydraulics Corp.,ar@lunvex-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100466,Lunvex Hydraulics Corp.,sales@lunvex-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100467,Lunket Controls Inc.,ar@lunket-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100467,Lunket Controls Inc.,sales@lunket-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100468,Ganber Steel Service Corp.,ar@ganber-steel.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100468,Ganber Steel Service Corp.,sales@ganber-steel.com,Sales,0,2026-12-15T02:00:00Z
+V100469,Stavhart Packaging Corp.,ar@stavhart-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100469,Stavhart Packaging Corp.,sales@stavhart-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100470,Palbran Controls LLC,ar@palbran-controls.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100470,Palbran Controls LLC,sales@palbran-controls.com,Sales,0,2026-12-15T02:00:00Z
+V100471,Varhol Industrial Supply LLC,ar@varhol-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100471,Varhol Industrial Supply LLC,sales@varhol-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100472,Calfal Bearings Inc.,ar@calfal-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100472,Calfal Bearings Inc.,sales@calfal-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100473,Stavner Hydraulics Corp.,ar@stavner-hydraulics.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100473,Stavner Hydraulics Corp.,sales@stavner-hydraulics.com,Sales,0,2026-12-15T02:00:00Z
+V100474,Mospal Bearings LLC,ar@mospal-bearings.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100474,Mospal Bearings LLC,sales@mospal-bearings.com,Sales,0,2026-12-15T02:00:00Z
+V100475,Tesmos Packaging Inc.,ar@tesmos-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100475,Tesmos Packaging Inc.,sales@tesmos-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100476,Dorbrook Freight Inc.,ar@dorbrook-freight.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100476,Dorbrook Freight Inc.,sales@dorbrook-freight.com,Sales,0,2026-12-15T02:00:00Z
+V100477,Bertra Packaging Inc.,ar@bertra-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100477,Bertra Packaging Inc.,sales@bertra-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100478,Brookmos Industrial Supply LLC,ar@brookmos-industrial.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100478,Brookmos Industrial Supply LLC,sales@brookmos-industrial.com,Sales,0,2026-12-15T02:00:00Z
+V100479,Ketsel Packaging LLC,ar@ketsel-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100479,Ketsel Packaging LLC,sales@ketsel-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100480,Bermar Packaging Corp.,ar@bermar-packaging.com,Accounts receivable,1,2026-12-15T02:00:00Z
+V100480,Bermar Packaging Corp.,sales@bermar-packaging.com,Sales,0,2026-12-15T02:00:00Z
+V100481,Gansel Castings Private Limited,ar@gansel-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100481,Gansel Castings Private Limited,sales@gansel-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100482,Dorost Forgings Limited,ar@dorost-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100482,Dorost Forgings Limited,sales@dorost-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100483,Ketbrook Packaging Industries Limited,ar@ketbrook-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100483,Ketbrook Packaging Industries Limited,sales@ketbrook-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100484,Ketfal Engineering Works Pvt. Ltd.,ar@ketfal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100484,Ketfal Engineering Works Pvt. Ltd.,sales@ketfal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100485,Lunwen Forgings Pvt. Ltd.,ar@lunwen-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100485,Lunwen Forgings Pvt. Ltd.,sales@lunwen-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100486,Mosmos Engineering Works Pvt. Ltd.,ar@mosmos-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100486,Mosmos Engineering Works Pvt. Ltd.,sales@mosmos-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100487,Calcal Castings Limited,ar@calcal-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100487,Calcal Castings Limited,sales@calcal-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100488,Ketket Packaging Industries Pvt. Ltd.,ar@ketket-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100488,Ketket Packaging Industries Pvt. Ltd.,sales@ketket-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100489,Jortra Packaging Industries Limited,ar@jortra-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100489,Jortra Packaging Industries Limited,sales@jortra-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100490,Vextra Forgings Pvt. Ltd.,ar@vextra-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100490,Vextra Forgings Pvt. Ltd.,sales@vextra-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100491,Vexcal Tooling Private Limited,ar@vexcal-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100491,Vexcal Tooling Private Limited,sales@vexcal-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100492,Aldsel Forgings Private Limited,ar@aldsel-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100492,Aldsel Forgings Private Limited,sales@aldsel-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100493,Aldkem Logistics Pvt. Ltd.,ar@aldkem-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100493,Aldkem Logistics Pvt. Ltd.,sales@aldkem-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100494,Bransal Engineering Works Pvt. Ltd.,ar@bransal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100494,Bransal Engineering Works Pvt. Ltd.,sales@bransal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100495,Torkor Packaging Industries Limited,ar@torkor-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100495,Torkor Packaging Industries Limited,sales@torkor-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100496,Osttra Logistics Limited,ar@osttra-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100496,Osttra Logistics Limited,sales@osttra-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100497,Hartdev Castings Limited,ar@hartdev-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100497,Hartdev Castings Limited,sales@hartdev-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100498,Falald Industrial Components Private Limited,ar@falald-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100498,Falald Industrial Components Private Limited,sales@falald-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100499,Marnim Industrial Components Private Limited,ar@marnim-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100499,Marnim Industrial Components Private Limited,sales@marnim-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100500,Zanjor Castings Limited,ar@zanjor-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100500,Zanjor Castings Limited,sales@zanjor-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100501,Ganjor Engineering Works Private Limited,ar@ganjor-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100501,Ganjor Engineering Works Private Limited,sales@ganjor-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100502,Luntes Engineering Works Pvt. Ltd.,ar@luntes-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100502,Luntes Engineering Works Pvt. Ltd.,sales@luntes-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100503,Nertes Engineering Works Private Limited,ar@nertes-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100503,Nertes Engineering Works Private Limited,sales@nertes-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100505,Kemvin Forgings Private Limited,ar@kemvin-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100505,Kemvin Forgings Private Limited,sales@kemvin-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100506,Zanvin Forgings Pvt. Ltd.,ar@zanvin-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100506,Zanvin Forgings Pvt. Ltd.,sales@zanvin-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100507,Torhol Forgings Limited,ar@torhol-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100507,Torhol Forgings Limited,sales@torhol-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100508,Kemvar Tooling Pvt. Ltd.,ar@kemvar-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100508,Kemvar Tooling Pvt. Ltd.,sales@kemvar-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100509,Calbran Infotech Services Private Limited,ar@calbran-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100509,Calbran Infotech Services Private Limited,sales@calbran-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100510,Calwen Castings Private Limited,ar@calwen-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100510,Calwen Castings Private Limited,sales@calwen-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100511,Tormar Castings Private Limited,ar@tormar-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100511,Tormar Castings Private Limited,sales@tormar-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100512,Percal Industrial Components Limited,ar@percal-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100512,Percal Industrial Components Limited,sales@percal-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100513,Osthol Infotech Services Private Limited,ar@osthol-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100513,Osthol Infotech Services Private Limited,sales@osthol-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100514,Berzan Industrial Components Limited,ar@berzan-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100514,Berzan Industrial Components Limited,sales@berzan-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100515,Dornim Logistics Limited,ar@dornim-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100515,Dornim Logistics Limited,sales@dornim-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100516,Ketper Forgings Private Limited,ar@ketper-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100516,Ketper Forgings Private Limited,sales@ketper-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100517,Salvin Industrial Components Private Limited,ar@salvin-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100517,Salvin Industrial Components Private Limited,sales@salvin-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100518,Quenlun Castings Limited,ar@quenlun-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100518,Quenlun Castings Limited,sales@quenlun-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100519,Salhol Industrial Components Limited,ar@salhol-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100519,Salhol Industrial Components Limited,sales@salhol-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100520,Brooktra Engineering Works Private Limited,ar@brooktra-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100520,Brooktra Engineering Works Private Limited,sales@brooktra-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100521,Calkor Packaging Industries Limited,ar@calkor-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100521,Calkor Packaging Industries Limited,sales@calkor-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100522,Zanmos Forgings Limited,ar@zanmos-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100522,Zanmos Forgings Limited,sales@zanmos-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100523,Torket Industrial Components Pvt. Ltd.,ar@torket-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100523,Torket Industrial Components Pvt. Ltd.,sales@torket-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100524,Trawen Infotech Services Private Limited,ar@trawen-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100524,Trawen Infotech Services Private Limited,sales@trawen-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100525,Vexfal Packaging Industries Limited,ar@vexfal-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100525,Vexfal Packaging Industries Limited,sales@vexfal-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100526,Zansel Industrial Components Pvt. Ltd.,ar@zansel-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100526,Zansel Industrial Components Pvt. Ltd.,sales@zansel-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100527,Lindfal Castings Pvt. Ltd.,ar@lindfal-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100527,Lindfal Castings Pvt. Ltd.,sales@lindfal-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100528,Nerrus Packaging Industries Private Limited,ar@nerrus-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100528,Nerrus Packaging Industries Private Limited,sales@nerrus-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100529,Rustor Forgings Limited,ar@rustor-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100529,Rustor Forgings Limited,sales@rustor-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100530,Korkor Packaging Industries Private Limited,ar@korkor-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100530,Korkor Packaging Industries Private Limited,sales@korkor-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100531,Sellor Engineering Works Limited,ar@sellor-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100531,Sellor Engineering Works Limited,sales@sellor-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100532,Rilhol Packaging Industries Pvt. Ltd.,ar@rilhol-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100532,Rilhol Packaging Industries Pvt. Ltd.,sales@rilhol-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100533,Aldvex Infotech Services Pvt. Ltd.,ar@aldvex-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100533,Aldvex Infotech Services Pvt. Ltd.,sales@aldvex-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100534,Ostost Tooling Pvt. Ltd.,ar@ostost-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100534,Ostost Tooling Pvt. Ltd.,sales@ostost-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100535,Nerkor Infotech Services Private Limited,ar@nerkor-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100535,Nerkor Infotech Services Private Limited,sales@nerkor-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100536,Branmar Castings Pvt. Ltd.,ar@branmar-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100536,Branmar Castings Pvt. Ltd.,sales@branmar-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100537,Selpal Engineering Works Limited,ar@selpal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100537,Selpal Engineering Works Limited,sales@selpal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100538,Ostril Castings Private Limited,ar@ostril-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100538,Ostril Castings Private Limited,sales@ostril-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100539,Korpal Logistics Private Limited,ar@korpal-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100539,Korpal Logistics Private Limited,sales@korpal-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100540,Lorfen Packaging Industries Pvt. Ltd.,ar@lorfen-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100540,Lorfen Packaging Industries Pvt. Ltd.,sales@lorfen-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100541,Falsal Engineering Works Limited,ar@falsal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100541,Falsal Engineering Works Limited,sales@falsal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100542,Vinvin Infotech Services Private Limited,ar@vinvin-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100542,Vinvin Infotech Services Private Limited,sales@vinvin-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100543,Wenmar Packaging Industries Limited,ar@wenmar-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100543,Wenmar Packaging Industries Limited,sales@wenmar-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100544,Dorkem Tooling Private Limited,ar@dorkem-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100544,Dorkem Tooling Private Limited,sales@dorkem-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100545,Korsel Logistics Private Limited,ar@korsel-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100545,Korsel Logistics Private Limited,sales@korsel-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100546,Nimost Infotech Services Private Limited,ar@nimost-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100546,Nimost Infotech Services Private Limited,sales@nimost-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100547,Hartvar Logistics Limited,ar@hartvar-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100547,Hartvar Logistics Limited,sales@hartvar-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100548,Ruskor Castings Private Limited,ar@ruskor-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100548,Ruskor Castings Private Limited,sales@ruskor-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100549,Ketmar Infotech Services Private Limited,ar@ketmar-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100549,Ketmar Infotech Services Private Limited,sales@ketmar-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100550,Stavbrook Castings Private Limited,ar@stavbrook-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100550,Stavbrook Castings Private Limited,sales@stavbrook-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100551,Harttor Industrial Components Pvt. Ltd.,ar@harttor-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100551,Harttor Industrial Components Pvt. Ltd.,sales@harttor-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100552,Salcal Engineering Works Limited,ar@salcal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100552,Salcal Engineering Works Limited,sales@salcal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100553,Paldor Logistics Pvt. Ltd.,ar@paldor-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100553,Paldor Logistics Pvt. Ltd.,sales@paldor-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100554,Berstav Packaging Industries Limited,ar@berstav-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100554,Berstav Packaging Industries Limited,sales@berstav-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100555,Perost Castings Private Limited,ar@perost-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100555,Perost Castings Private Limited,sales@perost-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100556,Vexlor Castings Pvt. Ltd.,ar@vexlor-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100556,Vexlor Castings Pvt. Ltd.,sales@vexlor-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100557,Lindhol Packaging Industries Pvt. Ltd.,ar@lindhol-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100557,Lindhol Packaging Industries Pvt. Ltd.,sales@lindhol-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100558,Martra Engineering Works Limited,ar@martra-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100558,Martra Engineering Works Limited,sales@martra-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100559,Branlind Infotech Services Private Limited,ar@branlind-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100559,Branlind Infotech Services Private Limited,sales@branlind-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100560,Zanost Logistics Private Limited,ar@zanost-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100560,Zanost Logistics Private Limited,sales@zanost-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100561,Dorsal Packaging Industries Limited,ar@dorsal-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100561,Dorsal Packaging Industries Limited,sales@dorsal-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100562,Lindquen Packaging Industries Limited,ar@lindquen-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100562,Lindquen Packaging Industries Limited,sales@lindquen-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100563,Vinpal Infotech Services Pvt. Ltd.,ar@vinpal-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100563,Vinpal Infotech Services Pvt. Ltd.,sales@vinpal-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100564,Fenkor Forgings Limited,ar@fenkor-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100564,Fenkor Forgings Limited,sales@fenkor-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100565,Tesber Logistics Private Limited,ar@tesber-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100565,Tesber Logistics Private Limited,sales@tesber-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100566,Lorcal Forgings Private Limited,ar@lorcal-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100566,Lorcal Forgings Private Limited,sales@lorcal-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100567,Nerhol Logistics Limited,ar@nerhol-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100567,Nerhol Logistics Limited,sales@nerhol-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100568,Moslun Packaging Industries Private Limited,ar@moslun-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100568,Moslun Packaging Industries Private Limited,sales@moslun-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100569,Selkem Infotech Services Private Limited,ar@selkem-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100569,Selkem Infotech Services Private Limited,sales@selkem-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100570,Zanrus Logistics Private Limited,ar@zanrus-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100570,Zanrus Logistics Private Limited,sales@zanrus-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100571,Perner Tooling Limited,ar@perner-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100571,Perner Tooling Limited,sales@perner-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100572,Zanald Castings Limited,ar@zanald-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100572,Zanald Castings Limited,sales@zanald-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100573,Berril Engineering Works Private Limited,ar@berril-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100573,Berril Engineering Works Private Limited,sales@berril-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100574,Ostper Logistics Pvt. Ltd.,ar@ostper-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100574,Ostper Logistics Pvt. Ltd.,sales@ostper-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100575,Calnim Packaging Industries Pvt. Ltd.,ar@calnim-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100575,Calnim Packaging Industries Pvt. Ltd.,sales@calnim-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100576,Selril Packaging Industries Limited,ar@selril-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100576,Selril Packaging Industries Limited,sales@selril-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100577,Mosvar Engineering Works Pvt. Ltd.,ar@mosvar-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100577,Mosvar Engineering Works Pvt. Ltd.,sales@mosvar-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100578,Falhart Castings Limited,ar@falhart-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100578,Falhart Castings Limited,sales@falhart-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100579,Korket Tooling Limited,ar@korket-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100579,Korket Tooling Limited,sales@korket-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100580,Lornim Tooling Private Limited,ar@lornim-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100580,Lornim Tooling Private Limited,sales@lornim-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100581,Hartsal Industrial Components Limited,ar@hartsal-industrial.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100581,Hartsal Industrial Components Limited,sales@hartsal-industrial.in,Sales,0,2026-12-15T02:00:00Z
+V100582,Selcal Engineering Works Private Limited,ar@selcal-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100582,Selcal Engineering Works Private Limited,sales@selcal-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100583,Selmos Logistics Pvt. Ltd.,ar@selmos-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100583,Selmos Logistics Pvt. Ltd.,sales@selmos-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100584,Vindor Tooling Private Limited,ar@vindor-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100584,Vindor Tooling Private Limited,sales@vindor-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100585,Devzan Infotech Services Private Limited,ar@devzan-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100585,Devzan Infotech Services Private Limited,sales@devzan-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100586,Fenlor Logistics Limited,ar@fenlor-logistics.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100586,Fenlor Logistics Limited,sales@fenlor-logistics.in,Sales,0,2026-12-15T02:00:00Z
+V100587,Nermos Tooling Pvt. Ltd.,ar@nermos-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100587,Nermos Tooling Pvt. Ltd.,sales@nermos-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100588,Salzan Infotech Services Limited,ar@salzan-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100588,Salzan Infotech Services Limited,sales@salzan-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100589,Teshol Packaging Industries Limited,ar@teshol-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100589,Teshol Packaging Industries Limited,sales@teshol-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100590,Kormos Engineering Works Private Limited,ar@kormos-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100590,Kormos Engineering Works Private Limited,sales@kormos-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100591,Kemkor Forgings Private Limited,ar@kemkor-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100591,Kemkor Forgings Private Limited,sales@kemkor-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100592,Rilber Engineering Works Private Limited,ar@rilber-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100592,Rilber Engineering Works Private Limited,sales@rilber-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100593,Fentes Engineering Works Private Limited,ar@fentes-engineering.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100593,Fentes Engineering Works Private Limited,sales@fentes-engineering.in,Sales,0,2026-12-15T02:00:00Z
+V100594,Tralind Packaging Industries Pvt. Ltd.,ar@tralind-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100594,Tralind Packaging Industries Pvt. Ltd.,sales@tralind-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100595,Lunbran Castings Pvt. Ltd.,ar@lunbran-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100595,Lunbran Castings Pvt. Ltd.,sales@lunbran-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100596,Tessal Infotech Services Limited,ar@tessal-infotech.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100596,Tessal Infotech Services Limited,sales@tessal-infotech.in,Sales,0,2026-12-15T02:00:00Z
+V100597,Vexstav Castings Private Limited,ar@vexstav-castings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100597,Vexstav Castings Private Limited,sales@vexstav-castings.in,Sales,0,2026-12-15T02:00:00Z
+V100598,Branald Tooling Limited,ar@branald-tooling.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100598,Branald Tooling Limited,sales@branald-tooling.in,Sales,0,2026-12-15T02:00:00Z
+V100599,Aldtes Packaging Industries Limited,ar@aldtes-packaging.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100599,Aldtes Packaging Industries Limited,sales@aldtes-packaging.in,Sales,0,2026-12-15T02:00:00Z
+V100600,Hartner Forgings Private Limited,ar@hartner-forgings.in,Accounts receivable,1,2026-12-15T02:00:00Z
+V100600,Hartner Forgings Private Limited,sales@hartner-forgings.in,Sales,0,2026-12-15T02:00:00Z
+V100701,A.T.S. Heavy Equipment & Machinery Spare Parts Trading L.L.C.,accounts@ats-heavyparts.ae,Accounts receivable,1,2026-12-15T02:00:00Z

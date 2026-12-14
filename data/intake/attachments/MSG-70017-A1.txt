@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+LORLUN PACKAGING CORP.
+227 Industrial Parkway, Cleveland, OH
+EIN 86-3366252
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: F2694529
+Invoice date: 2026-12-13
+Your purchase order: 4500103789
+
+  Description                              Qty    Unit price          Amount
+  Export crate heat-treated 1200x800        10         30.48          304.80
+  Stretch film 23 µm                     2,000         15.01       30,020.00
+
+  Net total                                                          30,324.80
+  Total due (USD)                                                    30,324.80
+
+Payment terms: 30 days net
+Please pay to: JPMorgan Chase Bank, Account 4629992487 / ABA 021000021, BIC CHASUS33

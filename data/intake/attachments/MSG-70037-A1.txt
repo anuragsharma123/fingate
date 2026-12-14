@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+SELPAL ENGINEERING WORKS LIMITED
+Plot 161, MIDC Waluj, Aurangabad
+GSTIN 27GZZCD2799D1ZD
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: INV-2690515
+Invoice date: 2026-12-14
+Your purchase order: 4500104430
+
+  Description                              Qty    Unit price          Amount
+  Sensor M12 inductive                      10      3,368.86       33,688.60
+  Hydraulic cylinder 50/30-200               4     19,584.52       78,338.08
+  Deep groove ball bearing 6205-2RS      2,000        330.68      661,360.00
+
+  Net total                                                         773,386.68
+  CGST 9%                                                            69,604.80
+  SGST 9%                                                            69,604.80
+  Total due (INR)                                                   912,596.28
+
+Payment terms: 45 days net
+Please pay to: ICICI Bank, Account 17646939966195 / IFSC ICIC0000011, BIC ICICINBB

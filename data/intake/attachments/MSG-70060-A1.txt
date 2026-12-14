@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+SELPER STAALHANDEL B.V.
+Industrieweg 38, Enschede
+Btw-nr. NL343561943B01
+
+FACTUUR
+
+Factuuradres: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Factuurnummer: RE-2639024
+Factuurdatum: 2026-12-14
+Uw inkooporder: 4500102027
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Steel bar S355 dia 60mm                  500          1.51          755.00
+
+  Totaal excl. btw                                                      755.00
+  Btw 21%                                                               158.55
+  Te betalen (EUR)                                                      913.55
+
+Betalingstermijn: 60 dagen netto
+Betalen aan: ING Bank, NL36INGB2658628819, BIC INGBNL2A

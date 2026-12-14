@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+SALQUEN HYDRAULIEK B.V.
+Industrieweg 25, Enschede
+Btw-nr. NL280416453B01
+
+INVOICE
+
+Bill to: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Invoice number: INV-2629307
+Invoice date: 2026-12-14
+Your purchase order: 4500104974
+
+  Description                              Qty    Unit price          Amount
+  Hydraulic power unit HPU-15                1     18,950.00       18,950.00
+
+  Net total                                                          18,950.00
+  VAT 21%                                                             3,979.50
+  Total due (EUR)                                                    22,929.50
+
+Payment terms: 30 days net
+Please pay to: ABN AMRO Bank, NL54ABNA9622464966, BIC ABNANL2A

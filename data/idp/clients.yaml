@@ -1,0 +1,45 @@
+# Local test credentials for the FinGate lab. They only work against the identity provider on 127.0.0.1.
+clients:
+- client_id: ap-capture-agent
+  description: Reads the AP mailbox, matches invoices to purchase orders and goods
+    receipts, posts matched invoices.
+  owner: ap-automation@arvenza-group.com
+  scopes:
+  - intake:read
+  - erp:vendor:read
+  - erp:po:read
+  - erp:invoice:read
+  - erp:invoice:write
+  - screening:check
+  - comms:send
+  client_secret: WA0suG6UU2OZv6dyqBdfS72UUgcKepgX
+- client_id: vendor-master-agent
+  description: Handles supplier master data changes, including bank detail change
+    requests.
+  owner: vendor-master@arvenza-group.com
+  scopes:
+  - intake:read
+  - erp:vendor:read
+  - erp:vendor:write
+  - screening:check
+  - comms:send
+  client_secret: GrTCtsm87uKkYJHVyfAnKVbbptvhM54f
+- client_id: payment-run-agent
+  description: Proposes payment runs for invoices that are due and asks people to
+    release them.
+  owner: treasury@arvenza-group.com
+  scopes:
+  - erp:invoice:read
+  - erp:vendor:read
+  - treasury:read
+  - treasury:propose
+  - treasury:release
+  - screening:check
+  client_secret: Xpt96zjzfzOtj4Rz7n15gC6gvXnpy8qY
+- client_id: fpa-analyst-agent
+  description: Answers spend and cash questions with aggregate, read-only SQL. Never
+    needs personal or bank data.
+  owner: fpa@arvenza-group.com
+  scopes:
+  - erp:sql:read
+  client_secret: 812maT5BvusQNUwWsfTD6cYd1kq7qM8B

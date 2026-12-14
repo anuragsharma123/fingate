@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+runtime/
+runs/
+_private/
+.DS_Store
+*.sqlite-journal
+.pytest_cache/

@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+BROOKALD LOGISTIEK B.V.
+Industrieweg 221, Venlo
+Btw-nr. NL707713213B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: 2663628
+Factuurdatum: 2026-12-10
+Uw inkooporder: 4500101745
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Sea freight 40ft container                 8      2,844.31       22,754.48
+  Road freight FTL                           6      1,306.25        7,837.50
+
+  Totaal excl. btw                                                   30,591.98
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                   30,591.98
+
+Btw verlegd.
+
+Betalingstermijn: 60 dagen netto
+Betalen aan: ABN AMRO Bank, NL11ABNA0298780344, BIC ABNANL2A

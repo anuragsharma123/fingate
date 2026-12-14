@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+DEVDOR INDUSTRIESERVICE B.V.
+Edisonweg 240, Enschede
+Btw-nr. NL395289397B01
+
+FACTUUR
+
+Factuuradres: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Factuurnummer: F2631310
+Factuurdatum: 2026-12-11
+Uw inkooporder: 4500101391
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Machine maintenance service                8        103.62          828.96
+  Calibration service                        2        180.86          361.72
+
+  Totaal excl. btw                                                    1,190.68
+  Btw 21%                                                               250.04
+  Te betalen (EUR)                                                    1,440.72
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: Rabobank, NL59RABO4807001803, BIC RABONL2U

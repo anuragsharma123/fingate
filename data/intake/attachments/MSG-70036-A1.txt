@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+NERLIND INDUSTRIESERVICE B.V.
+Edisonweg 45, Breda
+Btw-nr. NL064329896B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: 2699537
+Factuurdatum: 2026-12-13
+Uw inkooporder: 4500101841
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Calibration service                        4        287.01        1,148.04
+  Machine maintenance service                3         83.78          251.34
+
+  Totaal excl. btw                                                    1,399.38
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                    1,399.38
+
+Btw verlegd.
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: Rabobank, NL15RABO5592767391, BIC RABONL2U

@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+SALVIN INDUSTRIAL COMPONENTS PRIVATE LIMITED
+SF No. 195, Avinashi Road, Coimbatore
+GSTIN 33UUQCW4153O1ZZ
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: INV/2675297
+Invoice date: 2026-12-14
+Your purchase order: 4500104272
+
+  Description                              Qty    Unit price          Amount
+  Servo motor 1.5 kW                         2     33,743.87       67,487.74
+
+  Net total                                                          67,487.74
+  IGST 18%                                                           12,147.79
+  Total due (INR)                                                    79,635.53
+
+Payment terms: 45 days net
+Please pay to: Axis Bank, Account 417716626223 / IFSC UTIB0000004, BIC AXISINBB

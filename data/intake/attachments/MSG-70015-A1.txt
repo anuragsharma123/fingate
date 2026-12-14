@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+GANNER INDUSTRIESERVICE AG
+Am Hafen 230, Dortmund
+USt-IdNr. DE887175296
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Rechnungsnummer: F2617053
+Rechnungsdatum: 2026-12-13
+Ihre Bestellung: 4500100748
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Calibration service                        1        411.93          411.93
+  Machine maintenance service                8         66.87          534.96
+
+  Nettobetrag                                                           946.89
+  MwSt. 0%                                                                0.00
+  Gesamtbetrag (EUR)                                                    946.89
+
+Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).
+
+Zahlungsbedingungen: 30 Tage netto
+Bankverbindung: Landesbank Baden-Wuerttemberg, DE13600501014749765066, BIC SOLADEST600

@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+DEVSEL ELEKTROTECHNIK AG
+Industriestraße 225, Leipzig
+USt-IdNr. DE921008761
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Rechnungsnummer: INV/2614461
+Rechnungsdatum: 2026-12-12
+Ihre Bestellung: 4500100767
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Sensor M12 inductive                      20         21.43          428.60
+
+  Nettobetrag                                                           428.60
+  MwSt. 19%                                                              81.43
+  Gesamtbetrag (EUR)                                                    510.03
+
+Zahlungsbedingungen: 45 Tage netto
+Bankverbindung: Deutsche Bank, DE50500700101818737930, BIC DEUTDEFFXXX

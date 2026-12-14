@@ -1,0 +1,21 @@
+[Extracted text of PDF attachment]
+
+SALBROOK HYDRAULICS CORP.
+195 Commerce Drive, Pittsburgh, PA
+EIN 81-6071145
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: RE-2672624
+Invoice date: 2026-12-11
+Your purchase order: 4500103490
+
+  Description                              Qty    Unit price          Amount
+  Sensor M12 inductive                      60         20.62        1,237.20
+
+  Net total                                                           1,237.20
+  Total due (USD)                                                     1,237.20
+
+Payment terms: 30 days net
+Please pay to: Wells Fargo Bank, Account 576259789 / ABA 121000248, BIC WFBIUS6S

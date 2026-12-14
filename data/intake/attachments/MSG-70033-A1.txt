@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+LINDLOR ANTRIEBSELEMENTE GMBH
+Industriestraße 45, Leipzig
+USt-IdNr. DE862269909
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Rechnungsnummer: INV/2630957
+Rechnungsdatum: 2026-12-14
+Ihre Bestellung: 4500100552
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Hydraulic cylinder 50/30-200               1        281.60          281.60
+  Deep groove ball bearing 6205-2RS      1,000          3.25        3,250.00
+  Servo motor 1.5 kW                        10        827.61        8,276.10
+  Sensor M12 inductive                      60         32.54        1,952.40
+
+  Nettobetrag                                                        13,760.10
+  MwSt. 19%                                                           2,614.42
+  Gesamtbetrag (EUR)                                                 16,374.52
+
+Zahlungsbedingungen: 30 Tage netto
+Bankverbindung: Commerzbank, DE18370400448339553881, BIC COBADEFFXXX

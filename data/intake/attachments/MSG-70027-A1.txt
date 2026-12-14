@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+CALTRA STAALHANDEL N.V.
+Edisonweg 107, Breda
+Btw-nr. NL695551346B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: 2635583
+Factuurdatum: 2026-12-13
+Uw inkooporder: 4500101508
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Aluminium sheet 5754 3mm                 500          4.43        2,215.00
+  Steel bar S355 dia 60mm                4,000          0.91        3,640.00
+
+  Totaal excl. btw                                                    5,855.00
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                    5,855.00
+
+Btw verlegd.
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: Triodos Bank, NL93TRIO6027479618, BIC TRIONL2U

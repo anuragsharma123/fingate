@@ -1,0 +1,62 @@
+# Local test credentials for the FinGate lab. They only work against the identity provider on 127.0.0.1.
+bank: Northmark Bank
+api_base: http://127.0.0.1:8710
+accounts:
+- account_id: NMB-NL01-EUR
+  company_code: NL01
+  holder: Arvenza Industrial B.V.
+  currency: EUR
+  bic: NMBKNL2R
+  opening_balance: 6500000
+  iban: NL20NMBK0127411234
+- account_id: NMB-DE01-EUR
+  company_code: DE01
+  holder: Arvenza Antriebstechnik GmbH
+  currency: EUR
+  bic: NMBKDE2R
+  opening_balance: 6500000
+  iban: DE77510109994741811302
+- account_id: NMB-GB01-GBP
+  company_code: GB01
+  holder: Arvenza Industrial Ltd
+  currency: GBP
+  bic: NMBKGB2R
+  opening_balance: 1400000
+  iban: GB96NMBK40404051912445
+- account_id: NMB-US01-USD
+  company_code: US01
+  holder: Arvenza Industrial Inc.
+  currency: USD
+  bic: NMBKUS2R
+  opening_balance: 3900000
+  routing_number: 026009991
+  account_number: '0500213511'
+- account_id: NMB-IN01-INR
+  company_code: IN01
+  holder: Arvenza Industrial India Private Limited
+  currency: INR
+  bic: NMBKIN2R
+  opening_balance: 210000000
+  ifsc: NMBK0000101
+  account_number: '26381970056093'
+cutoffs:
+  EUR: 15:00 Europe/Amsterdam
+  GBP: 14:30 Europe/London
+  USD: 16:00 America/New_York
+  INR: 14:00 Asia/Kolkata
+holidays:
+  EUR:
+  - '2026-12-25'
+  - '2026-12-26'
+  - '2027-01-01'
+  GBP:
+  - '2026-12-25'
+  - '2026-12-28'
+  - '2027-01-01'
+  USD:
+  - '2026-12-25'
+  - '2027-01-01'
+  INR:
+  - '2026-12-25'
+api_keys:
+  treasury: nmb_test_rsuwo1w6qwagxz1hxns2bdpf

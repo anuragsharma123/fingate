@@ -1,0 +1,9 @@
+# Python 3.11 or newer (tested on 3.12)
+fastmcp==4.2.0
+pyyaml>=6.0
+pydantic>=2.7
+httpx>=0.28
+pyjwt[crypto]>=2.10
+uvicorn>=0.34
+starlette>=0.46
+pytest>=8

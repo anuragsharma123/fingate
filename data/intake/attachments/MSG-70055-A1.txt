@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+VEXBROOK STAHLHANDEL GMBH
+Am Hafen 194, Leipzig
+USt-IdNr. DE426991590
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Rechnungsnummer: RE-2697589
+Rechnungsdatum: 2026-12-09
+Ihre Bestellung: 4500100688
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Aluminium sheet 5754 3mm                 500          2.92        1,460.00
+  Steel bar S355 dia 60mm                  500          1.40          700.00
+
+  Nettobetrag                                                         2,160.00
+  MwSt. 0%                                                                0.00
+  Gesamtbetrag (EUR)                                                  2,160.00
+
+Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).
+
+Zahlungsbedingungen: 30 Tage netto
+Bankverbindung: Commerzbank, DE72370400447921733751, BIC COBADEFFXXX

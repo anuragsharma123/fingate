@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+MOSJOR STEEL STOCKHOLDERS LTD
+113 Station Road, Manchester
+VAT Reg No. GB203359784
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: RE-2656634
+Invoice date: 2026-12-09
+Your purchase order: 4500102735
+
+  Description                              Qty    Unit price          Amount
+  Steel bar S355 dia 60mm                  500          0.86          430.00
+  Aluminium sheet 5754 3mm                 500          2.64        1,320.00
+
+  Net total                                                           1,750.00
+  VAT 20%                                                               350.00
+  Total due (GBP)                                                     2,100.00
+
+Payment terms: 45 days net
+Please pay to: HSBC UK, GB60HBUK40051542079429, BIC HBUKGB4B

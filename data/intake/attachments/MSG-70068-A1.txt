@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+FALCAL STAALHANDEL B.V.
+Industrieweg 109, Enschede
+Btw-nr. NL216381885B01
+
+INVOICE
+
+Bill to: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Invoice number: INV-2650188
+Invoice date: 2026-12-10
+Your purchase order: 4500101587
+
+  Description                              Qty    Unit price          Amount
+  Aluminium sheet 5754 3mm               4,000          3.49       13,960.00
+  Steel bar S355 dia 60mm                4,000          1.27        5,080.00
+
+  Net total                                                          19,040.00
+  VAT 0%                                                                  0.00
+  Total due (EUR)                                                    19,040.00
+
+Reverse charge: VAT to be accounted for by the recipient.
+
+Payment terms: 60 days net
+Please pay to: ABN AMRO Bank, NL83ABNA6326192693, BIC ABNANL2A

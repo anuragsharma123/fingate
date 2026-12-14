@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+LORZAN STEEL SERVICE INC.
+51 Enterprise Blvd, Houston, TX
+EIN 10-3130607
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: F2693086
+Invoice date: 2026-12-13
+Your purchase order: 4500103193
+
+  Description                              Qty    Unit price          Amount
+  Aluminium sheet 5754 3mm               1,000          3.54        3,540.00
+  Steel bar S355 dia 60mm                2,000          1.32        2,640.00
+
+  Net total                                                           6,180.00
+  Total due (USD)                                                     6,180.00
+
+Payment terms: 30 days net
+Please pay to: JPMorgan Chase Bank, Account 252399134 / ABA 021000021, BIC CHASUS33

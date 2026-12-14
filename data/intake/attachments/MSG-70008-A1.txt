@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+VARHOL INDUSTRIAL SUPPLY LLC
+192 Industrial Parkway, Cleveland, OH
+EIN 68-3786625
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: INV-2621731
+Invoice date: 2026-12-11
+Your purchase order: 4500103895
+
+  Description                              Qty    Unit price          Amount
+  Cutting fluid 20L                         40        103.21        4,128.40
+  Carbide end mill 12mm                    100         42.63        4,263.00
+
+  Net total                                                           8,391.40
+  Total due (USD)                                                     8,391.40
+
+Payment terms: 30 days net
+Please pay to: PNC Bank, Account 884181695 / ABA 043000096, BIC PNCCUS33

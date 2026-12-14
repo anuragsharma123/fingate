@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+FENKOR FORGINGS LIMITED
+Plot 123, SIPCOT Sriperumbudur, Chennai
+GSTIN 33PDSCA7621W1Z4
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: INV-2680767
+Invoice date: 2026-12-09
+Your purchase order: 4500104670
+
+  Description                              Qty    Unit price          Amount
+  Grey iron housing GJL-250                 20      4,916.72       98,334.40
+  Ductile iron bracket GJS-400              60      4,038.27      242,296.20
+
+  Net total                                                         340,630.60
+  IGST 18%                                                           61,313.51
+  Total due (INR)                                                   401,944.11
+
+Payment terms: 45 days net
+Please pay to: HDFC Bank, Account 12809696863938 / IFSC HDFC0000060, BIC HDFCINBB

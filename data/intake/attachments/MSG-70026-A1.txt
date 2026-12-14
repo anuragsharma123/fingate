@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+LORTES VERPAKKINGEN B.V.
+Edisonweg 3, Breda
+Btw-nr. NL525890476B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: INV-2631491
+Factuurdatum: 2026-12-09
+Uw inkooporder: 4500101629
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Export crate heat-treated 1200x800        10         35.70          357.00
+  Stretch film 23 µm                       100         11.21        1,121.00
+
+  Totaal excl. btw                                                    1,478.00
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                    1,478.00
+
+Btw verlegd.
+
+Betalingstermijn: 60 dagen netto
+Betalen aan: Triodos Bank, NL79TRIO9770382495, BIC TRIONL2U

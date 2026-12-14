@@ -1,0 +1,21 @@
+[Extracted text of PDF attachment]
+
+FENLIND PACKAGING LLC
+36 Industrial Parkway, Chicago, IL
+EIN 26-9097316
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: F2665772
+Invoice date: 2026-12-13
+Your purchase order: 4500103682
+
+  Description                              Qty    Unit price          Amount
+  Stretch film 23 µm                       500         16.72        8,360.00
+
+  Net total                                                           8,360.00
+  Total due (USD)                                                     8,360.00
+
+Payment terms: 45 days net
+Please pay to: JPMorgan Chase Bank, Account 883450260075 / ABA 021000021, BIC CHASUS33

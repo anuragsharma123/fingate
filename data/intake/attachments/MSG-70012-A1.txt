@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+ALDRIL INDUSTRIESERVICE B.V.
+Edisonweg 180, Tilburg
+Btw-nr. NL055600621B01
+
+FACTUUR
+
+Factuuradres: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Factuurnummer: INV/2685517
+Factuurdatum: 2026-12-14
+Uw inkooporder: 4500101383
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Machine maintenance service                6         87.80          526.80
+
+  Totaal excl. btw                                                      526.80
+  Btw 21%                                                               110.63
+  Te betalen (EUR)                                                      637.43
+
+Betalingstermijn: 60 dagen netto
+Betalen aan: Triodos Bank, NL86TRIO4689535173, BIC TRIONL2U

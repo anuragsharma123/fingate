@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+FENBRAN INDUSTRIESERVICE B.V.
+Industrieweg 153, Breda
+Btw-nr. NL421756688B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: 2634043
+Factuurdatum: 2026-12-14
+Uw inkooporder: 4500101355
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Calibration service                        2        351.07          702.14
+  Machine maintenance service                6         91.37          548.22
+
+  Totaal excl. btw                                                    1,250.36
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                    1,250.36
+
+Btw verlegd.
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: ABN AMRO Bank, NL37ABNA2031465947, BIC ABNANL2A

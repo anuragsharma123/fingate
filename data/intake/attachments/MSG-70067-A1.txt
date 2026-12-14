@@ -1,0 +1,27 @@
+[Extracted text of PDF attachment]
+
+BROOKHOL ANTRIEBSELEMENTE AG
+Am Hafen 67, Dortmund
+USt-IdNr. DE656192713
+
+INVOICE
+
+Bill to: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Invoice number: INV-2681077
+Invoice date: 2026-12-14
+Your purchase order: 4500100105
+
+  Description                              Qty    Unit price          Amount
+  Servo motor 1.5 kW                         6        681.78        4,090.68
+  Sensor M12 inductive                      60         16.55          993.00
+  Deep groove ball bearing 6205-2RS        200          3.58          716.00
+  Gear shaft 42CrMo4 machined               60        176.03       10,561.80
+
+  Net total                                                          16,361.48
+  VAT 0%                                                                  0.00
+  Total due (EUR)                                                    16,361.48
+
+Reverse charge: VAT to be accounted for by the recipient.
+
+Payment terms: 60 days net
+Please pay to: ING-DiBa, DE61500105173275430592, BIC INGDDEFFXXX

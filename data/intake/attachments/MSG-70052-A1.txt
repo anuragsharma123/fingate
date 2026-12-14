@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+QUENJOR LOGISTICS LTD
+217 Mill Lane, Leeds
+VAT Reg No. GB508951920
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: RE-2630706
+Invoice date: 2026-12-11
+Your purchase order: 4500102526
+
+  Description                              Qty    Unit price          Amount
+  Road freight FTL                           8        835.06        6,680.48
+  Sea freight 40ft container                 6      2,729.71       16,378.26
+
+  Net total                                                          23,058.74
+  VAT 20%                                                             4,611.75
+  Total due (GBP)                                                    27,670.49
+
+Payment terms: 60 days net
+Please pay to: Lloyds Bank, GB83LOYD30963420138066, BIC LOYDGB21

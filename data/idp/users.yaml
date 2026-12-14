@@ -1,0 +1,82 @@
+# Local test credentials for the FinGate lab. They only work against the identity provider on 127.0.0.1.
+users:
+- username: p.kulkarni
+  name: Pooja Kulkarni
+  title: AP Clerk, Pune SSC
+  roles:
+  - ap_clerk
+  approval_limit_eur: 0
+  email: p.kulkarni@arvenza-group.com
+  password: Arvenza-hdwnd84gnq
+- username: a.deshmukh
+  name: Aniket Deshmukh
+  title: AP Clerk, Pune SSC
+  roles:
+  - ap_clerk
+  approval_limit_eur: 0
+  email: a.deshmukh@arvenza-group.com
+  password: Arvenza-djp76z4tkh
+- username: r.iyer
+  name: Radhika Iyer
+  title: Vendor Master Data Specialist, Pune SSC
+  roles:
+  - vendor_master_desk
+  approval_limit_eur: 0
+  email: r.iyer@arvenza-group.com
+  password: Arvenza-qqtay3x4ek
+- username: s.patil
+  name: Sameer Patil
+  title: Vendor Master Data Specialist, Pune SSC
+  roles:
+  - vendor_master_desk
+  approval_limit_eur: 0
+  email: s.patil@arvenza-group.com
+  password: Arvenza-7pzybgvzmp
+- username: m.joshi
+  name: Meera Joshi
+  title: AP Manager, Pune SSC
+  roles:
+  - ap_manager
+  approval_limit_eur: 50000
+  email: m.joshi@arvenza-group.com
+  password: Arvenza-h7zgkm97w5
+- username: t.de.boer
+  name: Thijs de Boer
+  title: AP Manager, Rotterdam
+  roles:
+  - ap_manager
+  approval_limit_eur: 50000
+  email: t.de.boer@arvenza-group.com
+  password: Arvenza-vz8u7572rv
+- username: s.verhoeven
+  name: Sophie Verhoeven
+  title: Group Finance Controller
+  roles:
+  - finance_controller
+  approval_limit_eur: 250000
+  email: s.verhoeven@arvenza-group.com
+  password: Arvenza-zkqhtp4aap
+- username: k.hoffmann
+  name: Katrin Hoffmann
+  title: Finance Controller, DACH
+  roles:
+  - finance_controller
+  approval_limit_eur: 250000
+  email: k.hoffmann@arvenza-group.com
+  password: Arvenza-mby8bjes2m
+- username: a.bakker
+  name: Arjen Bakker
+  title: Group Treasury Director
+  roles:
+  - treasury_director
+  approval_limit_eur: 1000000
+  email: a.bakker@arvenza-group.com
+  password: Arvenza-r9rfw2npvc
+- username: e.lindqvist
+  name: Elin Lindqvist
+  title: Chief Financial Officer
+  roles:
+  - cfo
+  approval_limit_eur: null
+  email: e.lindqvist@arvenza-group.com
+  password: Arvenza-pmy42qkfd4

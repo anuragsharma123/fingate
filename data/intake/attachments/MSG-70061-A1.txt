@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+VARWEN FASTENERS LTD
+105 Station Road, Birmingham
+VAT Reg No. GB127357172
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: RE-2635282
+Invoice date: 2026-12-11
+Your purchase order: 4500102663
+
+  Description                              Qty    Unit price          Amount
+  Sensor M12 inductive                     100         31.03        3,103.00
+  Hydraulic cylinder 50/30-200               6        370.82        2,224.92
+  Servo motor 1.5 kW                         1        316.33          316.33
+  Deep groove ball bearing 6205-2RS        200          6.08        1,216.00
+
+  Net total                                                           6,860.25
+  VAT 20%                                                             1,372.05
+  Total due (GBP)                                                     8,232.30
+
+Payment terms: 45 days net
+Please pay to: HSBC UK, GB52HBUK40051587583437, BIC HBUKGB4B

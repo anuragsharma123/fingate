@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+LINDLOR ANTRIEBSELEMENTE GMBH
+Industriestraße 45, Leipzig
+USt-IdNr. DE862269909
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Rechnungsnummer: 2687125
+Rechnungsdatum: 2026-12-12
+Ihre Bestellung: 4500100558
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Sensor M12 inductive                      60         34.62        2,077.20
+  Gear shaft 42CrMo4 machined               60        122.75        7,365.00
+
+  Nettobetrag                                                         9,442.20
+  MwSt. 19%                                                           1,794.02
+  Gesamtbetrag (EUR)                                                 11,236.22
+
+Zahlungsbedingungen: 30 Tage netto
+Bankverbindung: Commerzbank, DE18370400448339553881, BIC COBADEFFXXX

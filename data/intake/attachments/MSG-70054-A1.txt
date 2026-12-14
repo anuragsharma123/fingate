@@ -1,0 +1,24 @@
+[Extracted text of PDF attachment]
+
+STAVSEL ENGINEERING BV
+Havenlaan 155, Antwerpen
+BTW-nr. BE0630946002
+
+INVOICE
+
+Bill to: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Invoice number: INV-2686092
+Invoice date: 2026-12-13
+Your purchase order: 4500102855
+
+  Description                              Qty    Unit price          Amount
+  Machine maintenance service                6        104.77          628.62
+
+  Net total                                                             628.62
+  VAT 0%                                                                  0.00
+  Total due (EUR)                                                       628.62
+
+Reverse charge: VAT to be accounted for by the recipient.
+
+Payment terms: 45 days net
+Please pay to: KBC Bank, BE24734851468938, BIC KREDBEBB

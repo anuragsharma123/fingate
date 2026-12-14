@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+TESDEV INDUSTRIESERVICE N.V.
+Industrieweg 125, Breda
+Btw-nr. NL051689674B01
+
+FACTUUR
+
+Factuuradres: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Factuurnummer: INV-2686464
+Factuurdatum: 2026-12-13
+Uw inkooporder: 4500101744
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Machine maintenance service                4        113.47          453.88
+
+  Totaal excl. btw                                                      453.88
+  Btw 21%                                                                95.31
+  Te betalen (EUR)                                                      549.19
+
+Betalingstermijn: 45 dagen netto
+Betalen aan: ING Bank, NL87INGB6581036883, BIC INGBNL2A

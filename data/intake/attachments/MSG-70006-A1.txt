@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+KORPER INDUSTRIESERVICE B.V.
+Edisonweg 185, Tilburg
+Btw-nr. NL305697201B01
+
+FACTUUR
+
+Factuuradres: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Factuurnummer: INV-2624549
+Factuurdatum: 2026-12-10
+Uw inkooporder: 4500101289
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Machine maintenance service                4        106.12          424.48
+
+  Totaal excl. btw                                                      424.48
+  Btw 21%                                                                89.14
+  Te betalen (EUR)                                                      513.62
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: ING Bank, NL37INGB0224015325, BIC INGBNL2A

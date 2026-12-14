@@ -1,0 +1,26 @@
+[Extracted text of PDF attachment]
+
+SELBER PRÄZISIONSTEILE GMBH
+Hauptstraße 229, Bremen
+USt-IdNr. DE995819930
+
+INVOICE
+
+Bill to: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Invoice number: INV-2610648
+Invoice date: 2026-12-14
+Your purchase order: 4500100070
+
+  Description                              Qty    Unit price          Amount
+  Servo motor 1.5 kW                         1        717.91          717.91
+  Sensor M12 inductive                      40         29.65        1,186.00
+  Gear shaft 42CrMo4 machined               40        167.40        6,696.00
+
+  Net total                                                           8,599.91
+  VAT 0%                                                                  0.00
+  Total due (EUR)                                                     8,599.91
+
+Reverse charge: VAT to be accounted for by the recipient.
+
+Payment terms: 60 days net
+Please pay to: Deutsche Bank, DE56500700106702255687, BIC DEUTDEFFXXX

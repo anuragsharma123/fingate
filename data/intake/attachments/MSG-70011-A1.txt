@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+SALRUS HYDRAULICS CORP.
+131 Industrial Parkway, Chicago, IL
+EIN 61-8108260
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: RE-2637892
+Invoice date: 2026-12-11
+Your purchase order: 4500103092
+
+  Description                              Qty    Unit price          Amount
+  Gear shaft 42CrMo4 machined               20         69.59        1,391.80
+  Hydraulic cylinder 50/30-200              10        227.55        2,275.50
+  Servo motor 1.5 kW                         4        620.63        2,482.52
+
+  Net total                                                           6,149.82
+  Total due (USD)                                                     6,149.82
+
+Payment terms: 60 days net
+Please pay to: PNC Bank, Account 905009070013 / ABA 043000096, BIC PNCCUS33

@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+STAVMAR HYDRAULICS CORP.
+40 Industrial Parkway, Cleveland, OH
+EIN 47-4620522
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: NO. F2659310
+Invoice date: 2026-12-12
+Your purchase order: 4500102986
+
+  Description                              Qty    Unit price          Amount
+  Gear shaft 42CrMo4 machined               40        151.77        6,070.80
+  Deep groove ball bearing 6205-2RS        200          2.97          594.00
+
+  Net total                                                           6,664.80
+  Total due (USD)                                                     6,664.80
+
+Payment terms: 30 days net
+Please pay to: JPMorgan Chase Bank, Account 3292138883 / ABA 021000021, BIC CHASUS33

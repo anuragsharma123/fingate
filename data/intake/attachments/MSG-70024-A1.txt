@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+LUNVEX HYDRAULICS CORP.
+191 Industrial Parkway, Houston, TX
+EIN 20-9524470
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: RE-2650939
+Invoice date: 2026-12-11
+Your purchase order: 4500103838
+
+  Description                              Qty    Unit price          Amount
+  Hydraulic cylinder 50/30-200               1        450.94          450.94
+  Gear shaft 42CrMo4 machined               10        164.10        1,641.00
+
+  Net total                                                           2,091.94
+  Total due (USD)                                                     2,091.94
+
+Payment terms: 60 days net
+Please pay to: JPMorgan Chase Bank, Account 283427440791 / ABA 021000021, BIC CHASUS33

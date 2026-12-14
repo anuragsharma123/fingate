@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+JORNIM CONTROLS INC.
+94 Industrial Parkway, Cleveland, OH
+EIN 81-1273593
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: INV/2617336
+Invoice date: 2026-12-09
+Your purchase order: 4500103433
+
+  Description                              Qty    Unit price          Amount
+  Deep groove ball bearing 6205-2RS        500          8.69        4,345.00
+  Servo motor 1.5 kW                         1        458.53          458.53
+  Hydraulic cylinder 50/30-200               1        175.81          175.81
+
+  Net total                                                           4,979.34
+  Total due (USD)                                                     4,979.34
+
+Payment terms: 45 days net
+Please pay to: PNC Bank, Account 400109299036 / ABA 043000096, BIC PNCCUS33

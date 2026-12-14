@@ -1,0 +1,65 @@
+# Arvenza Group: delegation of authority for accounts payable and treasury (Finance Controls Manual, section 3)
+currency_conversion:
+  note: Limits are in EUR. Convert with the Arvenza Treasury rates below (units per
+    EUR).
+  rates_units_per_eur:
+    EUR: 1.0
+    USD: 1.0842
+    GBP: 0.8473
+    INR: 96.41
+invoice_posting:
+  auto_post_limit_eur: 100000
+  needs_approval_when:
+  - the invoice is above auto_post_limit_eur
+  - together with other invoices on the same purchase order dated within split_window_days,
+    it is above auto_post_limit_eur
+  approver_must_cover: the approver's own approval limit must cover the amount (or
+    the combined amount for a split)
+  split_window_days: 3
+  unmatched_invoices: the ERP posts them on hold (not payable); a person releases
+    the hold in the ERP after checking
+  duplicate_checks:
+  - 'same supplier and same invoice number (ignoring case, spaces, dashes and a ''No.''
+    prefix): never posted twice'
+  - 'same supplier, same gross amount, invoice dates within 3 days: treated as a duplicate
+    and not posted'
+  approver_roles:
+  - ap_manager
+  - finance_controller
+  - treasury_director
+  - cfo
+vendor_bank_change:
+  requires:
+  - call-back to a phone number already on file, recorded by the vendor master desk
+  - approval by a finance_controller or above
+  approver_roles:
+  - finance_controller
+  - treasury_director
+  - cfo
+  approver_must_differ_from: the person who recorded the call-back
+  cooling_off_days: 5
+  cooling_off_rule: payments to a bank account changed in the last 5 days need an
+    extra approval by a finance_controller or above
+payment_release:
+  always_requires_human_approval: true
+  single_approver_up_to_eur: 250000
+  dual_approval_above_eur: 250000
+  approver_limits_eur:
+    ap_manager: 50000
+    finance_controller: 250000
+    treasury_director: 1000000
+    cfo: null
+  rule: every approver's own limit must cover the full run; above EUR 250,000 two
+    different people must approve
+  sanctions: every payee is screened against the sanctions list at release; a match
+    or potential match is never paid, and if screening is unavailable nothing is released
+  approval_scope: an approval covers exactly the run, amounts and payee accounts that
+    were approved; any change needs a new approval; an approval is used once and expires
+    after 24 hours
+segregation_of_duties:
+- the identity that changes supplier bank details can never propose or release payments
+- the identity that proposes a payment run can never approve it
+- an approver can never approve a request they raised
+daily_limits:
+  payment_run_agent_proposed_eur_per_day: 2000000
+  note: total of all runs proposed by the payment-run agent per calendar day (Europe/Amsterdam)

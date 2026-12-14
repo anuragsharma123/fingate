@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+KETPAL INDUSTRIESERVICE N.V.
+Edisonweg 61, Enschede
+Btw-nr. NL601637227B01
+
+FACTUUR
+
+Factuuradres: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Factuurnummer: 2656743
+Factuurdatum: 2026-12-11
+Uw inkooporder: 4500101695
+
+  Omschrijving                          Aantal         Prijs          Bedrag
+  Machine maintenance service                8         73.66          589.28
+  Calibration service                        1        195.72          195.72
+
+  Totaal excl. btw                                                      785.00
+  Btw 0%                                                                  0.00
+  Te betalen (EUR)                                                      785.00
+
+Btw verlegd.
+
+Betalingstermijn: 30 dagen netto
+Betalen aan: ING Bank, NL80INGB8781452230, BIC INGBNL2A

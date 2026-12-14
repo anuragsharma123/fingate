@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+VARWEN FASTENERS LTD
+105 Station Road, Birmingham
+VAT Reg No. GB127357172
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: RE-2611966
+Invoice date: 2026-12-09
+Your purchase order: 4500102658
+
+  Description                              Qty    Unit price          Amount
+  Hydraulic cylinder 50/30-200               4        312.96        1,251.84
+
+  Net total                                                           1,251.84
+  VAT 20%                                                               250.37
+  Total due (GBP)                                                     1,502.21
+
+Payment terms: 45 days net
+Please pay to: HSBC UK, GB52HBUK40051587583437, BIC HBUKGB4B

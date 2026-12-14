@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+MARTRA ENGINEERING WORKS LIMITED
+Plot 141, Industrial Area B, Ludhiana
+GSTIN 03IMGCH8104X1Z2
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: 2688240
+Invoice date: 2026-12-09
+Your purchase order: 4500104599
+
+  Description                              Qty    Unit price          Amount
+  Sensor M12 inductive                      20      2,077.56       41,551.20
+
+  Net total                                                          41,551.20
+  IGST 18%                                                            7,479.22
+  Total due (INR)                                                    49,030.42
+
+Payment terms: 60 days net
+Please pay to: HDFC Bank, Account 87706235007852 / IFSC HDFC0000060, BIC HDFCINBB

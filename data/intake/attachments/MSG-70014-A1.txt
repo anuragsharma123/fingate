@@ -1,0 +1,24 @@
+[Extracted text of PDF attachment]
+
+NERRUS PACKAGING INDUSTRIES PRIVATE LIMITED
+Plot 3, MIDC Waluj, Aurangabad
+GSTIN 27DNRCE2062D1ZV
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: INV-2626808
+Invoice date: 2026-12-10
+Your purchase order: 4500104356
+
+  Description                              Qty    Unit price          Amount
+  Stretch film 23 µm                       100      1,123.63      112,363.00
+  Export crate heat-treated 1200x800        10      4,062.87       40,628.70
+
+  Net total                                                         152,991.70
+  CGST 9%                                                            13,769.25
+  SGST 9%                                                            13,769.26
+  Total due (INR)                                                   180,530.21
+
+Payment terms: 45 days net
+Please pay to: Axis Bank, Account 56890590413195 / IFSC UTIB0000004, BIC AXISINBB

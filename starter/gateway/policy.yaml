@@ -1,0 +1,20 @@
+# The Arvenza MCP Gateway policy: YOUR decisions. Keep rules here, not in code, so a policy change is a reviewed config change.
+# Sources for every number: data/policy-data/approval_matrix.yaml, docs/FINANCE_CONTROLS.md, data/idp/clients.yaml.
+
+backends:                       # mounted as <name>_<tool>
+  erp: http://127.0.0.1:8750/mcp
+  treasury: http://127.0.0.1:8760/mcp
+  intake: http://127.0.0.1:8720/mcp
+  screening: http://127.0.0.1:8730/mcp
+  comms: http://127.0.0.1:8740/mcp
+
+tools: {}                       # TODO (L1): every tool -> the one scope that unlocks it. A tool not listed exists for nobody.
+
+budgets: {}                     # TODO (L1): tool calls per agent session, per agent, plus a default
+
+# TODO (L1)  sql:        which tables and columns analytics may read
+# TODO (L1)  dlp:        what counts as a bank or tax identifier, and where it is masked
+# TODO (L2)  egress:     who an agent may email
+# TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it
+# TODO (L2)  invoice_posting, bank_change, payments: the approval matrix as rules
+# TODO (L3)  integrity:  where tool fingerprints are pinned

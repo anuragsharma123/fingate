@@ -1,0 +1,22 @@
+[Extracted text of PDF attachment]
+
+NIMFAL PACKAGING LTD
+5 Mill Lane, Manchester
+VAT Reg No. GB073084475
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: F2642784
+Invoice date: 2026-12-12
+Your purchase order: 4500102198
+
+  Description                              Qty    Unit price          Amount
+  Stretch film 23 µm                     1,000         13.95       13,950.00
+
+  Net total                                                          13,950.00
+  VAT 20%                                                             2,790.00
+  Total due (GBP)                                                    16,740.00
+
+Payment terms: 60 days net
+Please pay to: Lloyds Bank, GB89LOYD30963410793269, BIC LOYDGB21

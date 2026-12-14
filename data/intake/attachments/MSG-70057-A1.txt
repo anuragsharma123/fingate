@@ -1,0 +1,27 @@
+[Extracted text of PDF attachment]
+
+PALFEN ELEKTROTECHNIK GMBH
+Hauptstraße 72, Hannover
+USt-IdNr. DE505030012
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Rechnungsnummer: F2657474
+Rechnungsdatum: 2026-12-10
+Ihre Bestellung: 4500101007
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Servo motor 1.5 kW                         1        424.94          424.94
+  Sensor M12 inductive                      20         33.63          672.60
+  Gear shaft 42CrMo4 machined               20        131.21        2,624.20
+  Hydraulic cylinder 50/30-200              10        206.12        2,061.20
+
+  Nettobetrag                                                         5,782.94
+  MwSt. 0%                                                                0.00
+  Gesamtbetrag (EUR)                                                  5,782.94
+
+Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).
+
+Zahlungsbedingungen: 45 Tage netto
+Bankverbindung: Deutsche Bank, DE65500700105492293821, BIC DEUTDEFFXXX

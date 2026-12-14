@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+HARTHART LOGISTIK GMBH & CO. KG
+Industriestraße 185, Mannheim
+USt-IdNr. DE407559041
+
+RECHNUNG
+
+Rechnungsempfänger: Arvenza Antriebstechnik GmbH, Accounts Payable, Stuttgart
+Rechnungsnummer: INV/2616276
+Rechnungsdatum: 2026-12-13
+Ihre Bestellung: 4500100388
+
+  Bezeichnung                            Menge   Einzelpreis          Betrag
+  Road freight FTL                           2      1,320.07        2,640.14
+  Sea freight 40ft container                 8      3,904.43       31,235.44
+
+  Nettobetrag                                                        33,875.58
+  MwSt. 19%                                                           6,436.36
+  Gesamtbetrag (EUR)                                                 40,311.94
+
+Zahlungsbedingungen: 45 Tage netto
+Bankverbindung: Deutsche Bank, DE93500700101197148643, BIC DEUTDEFFXXX

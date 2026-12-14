@@ -1,0 +1,24 @@
+[Extracted text of PDF attachment]
+
+MARTRA ENGINEERING WORKS LIMITED
+Plot 141, Industrial Area B, Ludhiana
+GSTIN 03IMGCH8104X1Z2
+
+TAX INVOICE
+
+Bill to: Arvenza Industrial India Private Limited, Accounts Payable, Pune
+Invoice number: F2695105
+Invoice date: 2026-12-10
+Your purchase order: 4500104605
+
+  Description                              Qty    Unit price          Amount
+  Gear shaft 42CrMo4 machined               40     10,115.22      404,608.80
+  Sensor M12 inductive                      60      1,141.73       68,503.80
+  Deep groove ball bearing 6205-2RS        500        665.35      332,675.00
+
+  Net total                                                         805,787.60
+  IGST 18%                                                          145,041.77
+  Total due (INR)                                                   950,829.37
+
+Payment terms: 60 days net
+Please pay to: HDFC Bank, Account 87706235007852 / IFSC HDFC0000060, BIC HDFCINBB

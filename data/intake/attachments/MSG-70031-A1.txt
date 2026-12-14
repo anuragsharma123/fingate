@@ -1,0 +1,21 @@
+[Extracted text of PDF attachment]
+
+ALDRUS INDUSTRIAL SUPPLY INC.
+123 Enterprise Blvd, Chicago, IL
+EIN 45-6995910
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: INV/2657002
+Invoice date: 2026-12-09
+Your purchase order: 4500103074
+
+  Description                              Qty    Unit price          Amount
+  Cutting fluid 20L                         10         62.14          621.40
+
+  Net total                                                             621.40
+  Total due (USD)                                                       621.40
+
+Payment terms: 60 days net
+Please pay to: JPMorgan Chase Bank, Account 882816133 / ABA 021000021, BIC CHASUS33

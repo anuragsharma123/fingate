@@ -1,0 +1,25 @@
+[Extracted text of PDF attachment]
+
+KETHART ENGINEERING BV
+Industrielaan 214, Gent
+BTW-nr. BE0806247271
+
+INVOICE
+
+Bill to: Arvenza Industrial B.V., Accounts Payable, Rotterdam
+Invoice number: INV-2696008
+Invoice date: 2026-12-12
+Your purchase order: 4500102861
+
+  Description                              Qty    Unit price          Amount
+  Machine maintenance service                4         86.20          344.80
+  Calibration service                       10        311.32        3,113.20
+
+  Net total                                                           3,458.00
+  VAT 0%                                                                  0.00
+  Total due (EUR)                                                     3,458.00
+
+Reverse charge: VAT to be accounted for by the recipient.
+
+Payment terms: 30 days net
+Please pay to: BNP Paribas Fortis, BE83001934268815, BIC GEBABEBB

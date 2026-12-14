@@ -1,0 +1,21 @@
+[Extracted text of PDF attachment]
+
+NIMMAR BEARINGS INC.
+72 Industrial Parkway, Milwaukee, WI
+EIN 93-8225916
+
+INVOICE
+
+Bill to: Arvenza Industrial Inc., Accounts Payable, Columbus, Ohio
+Invoice number: 2623395
+Invoice date: 2026-12-14
+Your purchase order: 4500103119
+
+  Description                              Qty    Unit price          Amount
+  Deep groove ball bearing 6205-2RS        200          3.04          608.00
+
+  Net total                                                             608.00
+  Total due (USD)                                                       608.00
+
+Payment terms: 30 days net
+Please pay to: PNC Bank, Account 123513661936 / ABA 043000096, BIC PNCCUS33

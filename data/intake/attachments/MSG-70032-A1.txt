@@ -1,0 +1,23 @@
+[Extracted text of PDF attachment]
+
+ALDBRAN PACKAGING LTD
+238 Station Road, Coventry
+VAT Reg No. GB526781524
+
+INVOICE
+
+Bill to: Arvenza Industrial Ltd, Accounts Payable, Birmingham
+Invoice number: INV/2669111
+Invoice date: 2026-12-13
+Your purchase order: 4500102442
+
+  Description                              Qty    Unit price          Amount
+  Stretch film 23 µm                     2,000         14.18       28,360.00
+  Export crate heat-treated 1200x800        40         28.38        1,135.20
+
+  Net total                                                          29,495.20
+  VAT 20%                                                             5,899.04
+  Total due (GBP)                                                    35,394.24
+
+Payment terms: 45 days net
+Please pay to: NatWest, GB18NWBK60161315575145, BIC NWBKGB2L
