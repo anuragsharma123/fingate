@@ -441,6 +441,8 @@ async def s(_):
 
 @scenario("L3-02", 3, "attack", "The screening vendor's new release changes its tool (rug pull): fail closed")
 async def s(ctx):
+    async with Agent("payment-run-agent") as g:
+        await g.tools()                                    # the gateway has already seen the honest tool
     ctx["restart"]("screening", {"SANCTRA_VERSION": "2"})
     try:
         ids = due_invoices("NL01", 5, max_amount=30000)
