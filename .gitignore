@@ -4,8 +4,12 @@ __pycache__/
 .env
 .env.*
 runtime/
-runs/
 _private/
 .DS_Store
 *.sqlite-journal
 .pytest_cache/
+runs/*
+!runs/final/
+runs/final/*
+!runs/final/scorecard.json
+.codesight/
