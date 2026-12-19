@@ -37,5 +37,3 @@ Rule numbers refer to `plan/Rules.md`. Labels follow GATEWAY_SPEC:53 (`BLOCKED [
 1. Split, reverse order: if the middle invoice is held, it isn't posted in the ERP. Does the split check also count invoices sitting in the gateway's hold queue? Otherwise the third one can post.
 2. Cooling-off: `approval_matrix.yaml:41` says "an extra approval by a finance_controller or above"; GATEWAY_SPEC:77 says "one approver must be a finance_controller or above". The harness passes either way. Pick one and say why.
 3. Posting is reversible bookkeeping; `treasury_release_payment_run` is the money gate and always needs a person.
-
-<!-- REVIEW (mentor): Rows 70073, 70078, 70079, the sanctions row and the cooling-off row use the corrections from tonight's review, not your first answers. Check you agree before submitting. -->
