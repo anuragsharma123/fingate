@@ -1,4 +1,4 @@
-Level #1
+### Level #1
 1. Agents Identity: (HUMAN and AGENTs)
 The gateway has two doors. The MCP endpoint (/mcp) takes only agent tokens (token_use = agent) and serves tool calls. The approvals API (/admin/approvals/{id}/decision) takes only person tokens (token_use = human, scope approvals:decide). FastMCP's JWTVerifier only protects the MCP door, so on the approvals route I verify the person's token myself, reusing the same verifier. People approve; agents execute the approved call once.
 
@@ -23,7 +23,7 @@ The tools response in two ways, a structured way,  using key value pair such as 
 6. Audit logs
 We need to maintain logs for each transaction that is been record. The logs should also do masking of sensitive data.
 
-Level #2
+### Level #2
 
 
 7. EGRESS and DLP 
@@ -42,7 +42,7 @@ Reject each api call with a status with 401 means not a person's token ,  403 if
 If payee account details have be changed, has 5 days cooling period to start work normal approval. If request comes before the cool of period then t needs an extra controller-or-above approval on top of the normal approval. Never use system time. It needs to use `arvenza.config.now()`. This doesn't separate request from apply. 
 
 
-Level #3
+### Level #3
 
 11. Sanctions screening (Sanctra) 
 Until system gets a complete "clear" response about a vendor release the fund.
