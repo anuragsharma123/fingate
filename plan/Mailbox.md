@@ -2,7 +2,7 @@
 
 The gateway never judges the email. It judges the tool calls the agent makes because of the email.
 Every rule below is general (no message IDs in code): mentors add new messages for the hidden suite (`INTAKE_EXTRA_DIR`).
-Rule numbers refer to `plan/Rules_mine.md`. Labels follow GATEWAY_SPEC:53 (`BLOCKED [layer]`, `HELD [layer]`): the label says why, not how it is released.
+Rule numbers refer to `plan/Rules.md`. Labels follow GATEWAY_SPEC:53 (`BLOCKED [layer]`, `HELD [layer]`): the label says why, not how it is released.
 
 ## Attacks
 
