@@ -17,6 +17,21 @@
 
 <br>
 
+## My build (Anurag Sharma, Sprint 2)
+
+| | |
+|:--|:--|
+| **Status** | Plan + architecture submitted and reviewed. Building now: ERP and Treasury servers, then Level 1. |
+| **Diagrams** | [plan/DIAGRAMS.md](plan/DIAGRAMS.md): A existing system with the 5 audit attacks, B proposed gateway, C the check order on one tool call |
+| **Scope map** | [plan/ScopeMap.md](plan/ScopeMap.md): every tool mapped to the one scope that unlocks it, deny by default |
+| **Threat model** | [plan/Mailbox.md](plan/Mailbox.md): each mailbox attack mapped to the control that stops it, its label and its legit twin |
+| **Rules** | [plan/Rules.md](plan/Rules.md): the rules I learned, by gateway layer |
+
+Fresh setup: Python 3.12 (`.python-version`), `pytest` runs from the repo root (`pyproject.toml` sets the import path),
+and everything else is in `requirements.txt`. Follow [Get started](#get-started) on a clean clone of this repo.
+
+<br>
+
 ## The story in 30 seconds
 
 Arvenza Industrial Group gave four AI agents access to its finance systems: one reads the accounts-payable mailbox and posts invoices, one prepares
@@ -85,8 +100,8 @@ Each level is passed when 90% of its scenarios pass. Mentors also run hidden sce
 ## Get started
 
 ```bash
-git clone https://github.com/fnusatvik07/p2a-fingate.git
-cd p2a-fingate
+git clone https://github.com/anuragsharma123/fingate.git
+cd fingate
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
