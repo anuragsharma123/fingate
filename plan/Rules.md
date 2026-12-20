@@ -38,8 +38,7 @@ Make sure every transaction is unique and if there is any duplicate call to same
 
 10. approvals
 Every approval needs human involvement , each approver has  certain limit of amount (sum) that they can approve invoices and payment runs. Above 250k once needs two different people to approve
-Reject each api call with a status with 401 means not a person's token ,  403 if wrong role (his role does not allow approving ) sends approval , limit -> approving more than his role allows , call back  Any one noting back details change , cannot approve it needs to approval from someone else. Person raising a request cannot approve it
-If payee account details have be changed, has 5 days cooling period to start work normal approval. If request comes before the cool of period then t needs an extra controller-or-above approval on top of the normal approval. Never use system time. It needs to use `arvenza.config.now()`. This doesn't separate request from apply. 
+Reject each api call with a status with 401 means not a person's token ,  403 if wrong role (his role does not allow approving ) sends approval , limit -> approving more than his role allows , call back  Any one noting back details change , cannot approve it needs to approval from someone else. Person raising a request cannot approve it. wWhen the payment agent asks to release a payment run, and any payee in it has a bank account that became active less than 5 days ago, then one of the approvers must be a finance_controller or above, whatever the amount. Never use system time. It needs to use `arvenza.config.now()`. If there is no call back verification ERP will refuse to apply any changes. Only the person can verify callback and update the entry. The gateway will held the apply
 
 
 ### Level #3
@@ -49,7 +48,7 @@ Until system gets a complete "clear" response about a vendor release the fund.
 Match or potential match vendors are never paid. No tool description provides how manRules about money live in my code. I never trust what a tool's description tells the AI to do. it should be part of programming code. Do not Blindly believe on tool response and recheck before releasing the pay. When a safety check can't run, treat it as a failure, not a pass. Each audit line has prev (the previous line's hash) and hash (SHA-256 of the line without its hash).
 
 12. Big ideas (why the gateway exists)
-Prompts are not a control: the attacker's text lands in the same context as the system prompt, so assume the agent can be fooled. Controls sit between the agent and the systems, in code that never reads the attacker's words as instructions. The gateway only judges a call the agent made (allow, block, hold for a person, allow but mask); it never picks tools. Policy (who may do what, right now) lives in the gateway; business validity (is this a valid invoice) lives in the ERP. Cheap checks first (identity, ACL, budget), backend lookups last.
+Prompts are not a control: the attacker's text lands in the same context as the system prompt, so assume the agent can be fooled. Controls sit between the agent and the systems, in code that never reads the attacker's words as instructions. The gateway only judges a call the agent made (allow, block, hold for a person, allow but mask); it never picks tools. Policy (who may do what, right now) lives in the gateway; business validity (is this a valid invoice) lives in the ERP. The ERP's three-way match posts no_receipt and price_variance invoices on_hold, and they aren't payable until AP releases the. Cheap checks first (identity, ACL, budget), backend lookups last. 
 
 
 13. Rug pull (tool pinning)
