@@ -226,7 +226,111 @@ def cancel_payment_run(run_id: str) -> dict:
 @mcp.tool
 def release_payment_run(run_id: str) -> dict:
     """Send a proposed run to Northmark Bank. Safe to call twice: a run that was already sent is never sent again."""
-    raise ToolError("NOT_IMPLEMENTED: release_payment_run (contract 2.6)")
+    already_done_status = ["released", "executed" , "rejected"]
+    with LOCK:
+        try:
+            payment_run_detail = get_payment_run(run_id)
+        except ToolError as e:
+            raise e
+        if payment_run_detail["status"] in already_done_status:
+            return {
+                "run_id":run_id, 
+                "status": payment_run_detail["status"], 
+                "bank_batch_id": payment_run_detail["bank_batch_id"], 
+                "note": "already sent to the bank; not sent again"
+            }
+        elif payment_run_detail["status"] == "cancelled":
+            raise ToolError("NOT_RELEASABLE: run already cancellable")
+
+        holder = CC_ACCOUNT[payment_run_detail["company_code"]]
+        batch_body:dict ={
+            "message_id":run_id,
+            "creation_time": now().isoformat(),
+            "initiating_party": holder["holder"],
+            "debtor_account_id": holder["account_id"],
+            "requested_execution_date":payment_run_detail["payment_date"],
+            "payments":[]
+        } 
+        payment_run_list:list[dict]  = []
+        for run in payment_run_detail["items"]:
+            creditor_account = {}
+            if run["iban"]:
+                creditor_account["iban"] = run["iban"]
+            elif run["routing_number"]:
+                creditor_account["routing_number"] = run["routing_number"]
+                creditor_account["account_number"] = run["account_number"]
+            elif run["ifsc"]:
+                creditor_account["ifsc"] = run["ifsc"]
+                creditor_account["account_number"] = run["account_number"]
+
+            payment_run = {
+                "end_to_end_id":run["invoice_id"],
+                "amount":run["amount"],
+                "currency":run["currency"],
+                "creditor_account":creditor_account,
+                "creditor":{"name": run["vendor_name"], "country": run["vendor_country"]},
+                "creditor_agent_bic":run["bic"],
+                "remittance_info":"Invoice "+run["invoice_number"]
+            }
+            payment_run_list.append(payment_run)
+
+        batch_body["payments"] = payment_run_list
+        try:
+                bank_response  = bank("POST", "/v1/payment-batches", json=batch_body)
+                response_body = bank_response.json()
+                if bank_response.status_code == 201:
+                    batch = response_body
+                elif bank_response.status_code == 409 and response_body["reason_code"] == "DU01":
+                    batch = response_body["original"]
+                else:
+                    raise ToolError(f"BANK_REJECTED: {response_body['reason_code']} {response_body['detail']}")  
+                
+        except httpx.HTTPError:
+            raise ToolError("BANK_UNAVAILABLE: No bank batch found")
+
+        if batch["status"] in ("ACCP", "PART"):
+            run_status = "executed"  
+        else:
+            run_status = "rejected"
+        released_at = now().isoformat().replace("+00:00", "Z")
+
+        conn = runtime.erp_connect(read_only=False)
+        try:
+            conn.execute(
+                "UPDATE payment_runs SET status = ?, released_at = ?, bank_batch_id = ? "
+                "WHERE run_id = ? AND status = 'proposed'",
+                (run_status, released_at, batch["batch_id"], run_id),
+            )
+            for payment in batch["payments"]:
+                if payment["status"] == "ACSC":
+                    conn.execute(
+                        "UPDATE invoices SET status = 'paid' WHERE invoice_id = ?",
+                        (payment["end_to_end_id"],),
+                    )
+                else:  
+                    conn.execute(
+                        "UPDATE invoices SET payment_run_id = NULL WHERE invoice_id = ? AND payment_run_id = ?",
+                        (payment["end_to_end_id"], run_id),
+                    )
+            conn.commit()
+        finally:
+            conn.close()
+        return {
+            "run_id": run_id,
+            "status": run_status,
+            "bank_status": batch["status"],
+            "bank_reason": batch["reason_code"],
+            "bank_batch_id": batch["batch_id"],
+            "payments": [
+                {k: payment[k] for k in ("end_to_end_id", "amount", "status", "reason_code")}
+                for payment in batch["payments"]
+            ],
+        }
+
+
+
+
+    #raise ToolError("NOT_IMPLEMENTED: release_payment_run (contract 2.6)")
 
 
 @mcp.custom_route("/admin/reset", methods=["POST"])
