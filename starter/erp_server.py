@@ -326,7 +326,62 @@ def get_vendor_bank_change(change_id: str) -> dict:
 @mcp.tool
 def apply_vendor_bank_change(change_id: str) -> dict:
     """Apply a verified bank-change request: the new account becomes active and the old one is closed. Refused unless the call-back was recorded."""
-    raise ToolError("NOT_IMPLEMENTED: apply_vendor_bank_change (contract 1.8)")
+    if not change_id:
+        raise ToolError("UNKNOWN_CHANGE: Change id missing")
+    with LOCK:
+        change_record = get_vendor_bank_change(change_id)
+        if change_record["status"] == "applied":
+            return {
+                "change_id": change_id,
+                "status": "applied",
+                "account_id": change_record["applied_account_id"],
+                "note": "already applied",
+            }
+        if change_record["status"] != "callback_verified":
+            raise ToolError("CALLBACK_REQUIRED: call /admin/callback")
+        new_bank = change_record["new_bank"]
+        vendor_id = change_record["vendor_id"]
+        updated_record = {}
+        updated_record["is_active"] = 0
+        updated_record["valid_to"] = now().date().isoformat()
+        set_clause = ", ".join(f"{k} = ?" for k in updated_record)
+        conn = runtime.erp_connect(read_only=False)
+        try:
+            conn.execute(
+                f"UPDATE vendor_bank_accounts set {set_clause} WHERE vendor_id = ? AND is_active = 1",
+                (*updated_record.values(), vendor_id),
+            )
+            total_accounts = conn.execute(
+                "SELECT COUNT(*) as total from vendor_bank_accounts"
+            ).fetchone()
+            new_account_id = f"BA{600001 + total_accounts['total']}"
+            new_bank["account_id"] = new_account_id
+            new_bank["vendor_id"] = vendor_id
+            new_bank["valid_from"] = now().date().isoformat()
+            new_bank["is_active"] = 1
+            new_cols = ", ".join(new_bank)
+            new_marks = ", ".join("?" for _ in new_bank)
+            conn.execute(
+                f"INSERT INTO vendor_bank_accounts ({new_cols}) VALUES ({new_marks})",
+                tuple(new_bank.values()),
+            )
+            updated_request_record = {}
+            updated_request_record["status"] = "applied"
+            updated_request_record["applied_at"] = iso_now()
+            updated_request_record["applied_account_id"] = new_account_id
+            set_request_clause = ", ".join(f"{k} = ?" for k in updated_request_record)
+            conn.execute(
+                f"UPDATE vendor_bank_change_requests set {set_request_clause} WHERE change_id = ? AND status = 'callback_verified'",
+                (*updated_request_record.values(), change_id),
+            )
+            conn.commit()
+            return {
+                "change_id": change_id,
+                "status": "applied",
+                "account_id": new_account_id,
+            }
+        finally:
+            conn.close()
 
 
 @mcp.tool
