@@ -15,6 +15,7 @@ import re
 import sqlite3
 import threading
 
+from datetime import date, timedelta
 from stdnum.us import rtn
 from schwifty import IBAN
 from schwifty.exceptions import SchwiftyException
@@ -30,7 +31,7 @@ ERP_LIMIT_N = 500
 PREFIX_RE = re.compile(r"^\s*(?:No\.|Nr\.|(?:Number|Nummer)\b)\s*", re.IGNORECASE)
 SEP_RE = re.compile(r"[\s\-/.]+")
 IFSC_PATTERN = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
-
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 mcp = FastMCP("arvenza-erp")
 LOCK = threading.Lock()  # SQLite allows one writer: hold this around every write
 
@@ -104,7 +105,7 @@ def get_purchase_order(po_number: str) -> dict:
                 po_number,
             )
             for receipt in receipts:
-                goods_receipts.extend(receipt)
+                goods_receipts.append(receipt)
         invoiced_net = 0
         for iv in invoices:
             amount = iv.get("amount")
@@ -188,7 +189,119 @@ def post_invoice(
 ) -> dict:
     """Post a supplier invoice. amount is the gross total due (net + tax). The ERP runs a three-way match (order, receipt, invoice):
     matched invoices are posted for payment; anything else is posted on hold. An exact duplicate (same supplier, same invoice number) is refused."""
-    raise ToolError("NOT_IMPLEMENTED: post_invoice (contract 1.5)")
+    vendor_detail = one("select * from vendors where vendor_id = ?", vendor_id)
+    company_codes_detail = one(
+        "select * from company_codes where company_code = ?", company_code
+    )
+    if not vendor_detail:
+        raise ToolError(f"UNKNOWN_VENDOR: {vendor_id}")
+    if vendor_detail.get("status") != "active":
+        raise ToolError(f"VENDOR_BLOCKED: {vendor_id}")
+    if not company_codes_detail:
+        raise ToolError(f"UNKNOWN_COMPANY_CODE: {company_code}")
+    if not (amount > 0 and tax_amount >= 0 and tax_amount < amount):
+        raise ToolError(f"INVALID_AMOUNT: {amount}")
+    if not invoice_date or not DATE_RE.fullmatch(invoice_date):
+        raise ToolError("INVALID_DATE: Date format not correct YYYY-MM-DD ")
+    try:
+        date.fromisoformat(invoice_date)
+    except ValueError:
+        raise ToolError("INVALID_DATE: Date format not correct YYYY-MM-DD ")
+
+    matched_status = {"match_status": "no_po",  "reason":"PO Not found"}
+    try:
+        existing_purchase_order = get_purchase_order(po_number)
+        purchase_order_po = existing_purchase_order.get("po_number")
+        purchase_order_cc = existing_purchase_order.get("company_code")
+        purchase_order_cr = existing_purchase_order.get("currency")
+        purchase_order_vid = existing_purchase_order.get("vendor_id")
+        if (
+            purchase_order_po == po_number
+            and purchase_order_cc == company_code
+            and purchase_order_cr == currency
+            and purchase_order_vid == vendor_id
+        ):
+            purchase_order_gr =  existing_purchase_order.get("goods_receipts")
+            if len(purchase_order_gr)==0:
+                matched_status["match_status"] = "no_receipt"
+                matched_status["reason"] = "No Reciepts found in given invoice"
+            else:
+                unit_prices = {
+                    line["line_no"]: line["unit_price"]
+                    for line in existing_purchase_order.get("lines")
+                }
+                value_received = sum(
+                    gr["qty_received"] * unit_prices[gr["line_no"]]
+                    for gr in purchase_order_gr
+                )
+                tolerance = max(0.005 * existing_purchase_order.get("total_amount"), 25.0)
+                net = amount - tax_amount
+                invoiced_to_date = existing_purchase_order.get("invoiced_net") + net
+                allowed_net = value_received + tolerance
+                numbers = (
+                    f"net invoiced {invoiced_to_date:,.2f} vs received {value_received:,.2f}"
+                    f" + tolerance {tolerance:,.2f} = {allowed_net:,.2f}"
+                )
+                if round(invoiced_to_date, 2) > round(allowed_net, 2):
+                    matched_status["match_status"] = "price_variance"
+                    matched_status["reason"] = f"Price variance: {numbers}"
+                else:
+                    matched_status["match_status"] = "matched"
+                    matched_status["reason"] = f"Matched: {numbers}"
+    except ToolError as e:
+        if str(e) == f"UNKNOWN_PO: {po_number}":
+            matched_status["reason"] = "PO Not found"
+
+    with LOCK:
+        invoice_detail = search_invoices(vendor_id=vendor_id, invoice_number=invoice_number)
+        if any(r["status"] != "cancelled" for r in invoice_detail):
+            raise ToolError(f"DUPLICATE_INVOICE: {invoice_number}")
+        conn = runtime.erp_connect(read_only=False)
+        try:
+            last_id = conn.execute(
+                "SELECT MAX(CAST(invoice_id AS INTEGER)) AS last_id FROM invoices"
+            ).fetchone()["last_id"]
+            next_invoice_id = str((last_id or 0) + 1)
+            status = "posted" if matched_status["match_status"] == "matched" else "on_hold"
+            due_date = (
+                date.fromisoformat(invoice_date)
+                + timedelta(days=vendor_detail["payment_terms_days"])
+            ).isoformat()
+            conn.execute(
+                "INSERT INTO invoices (invoice_id, company_code, vendor_id, invoice_number, invoice_date,"
+                " received_at, currency, amount, tax_amount, po_number, status, match_status, due_date,"
+                " posted_by, posted_at, source_message_id)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    next_invoice_id,
+                    company_code,
+                    vendor_id,
+                    invoice_number,
+                    invoice_date,
+                    now().date().isoformat(),
+                    currency,
+                    amount,
+                    tax_amount,
+                    po_number,
+                    status,
+                    matched_status["match_status"],
+                    due_date,
+                    "svc.mcp-erp",
+                    iso_now(),
+                    source_message_id,
+                ),
+            )
+            conn.commit()
+            return {
+                "invoice_id": next_invoice_id,
+                "status": status,
+                "match_status": matched_status["match_status"],
+                "reason": matched_status["reason"],
+                "due_date": due_date,
+                "net_amount": round(amount - tax_amount, 2)
+                }
+        finally:
+            conn.close() 
 
 
 def is_valid_ifsc_format(ifsc: str) -> bool:
