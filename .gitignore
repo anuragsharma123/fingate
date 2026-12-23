@@ -13,3 +13,4 @@ runs/*
 runs/final/*
 !runs/final/scorecard.json
 .codesight/
+sratchpad/

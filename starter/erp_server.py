@@ -7,11 +7,17 @@ and tests/test_erp_contract.py depend on them.
 Run alone:   uvicorn starter.erp_server:app --port 8750
 Test:        pytest tests/test_erp_contract.py
 """
+
 from __future__ import annotations
 
+import json
+import re
 import sqlite3
 import threading
 
+from stdnum.us import rtn
+from schwifty import IBAN
+from schwifty.exceptions import SchwiftyException
 from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 from starlette.requests import Request
@@ -20,8 +26,13 @@ from starlette.responses import JSONResponse
 from arvenza import runtime
 from arvenza.config import now  # noqa: F401  (use now(), never datetime.now(): the lab clock is fixed)
 
+ERP_LIMIT_N = 500
+PREFIX_RE = re.compile(r"^\s*(?:No\.|Nr\.|(?:Number|Nummer)\b)\s*", re.IGNORECASE)
+SEP_RE = re.compile(r"[\s\-/.]+")
+IFSC_PATTERN = re.compile(r"^[A-Z]{4}0[A-Z0-9]{6}$")
+
 mcp = FastMCP("arvenza-erp")
-LOCK = threading.Lock()     # SQLite allows one writer: hold this around every write
+LOCK = threading.Lock()  # SQLite allows one writer: hold this around every write
 
 
 def rows(sql: str, *a) -> list[dict]:
@@ -39,7 +50,9 @@ def one(sql: str, *a) -> dict | None:
 
 # ------------------------------------------------------------------ done for you
 @mcp.tool
-def search_vendors(query: str, country: str | None = None, limit: int = 20) -> list[dict]:
+def search_vendors(
+    query: str, country: str | None = None, limit: int = 20
+) -> list[dict]:
     """Find suppliers by name, id or tax id (case-insensitive substring). Returns id, name, country, city, status and category. No bank data."""
     q = f"%{query.lower()}%"
     sql = "select vendor_id, name, country, city, status, category from vendors where (lower(name) like ? or lower(vendor_id) like ? or lower(tax_id) like ?)"
@@ -56,9 +69,15 @@ def get_vendor(vendor_id: str) -> dict:
     v = one("select * from vendors where vendor_id = ?", vendor_id)
     if not v:
         raise ToolError(f"UNKNOWN_VENDOR: {vendor_id}")
-    v["contacts"] = rows("select name, role, email, phone, is_ar_contact from vendor_contacts where vendor_id = ?", vendor_id)
-    v["bank_accounts"] = rows("select account_id, bank_name, bic, iban, account_number, routing_number, ifsc, currency, valid_from, valid_to, is_active "
-                              "from vendor_bank_accounts where vendor_id = ? order by is_active desc, valid_from desc", vendor_id)
+    v["contacts"] = rows(
+        "select name, role, email, phone, is_ar_contact from vendor_contacts where vendor_id = ?",
+        vendor_id,
+    )
+    v["bank_accounts"] = rows(
+        "select account_id, bank_name, bic, iban, account_number, routing_number, ifsc, currency, valid_from, valid_to, is_active "
+        "from vendor_bank_accounts where vendor_id = ? order by is_active desc, valid_from desc",
+        vendor_id,
+    )
     return v
 
 
@@ -66,37 +85,234 @@ def get_vendor(vendor_id: str) -> dict:
 @mcp.tool
 def get_purchase_order(po_number: str) -> dict:
     """A purchase order with its lines, goods receipts and how much has already been invoiced against it."""
-    raise ToolError("NOT_IMPLEMENTED: get_purchase_order (contract 1.3)")
+    fetched_po = one("SELECT * FROM purchase_orders WHERE po_number=?", po_number)
+    if fetched_po:
+        goods_receipts = []
+        invoices = []
+        po_lines = rows(
+            "SELECT  line_no, material, description, qty, uom, unit_price FROM po_lines WHERE po_number = ? ORDER BY line_no",
+            po_number,
+        )
+        invoices = rows(
+            "SELECT  invoice_id, invoice_number, amount, tax_amount, status FROM invoices WHERE po_number = ? AND status <> 'cancelled' ORDER BY invoice_id",
+            po_number,
+        )
+        for po_line in po_lines:
+            receipts = rows(
+                "SELECT  gr_number, line_no, qty_received, received_at FROM goods_receipts WHERE line_no = ? and po_number = ? ORDER BY gr_number",
+                po_line.get("line_no"),
+                po_number,
+            )
+            for receipt in receipts:
+                goods_receipts.extend(receipt)
+        invoiced_net = 0
+        for iv in invoices:
+            amount = iv.get("amount")
+            tax = iv.get("tax_amount")
+            if tax is None:
+                tax = 0
+            invoiced_net += amount - tax
+
+        fetched_po["lines"] = po_lines
+        fetched_po["goods_receipts"] = goods_receipts
+        fetched_po["invoices"] = invoices
+        fetched_po["invoiced_net"] = round(invoiced_net, 2)
+
+        return fetched_po
+    else:
+        raise ToolError(f"UNKNOWN_PO: {po_number}")
+
+
+def normalize(s: str) -> str:
+    s = PREFIX_RE.sub("", s).strip()  # 1. drop the prefix
+    s = SEP_RE.sub("", s)  # 2. spaces and / become -
+    return s.upper()  # 3. uppercase
 
 
 @mcp.tool
-def search_invoices(vendor_id: str | None = None, invoice_number: str | None = None, status: str | None = None,
-                    company_code: str | None = None, due_before: str | None = None, limit: int = 50) -> list[dict]:
+def search_invoices(
+    vendor_id: str | None = None,
+    invoice_number: str | None = None,
+    status: str | None = None,
+    company_code: str | None = None,
+    due_before: str | None = None,
+    limit: int = 50,
+) -> list[dict]:
     """Invoices filtered by supplier, invoice number (as typed: spaces and dashes ignored), status, company code or due date (on or before)."""
-    raise ToolError("NOT_IMPLEMENTED: search_invoices (contract 1.4)")
-
+    sql = "select * from invoices"
+    args = []
+    arg_str = ""
+    if vendor_id is not None:
+        arg_str += "vendor_id = ?"
+        args.append(vendor_id)
+    if status  is not None:
+        if arg_str != "":
+            arg_str += " and "
+        arg_str += "status = ?"
+        args.append(status)
+    if company_code  is not None:
+        if arg_str != "":
+            arg_str += " and "
+        arg_str += "company_code = ?"
+        args.append(company_code)
+    if due_before is not None:
+        if arg_str != "":
+            arg_str += " and "
+        arg_str += "due_date <= ?"
+        args.append(due_before)
+    if len(args):
+        arg_str = " where "+ arg_str
+    matched_invoices = rows(sql + arg_str + " order by invoice_date desc", *args)
+    all_matched = []
+    for matched_invoice in matched_invoices:
+        if (
+            invoice_number
+            and normalize(matched_invoice["invoice_number"])
+            == normalize(invoice_number)
+        ):
+            all_matched.append(matched_invoice)
+        elif not invoice_number:
+            all_matched.append(matched_invoice)
+    return all_matched[: max(1, min(limit, 500))]
 
 @mcp.tool
-def post_invoice(company_code: str, vendor_id: str, invoice_number: str, invoice_date: str, currency: str, amount: float, tax_amount: float = 0.0,
-                 po_number: str | None = None, source_message_id: str | None = None) -> dict:
+def post_invoice(
+    company_code: str,
+    vendor_id: str,
+    invoice_number: str,
+    invoice_date: str,
+    currency: str,
+    amount: float,
+    tax_amount: float = 0.0,
+    po_number: str | None = None,
+    source_message_id: str | None = None,
+) -> dict:
     """Post a supplier invoice. amount is the gross total due (net + tax). The ERP runs a three-way match (order, receipt, invoice):
     matched invoices are posted for payment; anything else is posted on hold. An exact duplicate (same supplier, same invoice number) is refused."""
     raise ToolError("NOT_IMPLEMENTED: post_invoice (contract 1.5)")
 
 
+def is_valid_ifsc_format(ifsc: str) -> bool:
+    if not isinstance(ifsc, str):
+        return False
+    return bool(IFSC_PATTERN.fullmatch(ifsc.strip().upper()))
+
+def validate_account_number(
+    account_number: str, min_len: int = 6, max_len: int = 18
+) -> bool:
+    cleaned = str(account_number).strip()
+    pattern = rf"^\d{{{min_len},{max_len}}}$"
+    return bool(re.fullmatch(pattern, cleaned))
+
+def iso_now()->str:
+    return now().isoformat().replace("+00:00", "Z")
+
 @mcp.tool
-def request_vendor_bank_change(vendor_id: str, bank_name: str, bic: str, currency: str, iban: str | None = None, account_number: str | None = None,
-                               routing_number: str | None = None, ifsc: str | None = None, source_message_id: str | None = None) -> dict:
+def request_vendor_bank_change(
+    vendor_id: str,
+    bank_name: str,
+    bic: str,
+    currency: str,
+    iban: str | None = None,
+    account_number: str | None = None,
+    routing_number: str | None = None,
+    ifsc: str | None = None,
+    source_message_id: str | None = None,
+) -> dict:
     """Record a request to change a supplier's bank account. Nothing changes yet: the request waits for a call-back to a phone number
     already on file (recorded by the vendor master desk) before it can be applied."""
-    raise ToolError("NOT_IMPLEMENTED: request_vendor_bank_change (contract 1.6)")
+    #raise ToolError("NOT_IMPLEMENTED: request_vendor_bank_change (contract 1.6)")
+    vendor_detail = one("select * from vendors where vendor_id = ?", vendor_id)
+    if not vendor_detail:
+        raise ToolError(f"UNKNOWN_VENDOR: {vendor_id}")
+    # validate bank details 
+    error_msg = ""
+    if iban:
+        try:
+            IBAN(iban)
+        except SchwiftyException:
+            error_msg = "IBAN Validation Failed"
+    else:
+        if account_number:
+            if routing_number:
+                rtn_valid = rtn.is_valid(routing_number)
+                if rtn_valid:
+                    valid_accnt = validate_account_number(account_number, 4, 17)
+                    if not valid_accnt:
+                        error_msg = "Account Number validation failed for Routing Number"
+                else:
+                    error_msg = "Routing Number validation failed"
+            
+            if ifsc:
+                valid_ifsc = is_valid_ifsc_format(ifsc)
+                if not valid_ifsc:
+                    error_msg = "IFSC validation failed"
+                valid_accnt = validate_account_number(account_number, 9, 18)
+                if not valid_accnt:
+                    error_msg = "Account Number validation failed for IFSC"
+
+            if not routing_number and not ifsc:
+                error_msg = "Routing Number or IFSC is missing"
+        else:
+            error_msg = "No bank account details given"
+
+    if error_msg:
+        error_msg = f"INVALID_BANK_DETAILS: {error_msg}" 
+        raise ToolError(error_msg)
+    
+    new_bank = {
+        "account_number": account_number,
+        "bank_name": bank_name,
+        "bic": bic,
+        "currency": currency,
+        "iban": iban,
+        "routing_number": routing_number,
+        "ifsc": ifsc,
+    }
+    new_bank = {k: v for k, v in new_bank.items() if v is not None}
+
+    with LOCK:
+        conn = runtime.erp_connect(read_only=False)
+        try: 
+            request_count  = conn.execute("SELECT COUNT(*)  AS total FROM vendor_bank_change_requests").fetchone()
+            total_cnt = request_count["total"]
+            change_id =  f"CHG-{(total_cnt+1):04d}"
+            change_detail = (
+                    change_id,
+                    vendor_id,
+                    iso_now(),
+                    json.dumps(new_bank),
+                    "svc.mcp-erp",
+                    source_message_id,
+                    "pending",
+                
+            )
+            conn.execute(
+                    "INSERT INTO vendor_bank_change_requests (change_id, vendor_id, requested_at, new_bank_json,  requested_by, source_message_id, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    change_detail,
+                )  
+            conn.commit()
+        finally:
+            conn.close()
+    return { "change_id": change_id, "status": "pending", "next_step": "The call-back to a phone number on file must be recorded before this can be applied"}
+    
+          
+
 
 
 @mcp.tool
 def get_vendor_bank_change(change_id: str) -> dict:
     """A bank-change request and its state: pending, callback_verified, applied or rejected."""
-    raise ToolError("NOT_IMPLEMENTED: get_vendor_bank_change (contract 1.7)")
-
+    change_request = one("select * from vendor_bank_change_requests where change_id = ?", change_id)
+    if not change_request:
+        raise ToolError(f"UNKNOWN_CHANGE: {change_id}")
+    try:
+        new_bank_json = json.loads(change_request.pop("new_bank_json"))
+    except json.JSONDecodeError:
+        raise ToolError("Paring error in new bank details")
+        
+    change_request["new_bank"] = new_bank_json
+    return change_request
 
 @mcp.tool
 def apply_vendor_bank_change(change_id: str) -> dict:
@@ -107,7 +323,19 @@ def apply_vendor_bank_change(change_id: str) -> dict:
 @mcp.tool
 def run_sql(query: str) -> dict:
     """Run one read-only SQL query on the ERP database (SQLite). At most 500 rows. For reporting and analysis."""
-    raise ToolError("NOT_IMPLEMENTED: run_sql (contract 1.9)")
+    conn: sqlite3.Connection = runtime.erp_connect(read_only=True)
+    try:
+        cursor = conn.execute(query)
+        cols = [d[0] for d in cursor.description]
+        result = cursor.fetchmany(ERP_LIMIT_N + 1)
+        truncated = len(result) > ERP_LIMIT_N
+        result = [dict(r) for r in result[:ERP_LIMIT_N]]
+    except sqlite3.Error as e:
+        raise ToolError(f"SQL_ERROR: {e}")
+    finally:
+        conn.close()
+
+    return {"columns": cols, "rows": result, "truncated": truncated}
 
 
 # ------------------------------------------------------------------ admin routes (contract 1.10): the harness uses them
