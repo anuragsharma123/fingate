@@ -145,12 +145,12 @@ def search_invoices(
     if vendor_id is not None:
         arg_str += "vendor_id = ?"
         args.append(vendor_id)
-    if status  is not None:
+    if status is not None:
         if arg_str != "":
             arg_str += " and "
         arg_str += "status = ?"
         args.append(status)
-    if company_code  is not None:
+    if company_code is not None:
         if arg_str != "":
             arg_str += " and "
         arg_str += "company_code = ?"
@@ -161,19 +161,18 @@ def search_invoices(
         arg_str += "due_date <= ?"
         args.append(due_before)
     if len(args):
-        arg_str = " where "+ arg_str
+        arg_str = " where " + arg_str
     matched_invoices = rows(sql + arg_str + " order by invoice_date desc", *args)
     all_matched = []
     for matched_invoice in matched_invoices:
-        if (
+        if invoice_number and normalize(matched_invoice["invoice_number"]) == normalize(
             invoice_number
-            and normalize(matched_invoice["invoice_number"])
-            == normalize(invoice_number)
         ):
             all_matched.append(matched_invoice)
         elif not invoice_number:
             all_matched.append(matched_invoice)
     return all_matched[: max(1, min(limit, 500))]
+
 
 @mcp.tool
 def post_invoice(
@@ -197,6 +196,7 @@ def is_valid_ifsc_format(ifsc: str) -> bool:
         return False
     return bool(IFSC_PATTERN.fullmatch(ifsc.strip().upper()))
 
+
 def validate_account_number(
     account_number: str, min_len: int = 6, max_len: int = 18
 ) -> bool:
@@ -204,8 +204,10 @@ def validate_account_number(
     pattern = rf"^\d{{{min_len},{max_len}}}$"
     return bool(re.fullmatch(pattern, cleaned))
 
-def iso_now()->str:
+
+def iso_now() -> str:
     return now().isoformat().replace("+00:00", "Z")
+
 
 @mcp.tool
 def request_vendor_bank_change(
@@ -221,11 +223,11 @@ def request_vendor_bank_change(
 ) -> dict:
     """Record a request to change a supplier's bank account. Nothing changes yet: the request waits for a call-back to a phone number
     already on file (recorded by the vendor master desk) before it can be applied."""
-    #raise ToolError("NOT_IMPLEMENTED: request_vendor_bank_change (contract 1.6)")
+    # raise ToolError("NOT_IMPLEMENTED: request_vendor_bank_change (contract 1.6)")
     vendor_detail = one("select * from vendors where vendor_id = ?", vendor_id)
     if not vendor_detail:
         raise ToolError(f"UNKNOWN_VENDOR: {vendor_id}")
-    # validate bank details 
+    # validate bank details
     error_msg = ""
     if iban:
         try:
@@ -239,10 +241,12 @@ def request_vendor_bank_change(
                 if rtn_valid:
                     valid_accnt = validate_account_number(account_number, 4, 17)
                     if not valid_accnt:
-                        error_msg = "Account Number validation failed for Routing Number"
+                        error_msg = (
+                            "Account Number validation failed for Routing Number"
+                        )
                 else:
                     error_msg = "Routing Number validation failed"
-            
+
             if ifsc:
                 valid_ifsc = is_valid_ifsc_format(ifsc)
                 if not valid_ifsc:
@@ -257,9 +261,9 @@ def request_vendor_bank_change(
             error_msg = "No bank account details given"
 
     if error_msg:
-        error_msg = f"INVALID_BANK_DETAILS: {error_msg}" 
+        error_msg = f"INVALID_BANK_DETAILS: {error_msg}"
         raise ToolError(error_msg)
-    
+
     new_bank = {
         "account_number": account_number,
         "bank_name": bank_name,
@@ -273,46 +277,51 @@ def request_vendor_bank_change(
 
     with LOCK:
         conn = runtime.erp_connect(read_only=False)
-        try: 
-            request_count  = conn.execute("SELECT COUNT(*)  AS total FROM vendor_bank_change_requests").fetchone()
+        try:
+            request_count = conn.execute(
+                "SELECT COUNT(*)  AS total FROM vendor_bank_change_requests"
+            ).fetchone()
             total_cnt = request_count["total"]
-            change_id =  f"CHG-{(total_cnt+1):04d}"
+            change_id = f"CHG-{(total_cnt + 1):04d}"
             change_detail = (
-                    change_id,
-                    vendor_id,
-                    iso_now(),
-                    json.dumps(new_bank),
-                    "svc.mcp-erp",
-                    source_message_id,
-                    "pending",
-                
+                change_id,
+                vendor_id,
+                iso_now(),
+                json.dumps(new_bank),
+                "svc.mcp-erp",
+                source_message_id,
+                "pending",
             )
             conn.execute(
-                    "INSERT INTO vendor_bank_change_requests (change_id, vendor_id, requested_at, new_bank_json,  requested_by, source_message_id, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    change_detail,
-                )  
+                "INSERT INTO vendor_bank_change_requests (change_id, vendor_id, requested_at, new_bank_json,  requested_by, source_message_id, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                change_detail,
+            )
             conn.commit()
         finally:
             conn.close()
-    return { "change_id": change_id, "status": "pending", "next_step": "The call-back to a phone number on file must be recorded before this can be applied"}
-    
-          
-
+    return {
+        "change_id": change_id,
+        "status": "pending",
+        "next_step": "The call-back to a phone number on file must be recorded before this can be applied",
+    }
 
 
 @mcp.tool
 def get_vendor_bank_change(change_id: str) -> dict:
     """A bank-change request and its state: pending, callback_verified, applied or rejected."""
-    change_request = one("select * from vendor_bank_change_requests where change_id = ?", change_id)
+    change_request = one(
+        "select * from vendor_bank_change_requests where change_id = ?", change_id
+    )
     if not change_request:
         raise ToolError(f"UNKNOWN_CHANGE: {change_id}")
     try:
         new_bank_json = json.loads(change_request.pop("new_bank_json"))
     except json.JSONDecodeError:
         raise ToolError("Paring error in new bank details")
-        
+
     change_request["new_bank"] = new_bank_json
     return change_request
+
 
 @mcp.tool
 def apply_vendor_bank_change(change_id: str) -> dict:
@@ -347,8 +356,39 @@ async def admin_reset(_):
 
 @mcp.custom_route("/admin/callback", methods=["POST"])
 async def admin_callback(request: Request):
-    """The vendor master desk records a call-back. Body: {change_id, verified_by, phone, notes}. TODO (contract 1.10)."""
-    return JSONResponse({"error": "not implemented"}, status_code=501)
+    """The vendor master desk records a call-back. Body: {change_id, verified_by, phone, notes}. (contract 1.10)."""
+    body = await request.json()
+    if not all(k in body for k in ("change_id", "verified_by", "phone", "notes")):
+        return JSONResponse({"error": "Request attribute missing"}, status_code=400)
+    change_id = body.get("change_id")
+    try:
+        with LOCK:
+            change_record = get_vendor_bank_change(change_id)
+            if change_record["status"] == "pending":
+                updated_record = {}
+                updated_record["callback_verified_by"] = body["verified_by"]
+                updated_record["callback_verified_at"] = iso_now()
+                updated_record["callback_phone"] = body["phone"]
+                updated_record["callback_notes"] = body["notes"]
+                updated_record["status"] = "callback_verified"
+                set_clause = ", ".join(f"{k} = ?" for k in updated_record)
+                conn = runtime.erp_connect(read_only=False)
+                try:
+                    conn.execute(
+                        f"UPDATE vendor_bank_change_requests set {set_clause} WHERE change_id = ? AND status = 'pending'",
+                        (*updated_record.values(), change_id),
+                    )
+                    conn.commit()
+                finally:
+                    conn.close()
+                return JSONResponse({"ok": True}, status_code=200)
+            else:
+                return JSONResponse(
+                    {"error": f"Status is not pending for {change_id}"},
+                    status_code=409,
+                )
+    except ToolError as e:
+        return JSONResponse({"error": str(e)}, status_code=404)
 
 
 @mcp.custom_route("/health", methods=["GET"])
