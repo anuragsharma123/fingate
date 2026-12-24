@@ -33,6 +33,7 @@ from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT
 
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
+SESSION_CALL: dict[str, int] = {}
 
 
 def audit(event: dict) -> None:
@@ -109,6 +110,26 @@ class PolicyMiddleware(Middleware):
             add_audit_failure(
                 claims, name, "acl", f"{claims.get('sub')} may not call {name}"
             )
+
+        agent = claims.get("sub")
+        if POLICY["budgets"].get(agent):
+            budget_for_agent = POLICY["budgets"][agent]
+        else:
+            budget_for_agent = POLICY["budgets"]["default"]
+        counter = SESSION_CALL.get(claims.get("jti"))
+        if counter is None:
+            SESSION_CALL[claims.get("jti")] = 0
+            counter = 0
+
+        if counter < budget_for_agent:
+            SESSION_CALL[claims.get("jti")] = counter + 1
+        else:
+            add_audit_failure(
+                claims,
+                name,
+                "budget",
+                f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
+            )
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
@@ -162,6 +183,7 @@ async def decide(request: Request):
 
 @gateway.custom_route("/admin/reset", methods=["POST"])
 async def reset(_):
+    SESSION_CALL.clear()
     # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
