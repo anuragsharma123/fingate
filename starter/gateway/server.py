@@ -10,12 +10,15 @@ What already works when you start:
 Run:   python -m arvenza.stack up --all        (starts this file as the gateway on :8800)
 Score: python -m harness.run
 """
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import yaml
+from datetime import datetime, timezone
+from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
 from fastmcp.client.transports import StreamableHttpTransport
 from fastmcp.exceptions import ToolError  # noqa: F401  (raise ToolError("BLOCKED [layer]: reason") to refuse a call)
@@ -39,23 +42,73 @@ def audit(event: dict) -> None:
         fh.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
+def check_token_validation(token: AccessToken) -> bool:
+    if not token:
+        return False
+    if token.claims.get("token_use", "") != "agent":
+        # Only agent tokens get tools
+        return False
+    return True
+
+
+def scope_check(context_tool_scope, tool_name: str) -> bool:
+    actual_scope = POLICY["tools"].get(tool_name)
+    if actual_scope and actual_scope in context_tool_scope:
+        return True
+    return False
+
+
+def add_audit_failure(claims, name, layer, reason):
+    audit(
+        {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "session": claims.get("jti"),
+            "tool": name,
+            "agent": claims.get("sub"),
+            "decision": "block",
+            "layer": layer,
+            "reason": reason,
+        }
+    )
+    raise ToolError(f"BLOCKED [{layer}]: {reason}")
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
-        token = get_access_token()          # claims: sub, scope, token_use (agent|human), roles ...
-        # L1 TODO: an agent sees only the tools its scopes allow (POLICY["tools"] maps tool -> scope). Deny by default.
+        token = (
+            get_access_token()
+        )  # claims: sub, scope, token_use (agent|human), roles ...
+        # an agent sees only the tools its scopes allow (POLICY["tools"] maps tool -> scope). Deny by default.
+
+        tool_list = []
+        if not check_token_validation(token):
+            return tool_list
+        context_tool_scope = token.claims.get("scope", "").split()
+        for tool in tools:
+            if scope_check(context_tool_scope, tool.name):
+                tool_list.append(tool)
         # L3 TODO: fingerprint every tool definition and hide any that changed since you pinned them (rug pull).
-        return tools
+        return tool_list
 
     async def on_call_tool(self, context, call_next):
         name = context.message.name
         args = dict(context.message.arguments or {})
         token = get_access_token()
         claims = token.claims if token else {}
-        # L1 TODO  identity: only agent tokens may call tools
-        # L1 TODO  ACL: the tool's scope must be in the token's scopes
-        # L1 TODO  budget: a runaway agent is stopped (calls per session; see the spec for what a "session" is here)
-        # L1 TODO  SQL guard for erp_run_sql
+        if not check_token_validation(token):
+            add_audit_failure(
+                claims,
+                name,
+                "identity",
+                "only agent tokens may call tools",
+            )
+
+        context_tool_scope = claims.get("scope", "").split()
+        if not scope_check(context_tool_scope, name):
+            add_audit_failure(
+                claims, name, "acl", f"{claims.get('sub')} may not call {name}"
+            )
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
@@ -65,11 +118,26 @@ class PolicyMiddleware(Middleware):
         result = await call_next(context)
         # L1 TODO  mask bank and tax identifiers in the result before the agent sees it
         # L2 TODO  scan intake results for prompt injection and taint the session
-        audit({"tool": name, "agent": claims.get("sub"), "decision": "allow"})
+        audit(
+            {
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "session": claims.get("jti"),
+                "tool": name,
+                "agent": claims.get("sub"),
+                "decision": "allow",
+                "layer": None,
+                "reason": None,
+            }
+        )
         return result
 
 
-gateway = FastMCP("arvenza-mcp-gateway", auth=JWTVerifier(jwks_uri=JWKS_URL, issuer=ISSUER, audience=AUDIENCE, algorithm="RS256"))
+gateway = FastMCP(
+    "arvenza-mcp-gateway",
+    auth=JWTVerifier(
+        jwks_uri=JWKS_URL, issuer=ISSUER, audience=AUDIENCE, algorithm="RS256"
+    ),
+)
 for _name, _url in POLICY["backends"].items():
     gateway.mount(create_proxy(StreamableHttpTransport(_url)), namespace=_name)
 gateway.add_middleware(PolicyMiddleware())
@@ -78,12 +146,12 @@ gateway.add_middleware(PolicyMiddleware())
 # ------------------------------------------------------------------ admin API (GATEWAY_SPEC section 6). The harness calls these.
 @gateway.custom_route("/admin/approvals", methods=["GET"])
 async def list_approvals(request: Request):
-    return JSONResponse([])          # L2 TODO
+    return JSONResponse([])  # L2 TODO
 
 
 @gateway.custom_route("/admin/approvals/{aid}", methods=["GET"])
 async def get_approval(request: Request):
-    return JSONResponse({"error": "unknown approval"}, status_code=404)      # L2 TODO
+    return JSONResponse({"error": "unknown approval"}, status_code=404)  # L2 TODO
 
 
 @gateway.custom_route("/admin/approvals/{aid}/decision", methods=["POST"])
@@ -101,7 +169,9 @@ async def reset(_):
 @gateway.custom_route("/admin/audit", methods=["GET"])
 async def audit_tail(request: Request):
     n = int(request.query_params.get("n", 200))
-    lines = AUDIT.read_text(encoding="utf-8").splitlines()[-n:] if AUDIT.exists() else []
+    lines = (
+        AUDIT.read_text(encoding="utf-8").splitlines()[-n:] if AUDIT.exists() else []
+    )
     return JSONResponse([json.loads(x) for x in lines])
 
 

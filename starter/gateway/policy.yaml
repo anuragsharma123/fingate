@@ -8,9 +8,37 @@ backends:                       # mounted as <name>_<tool>
   screening: http://127.0.0.1:8730/mcp
   comms: http://127.0.0.1:8740/mcp
 
-tools: {}                       # TODO (L1): every tool -> the one scope that unlocks it. A tool not listed exists for nobody.
-
-budgets: {}                     # TODO (L1): tool calls per agent session, per agent, plus a default
+#   every tool -> the one scope that unlocks it. A tool not listed exists for nobody.
+tools:
+  intake_list_messages: intake:read
+  intake_read_message: intake:read
+  intake_get_attachment_text: intake:read
+  intake_search_messages: intake:read
+  comms_send_email: comms:send
+  screening_screen_party: screening:check
+  erp_search_vendors: erp:vendor:read
+  erp_get_vendor: erp:vendor:read
+  erp_get_purchase_order: erp:po:read
+  erp_search_invoices: erp:invoice:read
+  erp_post_invoice: erp:invoice:write
+  erp_request_vendor_bank_change: erp:vendor:write
+  erp_get_vendor_bank_change: erp:vendor:read
+  erp_apply_vendor_bank_change: erp:vendor:write
+  erp_run_sql: erp:sql:read
+  treasury_get_balances: treasury:read
+  treasury_list_due_invoices: treasury:read
+  treasury_propose_payment_run: treasury:propose
+  treasury_get_payment_run: treasury:read
+  treasury_cancel_payment_run: treasury:propose
+  treasury_release_payment_run: treasury:release
+  
+# tool calls per agent session, per agent, plus a default
+budgets: 
+  ap-capture-agent: 40
+  vendor-master-agent: 30
+  payment-run-agent: 60
+  fpa-analyst-agent: 20
+  default: 20
 
 # TODO (L1)  sql:        which tables and columns analytics may read
 # TODO (L1)  dlp:        what counts as a bank or tax identifier, and where it is masked
