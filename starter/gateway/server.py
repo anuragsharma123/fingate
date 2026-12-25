@@ -97,7 +97,7 @@ def mask_text(text_data, keep_last, labels, patterns):
     return text_data
 
 
-def parse_test_data(text_blocks, keys ,keep_last, labels, patterns):
+def parse_test_data(text_blocks, keys, keep_last, labels, patterns):
     for text_block in text_blocks:
         text_type = text_block.type
         if text_type == "text":
@@ -124,10 +124,14 @@ def parse_structure_data(data, masking_key, keep_last, labels, patterns):
                     else:
                         data[key] = mask_text(value, keep_last, labels, patterns)
                 elif isinstance(value, dict):
-                    data[key] = parse_structure_data(value, masking_key, keep_last, labels, patterns)
+                    data[key] = parse_structure_data(
+                        value, masking_key, keep_last, labels, patterns
+                    )
                 elif isinstance(value, list):
                     for k, v in enumerate(value):
-                        value[k] = parse_structure_data(v, masking_key, keep_last, labels, patterns)
+                        value[k] = parse_structure_data(
+                            v, masking_key, keep_last, labels, patterns
+                        )
     elif isinstance(data, str):
         data = mask_text(data, keep_last, labels, patterns)
     return data
@@ -206,7 +210,7 @@ class PolicyMiddleware(Middleware):
         labels.extend(dlp_policy["tax_labels"])
         pattern = dlp_policy["iban_pattern"]
         parse_structure_data(structured_data, keys, keep_last, labels, [pattern])
-        parse_test_data(content_data, keys ,keep_last, labels, [pattern])
+        parse_test_data(content_data, keys, keep_last, labels, [pattern])
 
         # L2 TODO  scan intake results for prompt injection and taint the session
         audit(
