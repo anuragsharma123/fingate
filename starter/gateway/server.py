@@ -16,6 +16,9 @@ import re
 import json
 import copy
 import yaml
+import sqlglot
+from sqlglot.errors import ParseError, TokenError
+from sqlglot import exp
 from pathlib import Path
 from datetime import datetime, timezone
 from fastmcp.server.auth import AccessToken
@@ -138,6 +141,19 @@ def parse_structure_data(data, masking_key, keep_last, labels, patterns):
     return data
 
 
+def has_select_star(tree):
+    for select in tree.find_all(exp.Select):
+        for projection in select.expressions:
+            # SELECT * or SELECT t.*
+            if isinstance(projection, exp.Star):
+                return True
+            if isinstance(projection, exp.Column) and isinstance(
+                projection.this, exp.Star
+            ):
+                return True
+    return False
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -165,6 +181,9 @@ class PolicyMiddleware(Middleware):
         labels.extend(dlp_policy["account_labels"])
         labels.extend(dlp_policy["tax_labels"])
         pattern = dlp_policy["iban_pattern"]
+        sql_policy = POLICY["sql"]
+        allowed_tables = sql_policy["allowed_tables"]
+        forbidden_columns = sql_policy["forbidden_columns"]
         args = dict(context.message.arguments or {})
         logged_args = parse_structure_data(
             copy.deepcopy(args), keys, keep_last, labels, [pattern]
@@ -210,6 +229,122 @@ class PolicyMiddleware(Middleware):
                 f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
                 logged_args,
             )
+        if name == "erp_run_sql":
+            query = args.get("query")
+            if query:
+                try:
+                    statements = sqlglot.parse(query, read="sqlite")
+                    if len(statements) > 1:
+                        add_audit_failure(
+                            claims,
+                            name,
+                            "sql",
+                            "exactly one statement allowed",
+                            logged_args,
+                        )
+                    else:
+                        if statements[0] is None:
+                            add_audit_failure(
+                                claims,
+                                name,
+                                "sql",
+                                "query is required",
+                                logged_args,
+                            )
+
+                    if isinstance(
+                        statements[0],
+                        (exp.Select, exp.Union, exp.Intersect, exp.Except),
+                    ):
+                        found_tables = {
+                            table.name.lower()
+                            for tree in statements
+                            for table in tree.find_all(exp.Table)
+                        }
+                        # a CTE name (with x as (...)) is not a real table, so leave it out of the table check
+                        cte_names = {
+                            cte.alias.lower()
+                            for tree in statements
+                            for cte in tree.find_all(exp.CTE)
+                        }
+                        found_tables -= cte_names
+                        if found_tables <= {name.lower() for name in allowed_tables}:
+                            found_columns = {
+                                column.name.lower()
+                                for tree in statements
+                                for column in tree.find_all(exp.Column)
+                                if column.name.lower() in forbidden_columns
+                            }
+                            if found_columns:
+                                add_audit_failure(
+                                    claims,
+                                    name,
+                                    "sql",
+                                    f"column {sorted(found_columns)[0]} is not allowed",
+                                    logged_args,
+                                )
+
+                                # no forbidden column found, move ahead.
+                            if any(has_select_star(tree) for tree in statements):
+                                add_audit_failure(
+                                    claims,
+                                    name,
+                                    "sql",
+                                    "select * is not allowed; name the columns",
+                                    logged_args,
+                                )
+
+                        else:
+                            add_audit_failure(
+                                claims,
+                                name,
+                                "sql",
+                                f"table {sorted(found_tables)[0]} is not allowed",
+                                logged_args,
+                            )
+
+                    else:
+                        add_audit_failure(
+                            claims,
+                            name,
+                            "sql",
+                            "only read queries allowed",
+                            logged_args,
+                        )
+
+                except ParseError:
+                    add_audit_failure(
+                        claims,
+                        name,
+                        "sql",
+                        "could not parse the query",
+                        logged_args,
+                    )
+                except TypeError:
+                    add_audit_failure(
+                        claims,
+                        name,
+                        "sql",
+                        "invalid query format",
+                        logged_args,
+                    )
+                except TokenError:
+                    add_audit_failure(
+                        claims,
+                        name,
+                        "sql",
+                        "could not parse the query",
+                        logged_args,
+                    )
+            else:
+                add_audit_failure(
+                    claims,
+                    name,
+                    "sql",
+                    "query is required",
+                    logged_args,
+                )
+
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval

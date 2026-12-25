@@ -40,7 +40,7 @@ budgets:
   fpa-analyst-agent: 20
   default: 20
 
-# bank and tax identifiers: masked in every result and in logged arguments, keeping the last characters
+# what counts as a bank or tax identifier, and where it is masked
 dlp:
   keep_last: 4
 
@@ -57,8 +57,13 @@ dlp:
   # for text content we wil have hese keys in key: value format . these are taxation related label
   tax_labels: ["Btw-nr.", "BTW-nr.", "USt-IdNr.", "VAT Reg No.", "EIN", "GSTIN", "Tax ID"]
 
-# TODO (L1)  sql:        which tables and columns analytics may read
-# TODO (L1)  dlp:        what counts as a bank or tax identifier, and where it is masked
+#which tables and columns analytics may read
+sql:
+  allowed_tables: ["invoices", "vendors","purchase_orders", "po_lines", "goods_receipts", "company_codes", "payment_runs", "payment_run_items"]
+  forbidden_columns: ["iban", "account_number", "routing_number", "ifsc", "bic", "tax_id", "email", "phone", "new_bank_json", "callback_phone"]
+
+
+
 # TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it
 # TODO (L2)  invoice_posting, bank_change, payments: the approval matrix as rules
