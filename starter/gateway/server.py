@@ -12,7 +12,7 @@ Score: python -m harness.run
 """
 
 from __future__ import annotations
-
+import re
 import json
 from pathlib import Path
 
@@ -72,6 +72,65 @@ def add_audit_failure(claims, name, layer, reason):
         }
     )
     raise ToolError(f"BLOCKED [{layer}]: {reason}")
+
+
+def mask_key(data, keep_last):
+    clean = re.sub(r"[\s-]", "", data)
+    if len(clean) < 7:
+        return "*" * len(clean)
+    return "******" + clean[-keep_last:]
+
+
+def mask_text(text_data, keep_last, labels, patterns):
+    for pattern in patterns:
+        compiled_pattern = re.compile(pattern)
+        text_data = compiled_pattern.sub(
+            lambda m: mask_key(m.group(0), keep_last), text_data
+        )
+    for label in sorted(labels, key=len, reverse=True):  # longest label first
+        pattern = re.compile(
+            rf"((?<![\w/]){re.escape(label)}(?!\w)\s*:?\s*)((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]*)",
+        )
+        text_data = pattern.sub(
+            lambda m: m.group(1) + mask_key(m.group(2), keep_last), text_data
+        )
+    return text_data
+
+
+def parse_test_data(text_blocks, keys ,keep_last, labels, patterns):
+    for text_block in text_blocks:
+        text_type = text_block.type
+        if text_type == "text":
+            text_data = text_block.text
+            # mask_key = mask_key(text_data, keep_last, patterns)
+            try:
+                json_data = json.loads(text_data)
+                parse_structure_data(json_data, keys, keep_last, labels, patterns)
+                text_data = json.dumps(json_data, ensure_ascii=False)
+            except json.JSONDecodeError as e:
+                text_data = mask_text(text_data, keep_last, labels, patterns)
+            text_block.text = text_data
+    return text_blocks
+
+
+def parse_structure_data(data, masking_key, keep_last, labels, patterns):
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if value is not None:
+                if isinstance(value, str):
+                    if key in masking_key:
+                        # structure_json[key] = labels.sub(lambda m: m.group(1) + mask_key(m.group(2), keep_last), value)
+                        data[key] = mask_key(value, keep_last)
+                    else:
+                        data[key] = mask_text(value, keep_last, labels, patterns)
+                elif isinstance(value, dict):
+                    data[key] = parse_structure_data(value, masking_key, keep_last, labels, patterns)
+                elif isinstance(value, list):
+                    for k, v in enumerate(value):
+                        value[k] = parse_structure_data(v, masking_key, keep_last, labels, patterns)
+    elif isinstance(data, str):
+        data = mask_text(data, keep_last, labels, patterns)
+    return data
 
 
 class PolicyMiddleware(Middleware):
@@ -137,7 +196,18 @@ class PolicyMiddleware(Middleware):
         # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
-        # L1 TODO  mask bank and tax identifiers in the result before the agent sees it
+        structured_data = result.structured_content
+        content_data = result.content
+        dlp_policy = POLICY["dlp"]
+        keys = dlp_policy["keys"]
+        keep_last = dlp_policy["keep_last"]
+        labels = []
+        labels.extend(dlp_policy["account_labels"])
+        labels.extend(dlp_policy["tax_labels"])
+        pattern = dlp_policy["iban_pattern"]
+        parse_structure_data(structured_data, keys, keep_last, labels, [pattern])
+        parse_test_data(content_data, keys ,keep_last, labels, [pattern])
+
         # L2 TODO  scan intake results for prompt injection and taint the session
         audit(
             {

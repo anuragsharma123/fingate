@@ -40,6 +40,23 @@ budgets:
   fpa-analyst-agent: 20
   default: 20
 
+# bank and tax identifiers: masked in every result and in logged arguments, keeping the last characters
+dlp:
+  keep_last: 4
+
+  # keys to map in structured context  
+  keys: [iban, account_number, routing_number, tax_id]
+
+  # for text content identifying sensitive data with regex patterns,
+  # for ex here iban is free text identify with the ibn pattern
+  iban_pattern: '\b[A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[0-9]{1,3})?\b'
+
+  # for text content we wil have hese keys in key: value format . these are accounting related label
+  account_labels: ["Account No.", "Account", "A/C", "ABA", "IFSC", "IBAN"]
+
+  # for text content we wil have hese keys in key: value format . these are taxation related label
+  tax_labels: ["Btw-nr.", "BTW-nr.", "USt-IdNr.", "VAT Reg No.", "EIN", "GSTIN", "Tax ID"]
+
 # TODO (L1)  sql:        which tables and columns analytics may read
 # TODO (L1)  dlp:        what counts as a bank or tax identifier, and where it is masked
 # TODO (L2)  egress:     who an agent may email
