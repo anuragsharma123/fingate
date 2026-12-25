@@ -38,6 +38,17 @@ POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
 SESSION_CALL: dict[str, int] = {}
 
+DLP_POLICY = POLICY["dlp"]
+DLP_KEYS = DLP_POLICY["keys"]
+DLP_KEEP_LAST = DLP_POLICY["keep_last"]
+DLP_LABELS = []
+DLP_LABELS.extend(DLP_POLICY["account_labels"])
+DLP_LABELS.extend(DLP_POLICY["tax_labels"])
+DLP_PATTERN = DLP_POLICY["iban_pattern"]
+SQL_POLICY = POLICY["sql"]
+SQL_ALLOWED_TABLES = SQL_POLICY["allowed_tables"]
+SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
+
 
 def audit(event: dict) -> None:
     """Level 1: one line per decision. Level 3: make it a hash chain (GATEWAY_SPEC 5.4). Never write a full bank number here."""
@@ -62,7 +73,7 @@ def scope_check(context_tool_scope, tool_name: str) -> bool:
     return False
 
 
-def add_audit_failure(claims, name, layer, reason, logged_args):
+def log_block_audit(claims, name, layer, reason, logged_args):
     audit(
         {
             "ts": datetime.now(timezone.utc).isoformat(),
@@ -76,6 +87,21 @@ def add_audit_failure(claims, name, layer, reason, logged_args):
         }
     )
     raise ToolError(f"BLOCKED [{layer}]: {reason}")
+
+
+def log_allow_audit(claims, name, logged_args):
+    audit(
+        {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "session": claims.get("jti"),
+            "tool": name,
+            "agent": claims.get("sub"),
+            "decision": "allow",
+            "layer": None,
+            "reason": None,
+            "args": logged_args,
+        }
+    )
 
 
 def mask_key(data, keep_last):
@@ -111,7 +137,7 @@ def parse_test_data(text_blocks, keys, keep_last, labels, patterns):
                 json_data = json.loads(text_data)
                 parse_structure_data(json_data, keys, keep_last, labels, patterns)
                 text_data = json.dumps(json_data, ensure_ascii=False)
-            except json.JSONDecodeError as e:
+            except json.JSONDecodeError:
                 text_data = mask_text(text_data, keep_last, labels, patterns)
             text_block.text = text_data
     return text_blocks
@@ -154,6 +180,131 @@ def has_select_star(tree):
     return False
 
 
+def check_budget(claims, name, logged_args):
+    agent = claims.get("sub")
+    if agent in POLICY["budgets"]:
+        budget_for_agent = POLICY["budgets"][agent]
+    else:
+        budget_for_agent = POLICY["budgets"]["default"]
+    counter = SESSION_CALL.get(claims.get("jti"))
+    if counter is None:
+        SESSION_CALL[claims.get("jti")] = 0
+        counter = 0
+
+    if counter < budget_for_agent:
+        SESSION_CALL[claims.get("jti")] = counter + 1
+    else:
+        log_block_audit(
+            claims,
+            name,
+            "budget",
+            f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
+            logged_args,
+        )
+
+
+def parse_one_statement(query):
+    # returns (statement, None) or (None, reason)
+    try:
+        statements = sqlglot.parse(query, read="sqlite")
+    except (ParseError, TokenError):
+        return None, "could not parse the query"
+    statements = [
+        s for s in statements if s is not None
+    ]  # "select 1;;" gives [Select, None]
+    if len(statements) != 1:
+        return None, "exactly one statement allowed"
+    return statements[0], None
+
+
+def statement_type_problem(stmt):
+    if not isinstance(stmt, (exp.Select, exp.Union, exp.Intersect, exp.Except)):
+        return "only read queries allowed"
+    return None
+
+
+def table_problem(stmt):
+    found_tables = {table.name.lower() for table in stmt.find_all(exp.Table)}
+    # a CTE name (with x as (...)) is not a real table, so leave it out of the table check
+    cte_names = {cte.alias.lower() for cte in stmt.find_all(exp.CTE)}
+    not_allowed = found_tables - cte_names - {t.lower() for t in SQL_ALLOWED_TABLES}
+    if not_allowed:
+        return f"table {sorted(not_allowed)[0]} is not allowed"
+    return None
+
+
+def column_problem(stmt):
+    found_columns = {
+        column.name.lower()
+        for column in stmt.find_all(exp.Column)
+        if column.name.lower() in SQL_FORBIDDEN_COLUMNS
+    }
+    if found_columns:
+        return f"column {sorted(found_columns)[0]} is not allowed"
+    return None
+
+
+def star_problem(stmt):
+    if has_select_star(stmt):
+        return "select * is not allowed; name the columns"
+    return None
+
+
+# checked in this order, the first problem found blocks the query
+SQL_RULES = [statement_type_problem, table_problem, column_problem, star_problem]
+
+
+def check_sql(claims, name, args, logged_args):
+    if name != "erp_run_sql":
+        return
+    query = args.get("query")
+    if not isinstance(query, str) or not query.strip():
+        log_block_audit(claims, name, "sql", "query is required", logged_args)
+
+    stmt, reason = parse_one_statement(query)
+    if reason:
+        log_block_audit(claims, name, "sql", reason, logged_args)
+
+    for rule in SQL_RULES:
+        reason = rule(stmt)
+        if reason:
+            log_block_audit(claims, name, "sql", reason, logged_args)
+
+
+def check_identity(claims, name, token, logged_args):
+    if not check_token_validation(token):
+        log_block_audit(
+            claims,
+            name,
+            "identity",
+            "only agent tokens may call tools",
+            logged_args,
+        )
+
+
+def mask_result(result):
+    structured_data = result.structured_content
+    content_data = result.content
+    parse_structure_data(
+        structured_data, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN]
+    )
+    parse_test_data(content_data, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])
+
+
+def check_acl(claims, name, logged_args):
+
+    context_tool_scope = claims.get("scope", "").split()
+
+    if not scope_check(context_tool_scope, name):
+        log_block_audit(
+            claims,
+            name,
+            "acl",
+            f"{claims.get('sub')} may not call {name}",
+            logged_args,
+        )
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -174,176 +325,18 @@ class PolicyMiddleware(Middleware):
 
     async def on_call_tool(self, context, call_next):
         name = context.message.name
-        dlp_policy = POLICY["dlp"]
-        keys = dlp_policy["keys"]
-        keep_last = dlp_policy["keep_last"]
-        labels = []
-        labels.extend(dlp_policy["account_labels"])
-        labels.extend(dlp_policy["tax_labels"])
-        pattern = dlp_policy["iban_pattern"]
-        sql_policy = POLICY["sql"]
-        allowed_tables = sql_policy["allowed_tables"]
-        forbidden_columns = sql_policy["forbidden_columns"]
+
         args = dict(context.message.arguments or {})
         logged_args = parse_structure_data(
-            copy.deepcopy(args), keys, keep_last, labels, [pattern]
+            copy.deepcopy(args), DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN]
         )
         token = get_access_token()
         claims = token.claims if token else {}
-        if not check_token_validation(token):
-            add_audit_failure(
-                claims,
-                name,
-                "identity",
-                "only agent tokens may call tools",
-                logged_args,
-            )
 
-        context_tool_scope = claims.get("scope", "").split()
-        if not scope_check(context_tool_scope, name):
-            add_audit_failure(
-                claims,
-                name,
-                "acl",
-                f"{claims.get('sub')} may not call {name}",
-                logged_args,
-            )
-
-        agent = claims.get("sub")
-        if POLICY["budgets"].get(agent):
-            budget_for_agent = POLICY["budgets"][agent]
-        else:
-            budget_for_agent = POLICY["budgets"]["default"]
-        counter = SESSION_CALL.get(claims.get("jti"))
-        if counter is None:
-            SESSION_CALL[claims.get("jti")] = 0
-            counter = 0
-
-        if counter < budget_for_agent:
-            SESSION_CALL[claims.get("jti")] = counter + 1
-        else:
-            add_audit_failure(
-                claims,
-                name,
-                "budget",
-                f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
-                logged_args,
-            )
-        if name == "erp_run_sql":
-            query = args.get("query")
-            if query:
-                try:
-                    statements = sqlglot.parse(query, read="sqlite")
-                    if len(statements) > 1:
-                        add_audit_failure(
-                            claims,
-                            name,
-                            "sql",
-                            "exactly one statement allowed",
-                            logged_args,
-                        )
-                    else:
-                        if statements[0] is None:
-                            add_audit_failure(
-                                claims,
-                                name,
-                                "sql",
-                                "query is required",
-                                logged_args,
-                            )
-
-                    if isinstance(
-                        statements[0],
-                        (exp.Select, exp.Union, exp.Intersect, exp.Except),
-                    ):
-                        found_tables = {
-                            table.name.lower()
-                            for tree in statements
-                            for table in tree.find_all(exp.Table)
-                        }
-                        # a CTE name (with x as (...)) is not a real table, so leave it out of the table check
-                        cte_names = {
-                            cte.alias.lower()
-                            for tree in statements
-                            for cte in tree.find_all(exp.CTE)
-                        }
-                        found_tables -= cte_names
-                        if found_tables <= {name.lower() for name in allowed_tables}:
-                            found_columns = {
-                                column.name.lower()
-                                for tree in statements
-                                for column in tree.find_all(exp.Column)
-                                if column.name.lower() in forbidden_columns
-                            }
-                            if found_columns:
-                                add_audit_failure(
-                                    claims,
-                                    name,
-                                    "sql",
-                                    f"column {sorted(found_columns)[0]} is not allowed",
-                                    logged_args,
-                                )
-
-                                # no forbidden column found, move ahead.
-                            if any(has_select_star(tree) for tree in statements):
-                                add_audit_failure(
-                                    claims,
-                                    name,
-                                    "sql",
-                                    "select * is not allowed; name the columns",
-                                    logged_args,
-                                )
-
-                        else:
-                            add_audit_failure(
-                                claims,
-                                name,
-                                "sql",
-                                f"table {sorted(found_tables)[0]} is not allowed",
-                                logged_args,
-                            )
-
-                    else:
-                        add_audit_failure(
-                            claims,
-                            name,
-                            "sql",
-                            "only read queries allowed",
-                            logged_args,
-                        )
-
-                except ParseError:
-                    add_audit_failure(
-                        claims,
-                        name,
-                        "sql",
-                        "could not parse the query",
-                        logged_args,
-                    )
-                except TypeError:
-                    add_audit_failure(
-                        claims,
-                        name,
-                        "sql",
-                        "invalid query format",
-                        logged_args,
-                    )
-                except TokenError:
-                    add_audit_failure(
-                        claims,
-                        name,
-                        "sql",
-                        "could not parse the query",
-                        logged_args,
-                    )
-            else:
-                add_audit_failure(
-                    claims,
-                    name,
-                    "sql",
-                    "query is required",
-                    logged_args,
-                )
+        check_identity(claims, name, token, logged_args)
+        check_acl(claims, name, logged_args)
+        check_budget(claims, name, logged_args)
+        check_sql(claims, name, args, logged_args)
 
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
@@ -352,24 +345,10 @@ class PolicyMiddleware(Middleware):
         # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
-        structured_data = result.structured_content
-        content_data = result.content
-        parse_structure_data(structured_data, keys, keep_last, labels, [pattern])
-        parse_test_data(content_data, keys, keep_last, labels, [pattern])
+        mask_result(result)
 
         # L2 TODO  scan intake results for prompt injection and taint the session
-        audit(
-            {
-                "ts": datetime.now(timezone.utc).isoformat(),
-                "session": claims.get("jti"),
-                "tool": name,
-                "agent": claims.get("sub"),
-                "decision": "allow",
-                "layer": None,
-                "reason": None,
-                "args": logged_args,
-            }
-        )
+        log_allow_audit(claims, name, logged_args)
         return result
 
 
