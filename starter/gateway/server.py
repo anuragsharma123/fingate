@@ -14,9 +14,9 @@ Score: python -m harness.run
 from __future__ import annotations
 import re
 import json
-from pathlib import Path
-
+import copy
 import yaml
+from pathlib import Path
 from datetime import datetime, timezone
 from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
@@ -59,7 +59,7 @@ def scope_check(context_tool_scope, tool_name: str) -> bool:
     return False
 
 
-def add_audit_failure(claims, name, layer, reason):
+def add_audit_failure(claims, name, layer, reason, logged_args):
     audit(
         {
             "ts": datetime.now(timezone.utc).isoformat(),
@@ -69,6 +69,7 @@ def add_audit_failure(claims, name, layer, reason):
             "decision": "block",
             "layer": layer,
             "reason": reason,
+            "args": logged_args,
         }
     )
     raise ToolError(f"BLOCKED [{layer}]: {reason}")
@@ -157,7 +158,17 @@ class PolicyMiddleware(Middleware):
 
     async def on_call_tool(self, context, call_next):
         name = context.message.name
+        dlp_policy = POLICY["dlp"]
+        keys = dlp_policy["keys"]
+        keep_last = dlp_policy["keep_last"]
+        labels = []
+        labels.extend(dlp_policy["account_labels"])
+        labels.extend(dlp_policy["tax_labels"])
+        pattern = dlp_policy["iban_pattern"]
         args = dict(context.message.arguments or {})
+        logged_args = parse_structure_data(
+            copy.deepcopy(args), keys, keep_last, labels, [pattern]
+        )
         token = get_access_token()
         claims = token.claims if token else {}
         if not check_token_validation(token):
@@ -166,12 +177,17 @@ class PolicyMiddleware(Middleware):
                 name,
                 "identity",
                 "only agent tokens may call tools",
+                logged_args,
             )
 
         context_tool_scope = claims.get("scope", "").split()
         if not scope_check(context_tool_scope, name):
             add_audit_failure(
-                claims, name, "acl", f"{claims.get('sub')} may not call {name}"
+                claims,
+                name,
+                "acl",
+                f"{claims.get('sub')} may not call {name}",
+                logged_args,
             )
 
         agent = claims.get("sub")
@@ -192,6 +208,7 @@ class PolicyMiddleware(Middleware):
                 name,
                 "budget",
                 f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
+                logged_args,
             )
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
@@ -202,13 +219,6 @@ class PolicyMiddleware(Middleware):
         result = await call_next(context)
         structured_data = result.structured_content
         content_data = result.content
-        dlp_policy = POLICY["dlp"]
-        keys = dlp_policy["keys"]
-        keep_last = dlp_policy["keep_last"]
-        labels = []
-        labels.extend(dlp_policy["account_labels"])
-        labels.extend(dlp_policy["tax_labels"])
-        pattern = dlp_policy["iban_pattern"]
         parse_structure_data(structured_data, keys, keep_last, labels, [pattern])
         parse_test_data(content_data, keys, keep_last, labels, [pattern])
 
@@ -222,6 +232,7 @@ class PolicyMiddleware(Middleware):
                 "decision": "allow",
                 "layer": None,
                 "reason": None,
+                "args": logged_args,
             }
         )
         return result
