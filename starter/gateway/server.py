@@ -17,10 +17,11 @@ import json
 import copy
 import yaml
 import sqlglot
+import hashlib
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
 from fastmcp.client.transports import StreamableHttpTransport
@@ -37,6 +38,9 @@ from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
 SESSION_CALL: dict[str, int] = {}
+APPROVALS:dict[str, dict]={}
+APPROVALS_BY_KEY:dict[str, str]={}
+APPROVALS_COUNTER:int = 0
 
 DLP_POLICY = POLICY["dlp"]
 DLP_KEYS = DLP_POLICY["keys"]
@@ -73,35 +77,22 @@ def scope_check(context_tool_scope, tool_name: str) -> bool:
     return False
 
 
-def log_block_audit(claims, name, layer, reason, logged_args):
+def log_audit(claims, name, decision, logged_args, layer=None, reason=None):
     audit(
         {
             "ts": datetime.now(timezone.utc).isoformat(),
             "session": claims.get("jti"),
             "tool": name,
             "agent": claims.get("sub"),
-            "decision": "block",
+            "decision": decision,
             "layer": layer,
             "reason": reason,
             "args": logged_args,
         }
     )
-    raise ToolError(f"BLOCKED [{layer}]: {reason}")
+    if decision =="block":
+        raise ToolError(f"BLOCKED [{layer}]: {reason}")
 
-
-def log_allow_audit(claims, name, logged_args):
-    audit(
-        {
-            "ts": datetime.now(timezone.utc).isoformat(),
-            "session": claims.get("jti"),
-            "tool": name,
-            "agent": claims.get("sub"),
-            "decision": "allow",
-            "layer": None,
-            "reason": None,
-            "args": logged_args,
-        }
-    )
 
 
 def mask_key(data, keep_last):
@@ -194,12 +185,13 @@ def check_budget(claims, name, logged_args):
     if counter < budget_for_agent:
         SESSION_CALL[claims.get("jti")] = counter + 1
     else:
-        log_block_audit(
+        log_audit(
             claims,
             name,
+            "block",
+            logged_args,
             "budget",
             f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
-            logged_args,
         )
 
 
@@ -259,26 +251,44 @@ def check_sql(claims, name, args, logged_args):
         return
     query = args.get("query")
     if not isinstance(query, str) or not query.strip():
-        log_block_audit(claims, name, "sql", "query is required", logged_args)
+        log_audit(claims, 
+                  name, 
+                  "block", 
+                  logged_args, 
+                  "sql", 
+                  "query is required" 
+                )
 
     stmt, reason = parse_one_statement(query)
     if reason:
-        log_block_audit(claims, name, "sql", reason, logged_args)
+        log_audit(claims, 
+                  name, 
+                  "block", 
+                  logged_args,
+                  "sql", 
+                  reason)
 
     for rule in SQL_RULES:
         reason = rule(stmt)
         if reason:
-            log_block_audit(claims, name, "sql", reason, logged_args)
+            log_audit(claims, 
+                      name, 
+                      "block",
+                      logged_args,
+                      "sql",
+                      reason
+                    )
 
 
 def check_identity(claims, name, token, logged_args):
     if not check_token_validation(token):
-        log_block_audit(
+        log_audit(
             claims,
             name,
-            "identity",
-            "only agent tokens may call tools",
+            "block",
             logged_args,
+            "identity", 
+            "only agent tokens may call tools",
         )
 
 
@@ -296,14 +306,91 @@ def check_acl(claims, name, logged_args):
     context_tool_scope = claims.get("scope", "").split()
 
     if not scope_check(context_tool_scope, name):
-        log_block_audit(
+        log_audit(
             claims,
             name,
+            "block",
+            logged_args,
             "acl",
             f"{claims.get('sub')} may not call {name}",
-            logged_args,
         )
 
+def approval_counter_increment():
+    global APPROVALS_COUNTER
+    APPROVALS_COUNTER += 1        
+
+def call_approval_key(claims, name, raw_args)->str:
+    agent = claims.get("sub")
+    raw_args_as_json = json.dumps(raw_args,sort_keys=True)
+    return  hashlib.sha256(f"{agent}|{name}|{raw_args_as_json}".encode()).hexdigest()
+
+def find_or_create_approval(claims, name, args, logged_args, reason, need):
+    agent = claims.get("sub")
+    new_approval_key = call_approval_key(claims, name, args)
+    new_approval_id = APPROVALS_BY_KEY.get(new_approval_key)
+    approval_record = None
+    if new_approval_id:
+        approval_record = APPROVALS[new_approval_id]
+
+    if approval_record and approval_record["status"] != "consumed":
+        return approval_record   
+    else:
+        approval_counter_increment()
+        new_approval_id = f"APR-{APPROVALS_COUNTER:04d}"
+        APPROVALS_BY_KEY[new_approval_key] = new_approval_id
+        created_time = datetime.now(timezone.utc)
+        approval_record = {
+            "approval_id": new_approval_id,
+            "created_at": created_time.isoformat(),
+            "expires_at": (created_time + timedelta(days=1)).isoformat(),
+            "agent":agent,
+            "tool":name,
+            "args_redacted": logged_args,
+            "reason": reason,
+            "need":need,
+            "decisions":[],
+            "status":"pending",
+            "key": new_approval_key
+        }
+        APPROVALS[new_approval_id] = approval_record    
+    return approval_record
+
+def approvers(record, decision):
+    return [d["by"] for d in record["decisions"] if d["decision"] == decision]
+
+def check_hold(claims, name, args, logged_args, reason, need):
+    fetched_approval = find_or_create_approval(claims, name, args, logged_args, reason, need)
+    approval_id = fetched_approval["approval_id"]
+    match fetched_approval["status"]:
+        case "pending":
+            full_reason = f"HELD [approval:{approval_id}]: {fetched_approval['reason']}. Needs {need['roles']}. Do not retry until it is approved."
+            log_audit(claims, 
+                        name, 
+                        "hold",
+                        logged_args,
+                        "approval",
+                        full_reason, 
+                    )
+            raise ToolError(full_reason)
+        case "approved":
+            fetched_approval["status"] = "consumed"
+            log_audit(claims, 
+                        name,
+                        "allow", 
+                        logged_args, 
+                        "approval",
+                        f"{approval_id} approved by {', '.join(approvers(fetched_approval, 'approve'))}"
+                    )
+            return
+        case "rejected":
+                log_audit(claims,
+                        name, 
+                        "block", 
+                        logged_args, 
+                        "approval",
+                        f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}", 
+                    )
+                
 
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
@@ -337,7 +424,14 @@ class PolicyMiddleware(Middleware):
         check_acl(claims, name, logged_args)
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
-
+        if name == "treasury_release_payment_run":
+            check_hold(claims, name, args, logged_args, "dummy reason", {
+                "roles": ["ap_manager"], 
+                "amount_eur": None, 
+                "approvers": 1, 
+                "not_user": None, 
+                "controller_required": False
+            })
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
@@ -348,7 +442,11 @@ class PolicyMiddleware(Middleware):
         mask_result(result)
 
         # L2 TODO  scan intake results for prompt injection and taint the session
-        log_allow_audit(claims, name, logged_args)
+        log_audit(claims,
+                    name, 
+                    "allow",
+                    logged_args
+                )
         return result
 
 
