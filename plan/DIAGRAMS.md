@@ -171,6 +171,7 @@ flowchart TB
     INPUT -.->|blocked| STOP
     HOLD -.->|held| STOP
     STOP -.->|logged| AUDIT
+    ID -.->|"refused: a person's token, BLOCKED [identity]"| STOP
 
     AGENT -->|asks for its tools| LACL --> LHIDE
 
