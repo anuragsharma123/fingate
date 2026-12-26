@@ -73,7 +73,12 @@ bank_change:
 egress:
   internal_domains: [arvenza-group.com]
   vendor_contacts_file: data/policy-data/vendor_contacts.csv
-  
+
+invoice_posting:
+  auto_post_limit_eur: 100000
+  window_days: 3
+  approver_roles: [ap_manager, finance_controller, treasury_director, cfo]
+
 
 # TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it

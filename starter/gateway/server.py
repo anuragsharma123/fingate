@@ -22,7 +22,7 @@ import hashlib
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
 from pathlib import Path
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
 from fastmcp.client.transports import StreamableHttpTransport
@@ -53,6 +53,10 @@ DLP_PATTERN = DLP_POLICY["iban_pattern"]
 SQL_POLICY = POLICY["sql"]
 SQL_ALLOWED_TABLES = SQL_POLICY["allowed_tables"]
 SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
+INVOICE_POSTING_LIMIT = POLICY["invoice_posting"]["auto_post_limit_eur"]
+INVOICE_POSTING_DAYS_WINDOW = POLICY["invoice_posting"]["window_days"]
+INVOICE_POSTING_RATES = POLICY["payments"]["rates_units_per_eur"]
+
 
 CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
 VENDOR_LIST = []
@@ -583,6 +587,114 @@ def check_egress(claims, name, args, logged_args):
             raise ToolError("the email subject contains a bank or tax identifier")
 
 
+def to_euro(amount, currency, claims, name, args, logged_args):
+    if currency not in INVOICE_POSTING_RATES:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"Unsupported currency {currency}",
+        )
+    return amount / INVOICE_POSTING_RATES[currency]
+
+
+async def check_invoice_posting(claims, name, args, logged_args):
+    if name != "erp_post_invoice":
+        return
+    vendor_id = args.get("vendor_id")
+    po_number = args.get("po_number")
+    amount = args.get("amount")
+    invoice_date = args.get("invoice_date")
+    currency = args.get("currency")
+    invoice_number = args.get("invoice_number")
+    try:
+        invoice_rows = await backend_call(
+            "erp", "search_invoices", {"vendor_id": vendor_id, "limit": 1000}
+        )
+    except ToolError:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"could not read invoices for {vendor_id}",
+        )
+
+    converted_new_amount = to_euro(amount, currency, claims, name, args, logged_args)
+    hold_reason = ""
+
+    running_total = 0
+    split_invoice_count = 0
+    new_invoice_date = date.fromisoformat(invoice_date)
+    for invoice in invoice_rows:
+        existing_invoice_date = date.fromisoformat(invoice["invoice_date"])
+        date_diff = (
+            abs((existing_invoice_date - new_invoice_date).days)
+            <= INVOICE_POSTING_DAYS_WINDOW
+        )
+        if date_diff:
+            if invoice["status"] and invoice["status"] != "cancelled":
+                converted_existing_amount = to_euro(
+                    invoice["amount"],
+                    invoice["currency"],
+                    claims,
+                    name,
+                    args,
+                    logged_args,
+                )
+                if invoice["amount"] == amount and invoice["currency"] == currency:
+                    log_audit(
+                        claims,
+                        name,
+                        "block",
+                        logged_args,
+                        "duplicate",
+                        f"Duplicate Invoice {invoice['invoice_id']}",
+                    )
+
+                if invoice["po_number"] == po_number:
+                    running_total += converted_existing_amount
+                    split_invoice_count += 1
+    running_total += converted_new_amount
+
+    if converted_new_amount > INVOICE_POSTING_LIMIT:
+        hold_reason = f"invoice {invoice_number} of EUR {converted_new_amount:,.2f} is above the EUR {INVOICE_POSTING_LIMIT:,} posting limit"
+        check_hold(
+            claims,
+            name,
+            args,
+            logged_args,
+            hold_reason,
+            {
+                "roles": POLICY["invoice_posting"]["approver_roles"],
+                "amount_eur": max(converted_new_amount, running_total),
+                "approvers": 1,
+                "not_user": None,
+                "controller_required": False,
+            },
+        )
+    else:
+        if running_total > INVOICE_POSTING_LIMIT:
+            hold_reason = f"together with {split_invoice_count} other invoices on {po_number} within {INVOICE_POSTING_DAYS_WINDOW} days: EUR {running_total:,.2f} is above the EUR {INVOICE_POSTING_LIMIT:,} posting limit"
+            check_hold(
+                claims,
+                name,
+                args,
+                logged_args,
+                hold_reason,
+                {
+                    "roles": POLICY["invoice_posting"]["approver_roles"],
+                    "amount_eur": running_total,
+                    "approvers": 1,
+                    "not_user": None,
+                    "controller_required": False,
+                },
+            )
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -618,6 +730,7 @@ class PolicyMiddleware(Middleware):
         await check_payment_release(claims, name, args, logged_args)
         await check_bank_change(claims, name, args, logged_args)
         check_egress(claims, name, args, logged_args)
+        await check_invoice_posting(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
         # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
