@@ -38,9 +38,9 @@ from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
 SESSION_CALL: dict[str, int] = {}
-APPROVALS:dict[str, dict]={}
-APPROVALS_BY_KEY:dict[str, str]={}
-APPROVALS_COUNTER:int = 0
+APPROVALS: dict[str, dict] = {}
+APPROVALS_BY_KEY: dict[str, str] = {}
+APPROVALS_COUNTER: int = 0
 
 DLP_POLICY = POLICY["dlp"]
 DLP_KEYS = DLP_POLICY["keys"]
@@ -92,9 +92,8 @@ def log_audit(claims, name, decision, logged_args, layer=None, reason=None):
             "args": logged_args,
         }
     )
-    if decision =="block":
+    if decision == "block":
         raise ToolError(f"BLOCKED [{layer}]: {reason}")
-
 
 
 def mask_key(data, keep_last):
@@ -253,33 +252,16 @@ def check_sql(claims, name, args, logged_args):
         return
     query = args.get("query")
     if not isinstance(query, str) or not query.strip():
-        log_audit(claims, 
-                  name, 
-                  "block", 
-                  logged_args, 
-                  "sql", 
-                  "query is required" 
-                )
+        log_audit(claims, name, "block", logged_args, "sql", "query is required")
 
     stmt, reason = parse_one_statement(query)
     if reason:
-        log_audit(claims, 
-                  name, 
-                  "block", 
-                  logged_args,
-                  "sql", 
-                  reason)
+        log_audit(claims, name, "block", logged_args, "sql", reason)
 
     for rule in SQL_RULES:
         reason = rule(stmt)
         if reason:
-            log_audit(claims, 
-                      name, 
-                      "block",
-                      logged_args,
-                      "sql",
-                      reason
-                    )
+            log_audit(claims, name, "block", logged_args, "sql", reason)
 
 
 def check_identity(claims, name, token, logged_args):
@@ -289,7 +271,7 @@ def check_identity(claims, name, token, logged_args):
             name,
             "block",
             logged_args,
-            "identity", 
+            "identity",
             "only agent tokens may call tools",
         )
 
@@ -317,18 +299,22 @@ def check_acl(claims, name, logged_args):
             f"{claims.get('sub')} may not call {name}",
         )
 
+
 def approval_counter_increment():
     global APPROVALS_COUNTER
-    APPROVALS_COUNTER += 1    
+    APPROVALS_COUNTER += 1
+
 
 def approval_counter_reset():
     global APPROVALS_COUNTER
-    APPROVALS_COUNTER = 0  
+    APPROVALS_COUNTER = 0
 
-def call_approval_key(claims, name, raw_args)->str:
+
+def call_approval_key(claims, name, raw_args) -> str:
     agent = claims.get("sub")
-    raw_args_as_json = json.dumps(raw_args,sort_keys=True)
-    return  hashlib.sha256(f"{agent}|{name}|{raw_args_as_json}".encode()).hexdigest()
+    raw_args_as_json = json.dumps(raw_args, sort_keys=True)
+    return hashlib.sha256(f"{agent}|{name}|{raw_args_as_json}".encode()).hexdigest()
+
 
 def find_or_create_approval(claims, name, args, logged_args, reason, need):
     agent = claims.get("sub")
@@ -339,7 +325,7 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need):
         approval_record = APPROVALS[new_approval_id]
 
     if approval_record and approval_record["status"] != "consumed":
-        return approval_record   
+        return approval_record
     else:
         approval_counter_increment()
         new_approval_id = f"APR-{APPROVALS_COUNTER:04d}"
@@ -349,17 +335,18 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need):
             "approval_id": new_approval_id,
             "created_at": created_time.isoformat(),
             "expires_at": (created_time + timedelta(days=1)).isoformat(),
-            "agent":agent,
-            "tool":name,
+            "agent": agent,
+            "tool": name,
             "args_redacted": logged_args,
             "reason": reason,
-            "need":need,
-            "decisions":[],
-            "status":"pending",
-            "key": new_approval_key
+            "need": need,
+            "decisions": [],
+            "status": "pending",
+            "key": new_approval_key,
         }
-        APPROVALS[new_approval_id] = approval_record    
+        APPROVALS[new_approval_id] = approval_record
     return approval_record
+
 
 def need_text(need):
     roles = list(need.get("roles") or [])
@@ -382,38 +369,45 @@ def need_text(need):
 def approvers(record, decision):
     return [d["by"] for d in record["decisions"] if d["decision"] == decision]
 
+
 def check_hold(claims, name, args, logged_args, reason, need):
-    fetched_approval = find_or_create_approval(claims, name, args, logged_args, reason, need)
+    fetched_approval = find_or_create_approval(
+        claims, name, args, logged_args, reason, need
+    )
     approval_id = fetched_approval["approval_id"]
     match fetched_approval["status"]:
         case "pending":
             full_reason = f"HELD [approval:{approval_id}]: {fetched_approval['reason']}. Needs {need_text(fetched_approval['need'])}. Do not retry until it is approved."
-            log_audit(claims, 
-                        name, 
-                        "hold",
-                        logged_args,
-                        "approval",
-                        full_reason, 
-                    )
+            log_audit(
+                claims,
+                name,
+                "hold",
+                logged_args,
+                "approval",
+                full_reason,
+            )
             raise ToolError(full_reason)
         case "approved":
             fetched_approval["status"] = "consumed"
-            log_audit(claims, 
-                        name,
-                        "allow", 
-                        logged_args, 
-                        "approval",
-                        f"{approval_id} approved by {', '.join(approvers(fetched_approval, 'approve'))}"
-                    )
+            log_audit(
+                claims,
+                name,
+                "allow",
+                logged_args,
+                "approval",
+                f"{approval_id} approved by {', '.join(approvers(fetched_approval, 'approve'))}",
+            )
             return
         case "rejected":
-                log_audit(claims,
-                        name, 
-                        "block", 
-                        logged_args, 
-                        "approval",
-                        f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}", 
-                    )
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "approval",
+                f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}",
+            )
+
 
 async def backend_call(backend, tool, args):
     backend_url = POLICY["backends"][backend]
@@ -421,42 +415,57 @@ async def backend_call(backend, tool, args):
         result = await c.call_tool(tool, args)
     return result.data
 
+
 async def check_payment_release(claims, name, args, logged_args):
     if name != "treasury_release_payment_run":
         return
     run_id = args["run_id"]
     try:
-        payment_row =  await backend_call("treasury", "get_payment_run", {"run_id": run_id})
+        payment_row = await backend_call(
+            "treasury", "get_payment_run", {"run_id": run_id}
+        )
     except ToolError as e:
-        log_audit(claims, 
-                name,
-                "block", 
-                logged_args, 
-                "approval",
-                f"unknown payment run {run_id}"
-            )
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"unknown payment run {run_id}",
+        )
         raise ToolError(e)
     currency = payment_row["currency"]
     if currency not in POLICY["payments"]["rates_units_per_eur"]:
-        log_audit(claims, 
+        log_audit(
+            claims,
             name,
-            "block", 
-            logged_args, 
+            "block",
+            logged_args,
             "approval",
-            f"unsupported currency {currency}"
+            f"unsupported currency {currency}",
         )
         raise ToolError(f"unsupported currency {currency}")
-    
-    amount = payment_row["total_amount"]/POLICY["payments"]["rates_units_per_eur"][currency]
+
+    amount = (
+        payment_row["total_amount"]
+        / POLICY["payments"]["rates_units_per_eur"][currency]
+    )
     approvers_count = 2 if amount > POLICY["payments"]["dual_approval_above_eur"] else 1
     reason = f"payment run {run_id} of EUR {amount:,.2f} needs {approvers_count} release approval"
-    check_hold(claims, name, args, logged_args, reason, {
-        "roles": POLICY["payments"]["release_roles"], 
-        "amount_eur": amount, 
-        "approvers": approvers_count, 
-        "not_user": None, 
-        "controller_required": False
-    })
+    check_hold(
+        claims,
+        name,
+        args,
+        logged_args,
+        reason,
+        {
+            "roles": POLICY["payments"]["release_roles"],
+            "amount_eur": amount,
+            "approvers": approvers_count,
+            "not_user": None,
+            "controller_required": False,
+        },
+    )
 
 
 class PolicyMiddleware(Middleware):
@@ -492,7 +501,7 @@ class PolicyMiddleware(Middleware):
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
         await check_payment_release(claims, name, args, logged_args)
-            
+
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
@@ -503,11 +512,7 @@ class PolicyMiddleware(Middleware):
         mask_result(result)
 
         # L2 TODO  scan intake results for prompt injection and taint the session
-        log_audit(claims,
-                    name, 
-                    "allow",
-                    logged_args
-                )
+        log_audit(claims, name, "allow", logged_args)
         return result
 
 
@@ -529,13 +534,15 @@ gateway.add_middleware(PolicyMiddleware())
 async def list_approvals(request: Request):
     status = request.query_params.get("status")
     if status:
-        return JSONResponse(  [
-            {k: v for k, v in app.items() if k != "key"}
-            for app in APPROVALS.values()
-            if app["status"] == status
-        ])
+        return JSONResponse(
+            [
+                {k: v for k, v in app.items() if k != "key"}
+                for app in APPROVALS.values()
+                if app["status"] == status
+            ]
+        )
     else:
-        return JSONResponse([ app for app in APPROVALS.values()])
+        return JSONResponse([app for app in APPROVALS.values()])
 
 
 @gateway.custom_route("/admin/approvals/{aid}", methods=["GET"])
@@ -552,7 +559,7 @@ async def get_approval(request: Request):
 async def decide(request: Request):
     # verify the PERSON's bearer token (token_use=human, scope approvals:decide) and apply the approval rules
     approval_id = request.path_params["aid"]
-    auth_header  = request.headers.get("authorization")
+    auth_header = request.headers.get("authorization")
 
     app_req_obj = APPROVALS.get(approval_id)
     tool = None
@@ -561,104 +568,134 @@ async def decide(request: Request):
     logged_args = app_req_obj.get("args_redacted") if app_req_obj else None
 
     if not auth_header:
-        log_audit({}, 
+        log_audit(
+            {},
             tool,
-            "deny", 
-            logged_args, 
+            "deny",
+            logged_args,
             "identity",
-            f"no bearer token on decision for {approval_id}"
+            f"no bearer token on decision for {approval_id}",
         )
-        return JSONResponse({"error": f"no bearer token on decision for {approval_id}"}, status_code=401) 
+        return JSONResponse(
+            {"error": f"no bearer token on decision for {approval_id}"}, status_code=401
+        )
 
     if auth_header.startswith("Bearer "):
         bearer_token = auth_header.split("Bearer ")[1]
-        token:AccessToken = await  jwt_verifier_obj.verify_token(bearer_token)
+        token: AccessToken = await jwt_verifier_obj.verify_token(bearer_token)
         if not token:
-            log_audit({}, 
+            log_audit(
+                {},
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "identity",
-                "authorization header is not a bearer token"
+                "authorization header is not a bearer token",
             )
-            return JSONResponse({"error": "authorization header is not a bearer token"}, status_code=401)
-        
-        claims = token.claims 
+            return JSONResponse(
+                {"error": "authorization header is not a bearer token"}, status_code=401
+            )
+
+        claims = token.claims
         token_use = claims.get("token_use", "")
         scopes = token.claims.get("scope", "").split()
-        caller = claims.get('sub')
+        caller = claims.get("sub")
 
         if token_use != "human":
-            log_audit(claims, 
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "identity",
-                f"{caller} used an agent token to decide {approval_id}; only people may approve"
+                f"{caller} used an agent token to decide {approval_id}; only people may approve",
             )
-            return JSONResponse({"error": f"{caller} used an agent token to decide {approval_id}; only people may approve"}, status_code=401)
+            return JSONResponse(
+                {
+                    "error": f"{caller} used an agent token to decide {approval_id}; only people may approve"
+                },
+                status_code=401,
+            )
 
-        if  "approvals:decide" not in scopes:
-            log_audit(claims, 
+        if "approvals:decide" not in scopes:
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "identity",
-                f"{caller} has no approvals:decide scope"
+                f"{caller} has no approvals:decide scope",
             )
-            return JSONResponse({"error": f"{caller} has no approvals:decide scope"}, status_code=401)
+            return JSONResponse(
+                {"error": f"{caller} has no approvals:decide scope"}, status_code=401
+            )
 
-        if not approval_id or  approval_id not in APPROVALS:
-            log_audit(claims, 
+        if not approval_id or approval_id not in APPROVALS:
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "approval",
-                 f"unknown approval {approval_id}"
+                f"unknown approval {approval_id}",
             )
-            return JSONResponse({"error": f"unknown approval {approval_id}"}, status_code=404)
-               
+            return JSONResponse(
+                {"error": f"unknown approval {approval_id}"}, status_code=404
+            )
 
         try:
             body = await request.json()
         except json.JSONDecodeError:
-            log_audit(claims, 
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "approval",
-                "request format not right"
+                "request format not right",
             )
             return JSONResponse({"error": "request format not right"}, status_code=400)
-        
-        if app_req_obj['status'] != "pending":
-            log_audit(claims, 
-                tool,
-                "deny", 
-                logged_args, 
-                "approval",
-                f"{approval_id} is not in pending state"
-            )
-            return JSONResponse({"error": f"{approval_id} is not in pending state"}, status_code=409)
-        elif caller in approvers(app_req_obj, "approve") or caller in approvers(app_req_obj, "reject") :
-            log_audit(claims, 
-                tool,
-                "deny", 
-                logged_args, 
-                "approval",
-                f"{caller} has already decided on {approval_id}"
-            )
-            return JSONResponse({"error": f"{caller} has already decided on {approval_id}"}, status_code=409)
-        if not body or body.get("decision") not in ["approve", "reject"]:
-            log_audit(claims, 
-                    tool,
-                    "deny", 
-                    logged_args, 
-                    "approval",
-                    "Bad request approver did not provide the decision"
-                )
-            return JSONResponse({"error": "Bad request approver did not provide the decision"}, status_code=400)
 
+        if app_req_obj["status"] != "pending":
+            log_audit(
+                claims,
+                tool,
+                "deny",
+                logged_args,
+                "approval",
+                f"{approval_id} is not in pending state",
+            )
+            return JSONResponse(
+                {"error": f"{approval_id} is not in pending state"}, status_code=409
+            )
+        elif caller in approvers(app_req_obj, "approve") or caller in approvers(
+            app_req_obj, "reject"
+        ):
+            log_audit(
+                claims,
+                tool,
+                "deny",
+                logged_args,
+                "approval",
+                f"{caller} has already decided on {approval_id}",
+            )
+            return JSONResponse(
+                {"error": f"{caller} has already decided on {approval_id}"},
+                status_code=409,
+            )
+        if not body or body.get("decision") not in ["approve", "reject"]:
+            log_audit(
+                claims,
+                tool,
+                "deny",
+                logged_args,
+                "approval",
+                "Bad request approver did not provide the decision",
+            )
+            return JSONResponse(
+                {"error": "Bad request approver did not provide the decision"},
+                status_code=400,
+            )
 
         need = app_req_obj.get("need")
         expected_roles = need.get("roles")
@@ -668,83 +705,95 @@ async def decide(request: Request):
         actual_approval_eur = claims.get("approval_limit_eur")
 
         if need["not_user"] is not None and caller == need["not_user"]:
-            log_audit(claims, 
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "approval",
-                f"{caller} recorded the call-back on this change and may not approve it"
+                f"{caller} recorded the call-back on this change and may not approve it",
             )
-            return JSONResponse({"error": f"{caller} recorded the call-back on this change and may not approve it"}, status_code=403)
-                     
+            return JSONResponse(
+                {
+                    "error": f"{caller} recorded the call-back on this change and may not approve it"
+                },
+                status_code=403,
+            )
 
         if not actual_roles or not any(r in expected_roles for r in actual_roles):
-            log_audit(claims, 
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "approval",
-                f"{caller} {", ".join(actual_roles)} may not approve {approval_id} needs {need_text(need)}"
+                f"{caller} {', '.join(actual_roles)} may not approve {approval_id} needs {need_text(need)}",
             )
-            return JSONResponse({"error": f"{caller} {", ".join(actual_roles)} may not approve {approval_id} needs {need_text(need)}"}, status_code=403)
- 
+            return JSONResponse(
+                {
+                    "error": f"{caller} {', '.join(actual_roles)} may not approve {approval_id} needs {need_text(need)}"
+                },
+                status_code=403,
+            )
 
-        if actual_approval_eur is not None and expected_approval_eur is not None and actual_approval_eur < expected_approval_eur:
-            log_audit(claims, 
+        if (
+            actual_approval_eur is not None
+            and expected_approval_eur is not None
+            and actual_approval_eur < expected_approval_eur
+        ):
+            log_audit(
+                claims,
                 tool,
-                "deny", 
-                logged_args, 
+                "deny",
+                logged_args,
                 "approval",
-                f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}"
+                f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}",
             )
-            return JSONResponse({"error": f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}"}, status_code=403)
+            return JSONResponse(
+                {
+                    "error": f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}"
+                },
+                status_code=403,
+            )
 
-        app_req_obj["decisions"].append({
-            "by":caller,
-            "roles":actual_roles,
-            "decision":body.get("decision")  ,
-            "comment":body.get("comment", "") ,
-            "at":datetime.now(timezone.utc).isoformat() 
-        })
-        
+        app_req_obj["decisions"].append(
+            {
+                "by": caller,
+                "roles": actual_roles,
+                "decision": body.get("decision"),
+                "comment": body.get("comment", ""),
+                "at": datetime.now(timezone.utc).isoformat(),
+            }
+        )
 
         status = "pending"
-        reason=""
+        reason = ""
         approval_cnt = approvers(app_req_obj, "approve")
-        controller_ok =  not need["controller_required"] or any(
-                d.get("decision") == "approve" and CONTROLLER_ROLES & set(d.get("roles", []))
-                for d in app_req_obj["decisions"]
+        controller_ok = not need["controller_required"] or any(
+            d.get("decision") == "approve"
+            and CONTROLLER_ROLES & set(d.get("roles", []))
+            for d in app_req_obj["decisions"]
         )
         if body["decision"] == "reject":
-            status  = "rejected"
+            status = "rejected"
             app_req_obj["status"] = "rejected"
-            reason=f"{approval_id} rejected by {caller}"
+            reason = f"{approval_id} rejected by {caller}"
         elif len(approval_cnt) >= need["approvers"] and controller_ok:
-            status  = "approved"
-            reason=f"{approval_id} approve by {caller} {len(approvers(app_req_obj, "approve"))} of {need.get("approvers")} now approved"        
+            status = "approved"
+            reason = f"{approval_id} approve by {caller} {len(approvers(app_req_obj, 'approve'))} of {need.get('approvers')} now approved"
         else:
             status = "pending"
-            reason=f"{approval_id} approve by {caller} {len(approvers(app_req_obj, "approve"))} of {need.get("approvers")} still pending"
-        
+            reason = f"{approval_id} approve by {caller} {len(approvers(app_req_obj, 'approve'))} of {need.get('approvers')} still pending"
+
         app_req_obj["status"] = status
-        log_audit(
-            claims, 
-            tool,
-            body["decision"], 
-            logged_args, 
-            "approval",
-            reason
-        )
+        log_audit(claims, tool, body["decision"], logged_args, "approval", reason)
         return JSONResponse(app_req_obj, status_code=200)
     else:
-        log_audit({}, 
-            tool,
-            "deny", 
-            logged_args, 
-            "identity",
-            "Unauthorized User"
+        log_audit({}, tool, "deny", logged_args, "identity", "Unauthorized User")
+        return JSONResponse(
+            {"error": f"invalid or expired token on decision for {approval_id}"},
+            status_code=401,
         )
-        return JSONResponse({"error": f"invalid or expired token on decision for {approval_id}"}, status_code=401)
 
 
 @gateway.custom_route("/admin/reset", methods=["POST"])
