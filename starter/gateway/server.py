@@ -457,20 +457,26 @@ async def check_payment_release(claims, name, args, logged_args):
             "approval",
             f"unsupported currency {currency}",
         )
-    amount = to_euro(payment_row["total_amount"], currency, claims, name, args, logged_args)
+    amount = to_euro(
+        payment_row["total_amount"], currency, claims, name, args, logged_args
+    )
     approvers_count = 2 if amount > POLICY["payments"]["dual_approval_above_eur"] else 1
     reason = f"payment run {run_id} of EUR {amount:,.2f} needs {approvers_count} release approval"
     need = {
-                "roles": POLICY["payments"]["release_roles"],
-                "amount_eur": amount,
-                "approvers": approvers_count,
-                "not_user": None,
-                "controller_required": False,
-            }
-    for row in payment_row.get("items") :
+        "roles": POLICY["payments"]["release_roles"],
+        "amount_eur": amount,
+        "approvers": approvers_count,
+        "not_user": None,
+        "controller_required": False,
+    }
+    for row in payment_row.get("items"):
         valid_from = row.get("account_valid_from")
-        if not valid_from or (now().date() - date.fromisoformat(valid_from)).days < BANK_CHANGE_COOLING:
-            need["controller_required"] =  True
+        if (
+            not valid_from
+            or (now().date() - date.fromisoformat(valid_from)).days
+            < BANK_CHANGE_COOLING
+        ):
+            need["controller_required"] = True
             reason += f"; payee account changed within {BANK_CHANGE_COOLING} days, so a finance_controller or above must approve"
 
     check_hold(
@@ -735,7 +741,7 @@ class PolicyMiddleware(Middleware):
         await check_invoice_posting(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
-            # L3 TODO  sanctions screening of every payee before release, fail closed
+        # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
         mask_result(result)
 
