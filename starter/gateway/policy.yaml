@@ -70,6 +70,11 @@ payments:
 bank_change:
   approver_roles: ["finance_controller", "treasury_director", "cfo"]
 
+egress:
+  internal_domains: [arvenza-group.com]
+  vendor_contacts_file: data/policy-data/vendor_contacts.csv
+  
+
 # TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it
 # TODO (L2)  invoice_posting, bank_change, payments: the approval matrix as rules

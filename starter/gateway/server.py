@@ -16,6 +16,7 @@ import re
 import json
 import copy
 import yaml
+import csv
 import sqlglot
 import hashlib
 from sqlglot.errors import ParseError, TokenError
@@ -54,6 +55,14 @@ SQL_ALLOWED_TABLES = SQL_POLICY["allowed_tables"]
 SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
 
 CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
+VENDOR_LIST = []
+ALLOWED_DOMAINS = POLICY["egress"]["internal_domains"]
+ALLOWED_EMAILS: set[str] = set()
+with open(
+    f"{ROOT}/{POLICY['egress']['vendor_contacts_file']}", newline="", encoding="utf-8"
+) as f:
+    VENDOR_LIST = list(csv.DictReader(f))
+    ALLOWED_EMAILS = {r["email"].strip().lower() for r in VENDOR_LIST if r.get("email")}
 
 
 def audit(event: dict) -> None:
@@ -506,6 +515,74 @@ async def check_bank_change(claims, name, args, logged_args):
     )
 
 
+def is_allowed(email: str) -> bool:
+    if not email or "@" not in email:
+        return False
+    email = email.strip().lower()
+    domain = email.rsplit("@", 1)[1]
+    return domain in ALLOWED_DOMAINS or email in ALLOWED_EMAILS
+
+
+def check_egress(claims, name, args, logged_args):
+    if name != "comms_send_email":
+        return
+    to_list = args.get("to") if args.get("to") else []
+    cc_list = args.get("cc") if args.get("cc") else []
+
+    if not to_list:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "egress",
+            "To recipient must be a list",
+        )
+        raise ToolError("To recipient must be a list")
+    all_recipient_list = []
+    all_recipient_list.extend(to_list)
+    all_recipient_list.extend(cc_list)
+
+    for recipient in all_recipient_list:
+        if not is_allowed(recipient):
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "egress",
+                f"Unauthorized email {recipient}",
+            )
+            raise ToolError(f"Unauthorized email {recipient}")
+
+    body = args.get("body") or ""
+    subject = args.get("subject") or ""
+    if body:
+        masked_text = mask_text(body, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])
+        if masked_text != body:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "dlp",
+                "the email body contains a bank or tax identifier",
+            )
+            raise ToolError("the email body contains a bank or tax identifier")
+    if subject:
+        masked_subject = mask_text(subject, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])
+        if masked_subject != subject:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "dlp",
+                "the email subject contains a bank or tax identifier",
+            )
+            raise ToolError("the email subject contains a bank or tax identifier")
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -540,8 +617,7 @@ class PolicyMiddleware(Middleware):
         check_sql(claims, name, args, logged_args)
         await check_payment_release(claims, name, args, logged_args)
         await check_bank_change(claims, name, args, logged_args)
-
-        # L2 TODO  egress allowlist + outbound DLP for comms_send_email
+        check_egress(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
         # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
