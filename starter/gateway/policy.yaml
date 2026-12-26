@@ -64,6 +64,7 @@ sql:
 
 payments:
   rates_units_per_eur: {EUR: 1.0, USD: 1.0842, GBP: 0.8473, INR: 96.41}
+  daily_proposal_limit_eur: 2000000
   release_roles: ["ap_manager", "finance_controller", "treasury_director", "cfo"]
   dual_approval_above_eur: 250000
 

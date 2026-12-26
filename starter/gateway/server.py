@@ -22,6 +22,7 @@ import hashlib
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from datetime import datetime, timezone, timedelta, date
 from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
@@ -42,6 +43,7 @@ SESSION_CALL: dict[str, int] = {}
 APPROVALS: dict[str, dict] = {}
 APPROVALS_BY_KEY: dict[str, str] = {}
 APPROVALS_COUNTER: int = 0
+DAILY_PROPOSED = {}
 
 DLP_POLICY = POLICY["dlp"]
 DLP_KEYS = DLP_POLICY["keys"]
@@ -57,7 +59,7 @@ INVOICE_POSTING_LIMIT = POLICY["invoice_posting"]["auto_post_limit_eur"]
 INVOICE_POSTING_DAYS_WINDOW = POLICY["invoice_posting"]["window_days"]
 INVOICE_POSTING_RATES = POLICY["payments"]["rates_units_per_eur"]
 BANK_CHANGE_COOLING = POLICY["bank_change"]["cooling_off_days"]
-
+PAYMENT_DAILY_LIMIT = POLICY["payments"]["daily_proposal_limit_eur"]
 
 CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
 VENDOR_LIST = []
@@ -497,7 +499,7 @@ async def check_bank_change(claims, name, args, logged_args):
         bank_change_row = await backend_call(
             "erp", "get_vendor_bank_change", {"change_id": change_id}
         )
-    except ToolError as e:
+    except ToolError:
         log_audit(
             claims,
             name,
@@ -506,7 +508,6 @@ async def check_bank_change(claims, name, args, logged_args):
             "approval",
             f"unknown bank change {change_id}",
         )
-        raise ToolError(e)
     reason = (
         f"bank change {change_id} for {bank_change_row['vendor_id']} needs approval"
     )
@@ -703,6 +704,77 @@ async def check_invoice_posting(claims, name, args, logged_args):
             )
 
 
+def get_amsterdam_date():
+    return now().astimezone(ZoneInfo("Europe/Amsterdam")).date()
+
+
+async def check_daily_limit(claims, name, args, logged_args):
+    if name != "treasury_propose_payment_run":
+        return
+    company_code = args.get("company_code")
+    invoice_ids = args.get("invoice_ids")
+    try:
+        invoice_rows = await backend_call(
+            "erp",
+            "search_invoices",
+            {"company_code": company_code, "status": "posted", "limit": 5000},
+        )
+    except ToolError:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"could not read invoices for company {company_code}",
+        )
+    date_key = get_amsterdam_date()
+    current_run_sum = 0
+    current_run_sum = DAILY_PROPOSED.get(date_key, 0)
+    by_id = {row["invoice_id"]: row for row in invoice_rows}
+    if not invoice_ids:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "limit",
+            "No invoices present to run match",
+        )
+    for invoice in invoice_ids:
+        matched_invoice = by_id.get(invoice)
+        if not matched_invoice:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "approval",
+                f"unable to find invoice {invoice} in system",
+            )
+        sum = to_euro(
+            matched_invoice["amount"],
+            matched_invoice["currency"],
+            claims,
+            name,
+            args,
+            logged_args,
+        )
+
+        if current_run_sum + sum > PAYMENT_DAILY_LIMIT:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "limit",
+                f"this run of EUR {sum} would bring today's proposals to EUR {current_run_sum}, above the EUR {PAYMENT_DAILY_LIMIT} daily limit",
+            )
+        else:
+            current_run_sum += sum
+    return current_run_sum
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -739,11 +811,15 @@ class PolicyMiddleware(Middleware):
         await check_bank_change(claims, name, args, logged_args)
         check_egress(claims, name, args, logged_args)
         await check_invoice_posting(claims, name, args, logged_args)
+        current_run_total = await check_daily_limit(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
         mask_result(result)
+        date_key = get_amsterdam_date()
+        if current_run_total:
+            DAILY_PROPOSED[date_key] = current_run_total
 
         # L2 TODO  scan intake results for prompt injection and taint the session
         log_audit(claims, name, "allow", logged_args)
@@ -1036,6 +1112,7 @@ async def reset(_):
     APPROVALS.clear()
     APPROVALS_BY_KEY.clear()
     approval_counter_reset()
+    DAILY_PROPOSED.clear()
     # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
