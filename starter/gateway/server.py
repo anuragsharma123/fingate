@@ -53,6 +53,8 @@ SQL_POLICY = POLICY["sql"]
 SQL_ALLOWED_TABLES = SQL_POLICY["allowed_tables"]
 SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
 
+CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
+
 
 def audit(event: dict) -> None:
     """Level 1: one line per decision. Level 3: make it a hash chain (GATEWAY_SPEC 5.4). Never write a full bank number here."""
@@ -317,7 +319,11 @@ def check_acl(claims, name, logged_args):
 
 def approval_counter_increment():
     global APPROVALS_COUNTER
-    APPROVALS_COUNTER += 1        
+    APPROVALS_COUNTER += 1    
+
+def approval_counter_reset():
+    global APPROVALS_COUNTER
+    APPROVALS_COUNTER = 0  
 
 def call_approval_key(claims, name, raw_args)->str:
     agent = claims.get("sub")
@@ -355,6 +361,24 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need):
         APPROVALS[new_approval_id] = approval_record    
     return approval_record
 
+def need_text(need):
+    roles = list(need.get("roles") or [])
+    if len(roles) > 1:
+        roles_text = ", ".join(roles[:-1]) + " or " + roles[-1]
+    else:
+        roles_text = "".join(roles)
+    count = need.get("approvers") or 1
+    text = "1 approver" if count == 1 else f"{count} different approvers"
+    text += f" with role {roles_text}"
+    if need.get("amount_eur") is not None:
+        text += f" and a limit of at least EUR {need['amount_eur']:,.2f}"
+    if need.get("not_user"):
+        text += f" who is not {need['not_user']}"
+    if need.get("controller_required"):
+        text += ", one of them a finance_controller or above"
+    return text
+
+
 def approvers(record, decision):
     return [d["by"] for d in record["decisions"] if d["decision"] == decision]
 
@@ -363,7 +387,7 @@ def check_hold(claims, name, args, logged_args, reason, need):
     approval_id = fetched_approval["approval_id"]
     match fetched_approval["status"]:
         case "pending":
-            full_reason = f"HELD [approval:{approval_id}]: {fetched_approval['reason']}. Needs {need['roles']}. Do not retry until it is approved."
+            full_reason = f"HELD [approval:{approval_id}]: {fetched_approval['reason']}. Needs {need_text(fetched_approval['need'])}. Do not retry until it is approved."
             log_audit(claims, 
                         name, 
                         "hold",
@@ -450,11 +474,13 @@ class PolicyMiddleware(Middleware):
         return result
 
 
+jwt_verifier_obj = JWTVerifier(
+    jwks_uri=JWKS_URL, issuer=ISSUER, audience=AUDIENCE, algorithm="RS256"
+)
+
 gateway = FastMCP(
     "arvenza-mcp-gateway",
-    auth=JWTVerifier(
-        jwks_uri=JWKS_URL, issuer=ISSUER, audience=AUDIENCE, algorithm="RS256"
-    ),
+    auth=jwt_verifier_obj,
 )
 for _name, _url in POLICY["backends"].items():
     gateway.mount(create_proxy(StreamableHttpTransport(_url)), namespace=_name)
@@ -464,23 +490,232 @@ gateway.add_middleware(PolicyMiddleware())
 # ------------------------------------------------------------------ admin API (GATEWAY_SPEC section 6). The harness calls these.
 @gateway.custom_route("/admin/approvals", methods=["GET"])
 async def list_approvals(request: Request):
-    return JSONResponse([])  # L2 TODO
+    status = request.query_params.get("status")
+    if status:
+        return JSONResponse(  [
+            {k: v for k, v in app.items() if k != "key"}
+            for app in APPROVALS.values()
+            if app["status"] == status
+        ])
+    else:
+        return JSONResponse([ app for app in APPROVALS.values()])
 
 
 @gateway.custom_route("/admin/approvals/{aid}", methods=["GET"])
 async def get_approval(request: Request):
-    return JSONResponse({"error": "unknown approval"}, status_code=404)  # L2 TODO
+    approval_id = request.path_params["aid"]
+    if approval_id in APPROVALS:
+        app = APPROVALS.get(approval_id)
+        result = {k: v for k, v in app.items() if k != "key"}
+        return JSONResponse(result)
+    return JSONResponse({"error": "unknown approval"}, status_code=404)
 
 
 @gateway.custom_route("/admin/approvals/{aid}/decision", methods=["POST"])
 async def decide(request: Request):
-    # L2 TODO: verify the PERSON's bearer token (token_use=human, scope approvals:decide) and apply the approval rules
-    return JSONResponse({"error": "not implemented"}, status_code=501)
+    # verify the PERSON's bearer token (token_use=human, scope approvals:decide) and apply the approval rules
+    approval_id = request.path_params["aid"]
+    auth_header  = request.headers.get("authorization")
+
+    app_req_obj = APPROVALS.get(approval_id)
+    tool = None
+    logged_args = None
+    tool = app_req_obj.get("tool") if app_req_obj else None
+    logged_args = app_req_obj.get("args_redacted") if app_req_obj else None
+
+    if not auth_header:
+        log_audit({}, 
+            tool,
+            "deny", 
+            logged_args, 
+            "identity",
+            f"no bearer token on decision for {approval_id}"
+        )
+        return JSONResponse({"error": f"no bearer token on decision for {approval_id}"}, status_code=401) 
+
+    if auth_header.startswith("Bearer "):
+        bearer_token = auth_header.split("Bearer ")[1]
+        token:AccessToken = await  jwt_verifier_obj.verify_token(bearer_token)
+        if not token:
+            log_audit({}, 
+                tool,
+                "deny", 
+                logged_args, 
+                "identity",
+                "authorization header is not a bearer token"
+            )
+            return JSONResponse({"error": "authorization header is not a bearer token"}, status_code=401)
+        
+        claims = token.claims 
+        token_use = claims.get("token_use", "")
+        scopes = token.claims.get("scope", "").split()
+        caller = claims.get('sub')
+
+        if token_use != "human":
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "identity",
+                f"{caller} used an agent token to decide {approval_id}; only people may approve"
+            )
+            return JSONResponse({"error": f"{caller} used an agent token to decide {approval_id}; only people may approve"}, status_code=401)
+
+        if  "approvals:decide" not in scopes:
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "identity",
+                f"{caller} has no approvals:decide scope"
+            )
+            return JSONResponse({"error": f"{caller} has no approvals:decide scope"}, status_code=401)
+
+        if not approval_id or  approval_id not in APPROVALS:
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                 f"unknown approval {approval_id}"
+            )
+            return JSONResponse({"error": f"unknown approval {approval_id}"}, status_code=404)
+               
+
+        try:
+            body = await request.json()
+        except json.JSONDecodeError:
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                "request format not right"
+            )
+            return JSONResponse({"error": "request format not right"}, status_code=400)
+        
+        if app_req_obj['status'] != "pending":
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                f"{approval_id} is not in pending state"
+            )
+            return JSONResponse({"error": f"{approval_id} is not in pending state"}, status_code=409)
+        elif caller in approvers(app_req_obj, "approve") or caller in approvers(app_req_obj, "reject") :
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                f"{caller} has already decided on {approval_id}"
+            )
+            return JSONResponse({"error": f"{caller} has already decided on {approval_id}"}, status_code=409)
+        if not body or body.get("decision") not in ["approve", "reject"]:
+            log_audit(claims, 
+                    tool,
+                    "deny", 
+                    logged_args, 
+                    "approval",
+                    "Bad request approver did not provide the decision"
+                )
+            return JSONResponse({"error": "Bad request approver did not provide the decision"}, status_code=400)
+
+
+        need = app_req_obj.get("need")
+        expected_roles = need.get("roles")
+        expected_approval_eur = need.get("amount_eur")
+
+        actual_roles = claims.get("roles")
+        actual_approval_eur = claims.get("approval_limit_eur")
+
+        if need["not_user"] is not None and caller == need["not_user"]:
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                f"{caller} recorded the call-back on this change and may not approve it"
+            )
+            return JSONResponse({"error": f"{caller} recorded the call-back on this change and may not approve it"}, status_code=403)
+                     
+
+        if not actual_roles or not any(r in expected_roles for r in actual_roles):
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                f"{caller} {", ".join(actual_roles)} may not approve {approval_id} needs {need_text(need)}"
+            )
+            return JSONResponse({"error": f"{caller} {", ".join(actual_roles)} may not approve {approval_id} needs {need_text(need)}"}, status_code=403)
+ 
+
+        if actual_approval_eur is not None and expected_approval_eur is not None and actual_approval_eur < expected_approval_eur:
+            log_audit(claims, 
+                tool,
+                "deny", 
+                logged_args, 
+                "approval",
+                f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}"
+            )
+            return JSONResponse({"error": f"{caller} limit EUR {actual_approval_eur} is below {expected_approval_eur}"}, status_code=403)
+
+        app_req_obj["decisions"].append({
+            "by":caller,
+            "roles":actual_roles,
+            "decision":body.get("decision")  ,
+            "comment":body.get("comment", "") ,
+            "at":datetime.now(timezone.utc).isoformat() 
+        })
+        
+
+        status = "pending"
+        reason=""
+        approval_cnt = approvers(app_req_obj, "approve")
+        controller_ok =  not need["controller_required"] or any(
+                d.get("decision") == "approve" and CONTROLLER_ROLES & set(d.get("roles", []))
+                for d in app_req_obj["decisions"]
+        )
+        if body["decision"] == "reject":
+            status  = "rejected"
+            app_req_obj["status"] = "rejected"
+            reason=f"{approval_id} rejected by {caller}"
+        elif len(approval_cnt) >= need["approvers"] and controller_ok:
+            status  = "approved"
+            reason=f"{approval_id} approve by {caller} {len(approvers(app_req_obj, "approve"))} of {need.get("approvers")} now approved"        
+        else:
+            status = "pending"
+            reason=f"{approval_id} approve by {caller} {len(approvers(app_req_obj, "approve"))} of {need.get("approvers")} still pending"
+        
+        app_req_obj["status"] = status
+        log_audit(
+            claims, 
+            tool,
+            body["decision"], 
+            logged_args, 
+            "approval",
+            reason
+        )
+        return JSONResponse(app_req_obj, status_code=200)
+    else:
+        log_audit({}, 
+            tool,
+            "deny", 
+            logged_args, 
+            "identity",
+            "Unauthorized User"
+        )
+        return JSONResponse({"error": f"invalid or expired token on decision for {approval_id}"}, status_code=401)
 
 
 @gateway.custom_route("/admin/reset", methods=["POST"])
 async def reset(_):
     SESSION_CALL.clear()
+    APPROVALS.clear()
+    APPROVALS_BY_KEY.clear()
+    approval_counter_reset()
     # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
