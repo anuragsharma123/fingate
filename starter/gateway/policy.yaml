@@ -69,6 +69,7 @@ payments:
 
 bank_change:
   approver_roles: ["finance_controller", "treasury_director", "cfo"]
+  cooling_off_days: 5
 
 egress:
   internal_domains: [arvenza-group.com]

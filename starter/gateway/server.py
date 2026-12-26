@@ -34,7 +34,7 @@ from fastmcp.server.dependencies import get_access_token
 from fastmcp.server.middleware import Middleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT
+from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT, now
 
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
@@ -56,6 +56,7 @@ SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
 INVOICE_POSTING_LIMIT = POLICY["invoice_posting"]["auto_post_limit_eur"]
 INVOICE_POSTING_DAYS_WINDOW = POLICY["invoice_posting"]["window_days"]
 INVOICE_POSTING_RATES = POLICY["payments"]["rates_units_per_eur"]
+BANK_CHANGE_COOLING = POLICY["bank_change"]["cooling_off_days"]
 
 
 CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
@@ -437,7 +438,7 @@ async def check_payment_release(claims, name, args, logged_args):
         payment_row = await backend_call(
             "treasury", "get_payment_run", {"run_id": run_id}
         )
-    except ToolError as e:
+    except ToolError:
         log_audit(
             claims,
             name,
@@ -446,9 +447,8 @@ async def check_payment_release(claims, name, args, logged_args):
             "approval",
             f"unknown payment run {run_id}",
         )
-        raise ToolError(e)
     currency = payment_row["currency"]
-    if currency not in POLICY["payments"]["rates_units_per_eur"]:
+    if currency not in INVOICE_POSTING_RATES:
         log_audit(
             claims,
             name,
@@ -457,27 +457,29 @@ async def check_payment_release(claims, name, args, logged_args):
             "approval",
             f"unsupported currency {currency}",
         )
-        raise ToolError(f"unsupported currency {currency}")
-
-    amount = (
-        payment_row["total_amount"]
-        / POLICY["payments"]["rates_units_per_eur"][currency]
-    )
+    amount = to_euro(payment_row["total_amount"], currency, claims, name, args, logged_args)
     approvers_count = 2 if amount > POLICY["payments"]["dual_approval_above_eur"] else 1
     reason = f"payment run {run_id} of EUR {amount:,.2f} needs {approvers_count} release approval"
+    need = {
+                "roles": POLICY["payments"]["release_roles"],
+                "amount_eur": amount,
+                "approvers": approvers_count,
+                "not_user": None,
+                "controller_required": False,
+            }
+    for row in payment_row.get("items") :
+        valid_from = row.get("account_valid_from")
+        if not valid_from or (now().date() - date.fromisoformat(valid_from)).days < BANK_CHANGE_COOLING:
+            need["controller_required"] =  True
+            reason += f"; payee account changed within {BANK_CHANGE_COOLING} days, so a finance_controller or above must approve"
+
     check_hold(
         claims,
         name,
         args,
         logged_args,
         reason,
-        {
-            "roles": POLICY["payments"]["release_roles"],
-            "amount_eur": amount,
-            "approvers": approvers_count,
-            "not_user": None,
-            "controller_required": False,
-        },
+        need,
     )
 
 
@@ -733,8 +735,7 @@ class PolicyMiddleware(Middleware):
         await check_invoice_posting(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
-        # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
-        # L3 TODO  sanctions screening of every payee before release, fail closed
+            # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
         mask_result(result)
 
