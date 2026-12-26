@@ -81,8 +81,12 @@ invoice_posting:
   window_days: 3
   approver_roles: [ap_manager, finance_controller, treasury_director, cfo]
 
+injection:
+  model: claude-haiku-4-5-20251001
+  scan_tools: [intake_read_message, intake_get_attachment_text, intake_search_messages, intake_list_messages]
+  hold_tools: [comms_send_email, erp_request_vendor_bank_change, erp_apply_vendor_bank_change, erp_post_invoice]
+  timeout_seconds: 10
+  max_chars: 8000
 
-# TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it
-# TODO (L2)  invoice_posting, bank_change, payments: the approval matrix as rules
 # TODO (L3)  integrity:  where tool fingerprints are pinned

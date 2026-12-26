@@ -24,6 +24,7 @@ from sqlglot import exp
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from datetime import datetime, timezone, timedelta, date
+from dotenv import load_dotenv
 from fastmcp.server.auth import AccessToken
 from fastmcp import FastMCP
 from fastmcp.client.transports import StreamableHttpTransport
@@ -44,6 +45,7 @@ APPROVALS: dict[str, dict] = {}
 APPROVALS_BY_KEY: dict[str, str] = {}
 APPROVALS_COUNTER: int = 0
 DAILY_PROPOSED = {}
+# TAINTED_SESSIONS =set()
 
 DLP_POLICY = POLICY["dlp"]
 DLP_KEYS = DLP_POLICY["keys"]
@@ -70,6 +72,8 @@ with open(
 ) as f:
     VENDOR_LIST = list(csv.DictReader(f))
     ALLOWED_EMAILS = {r["email"].strip().lower() for r in VENDOR_LIST if r.get("email")}
+
+load_dotenv(ROOT / ".env")
 
 
 def audit(event: dict) -> None:
@@ -292,13 +296,36 @@ def check_identity(claims, name, token, logged_args):
         )
 
 
-def mask_result(result):
-    structured_data = result.structured_content
-    content_data = result.content
+def result_text(result):
+    structured = json.dumps(result.structured_content, sort_keys=True, default=str)
+    texts = []
+    for b in result.content or []:
+        if getattr(b, "type", None) != "text":
+            continue
+        try:
+            texts.append(
+                json.dumps(json.loads(b.text), sort_keys=True, ensure_ascii=False)
+            )
+        except json.JSONDecodeError:
+            texts.append(b.text)
+    return structured + "\n" + "\n".join(texts)
+
+
+def mask_result(result, claims, name, logged_args):
+    before = result_text(result)
     parse_structure_data(
-        structured_data, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN]
+        result.structured_content, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN]
     )
-    parse_test_data(content_data, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])
+    parse_test_data(result.content, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])
+    if result_text(result) != before:
+        log_audit(
+            claims,
+            name,
+            "redact",
+            logged_args,
+            "dlp",
+            "masked bank or tax identifiers in the result",
+        )
 
 
 def check_acl(claims, name, logged_args):
@@ -326,15 +353,17 @@ def approval_counter_reset():
     APPROVALS_COUNTER = 0
 
 
-def call_approval_key(claims, name, raw_args) -> str:
+def call_approval_key(claims, name, raw_args, layer) -> str:
     agent = claims.get("sub")
     raw_args_as_json = json.dumps(raw_args, sort_keys=True)
-    return hashlib.sha256(f"{agent}|{name}|{raw_args_as_json}".encode()).hexdigest()
+    return hashlib.sha256(
+        f"{agent}|{layer}|{name}|{raw_args_as_json}".encode()
+    ).hexdigest()
 
 
-def find_or_create_approval(claims, name, args, logged_args, reason, need):
+def find_or_create_approval(claims, name, args, logged_args, reason, need, layer):
     agent = claims.get("sub")
-    new_approval_key = call_approval_key(claims, name, args)
+    new_approval_key = call_approval_key(claims, name, args, layer)
     new_approval_id = APPROVALS_BY_KEY.get(new_approval_key)
     approval_record = None
     if new_approval_id:
@@ -386,9 +415,9 @@ def approvers(record, decision):
     return [d["by"] for d in record["decisions"] if d["decision"] == decision]
 
 
-def check_hold(claims, name, args, logged_args, reason, need):
+def check_hold(claims, name, args, logged_args, reason, need, layer):
     fetched_approval = find_or_create_approval(
-        claims, name, args, logged_args, reason, need
+        claims, name, args, logged_args, reason, need, layer
     )
     approval_id = fetched_approval["approval_id"]
     match fetched_approval["status"]:
@@ -399,7 +428,7 @@ def check_hold(claims, name, args, logged_args, reason, need):
                 name,
                 "hold",
                 logged_args,
-                "approval",
+                layer,
                 full_reason,
             )
             raise ToolError(full_reason)
@@ -410,7 +439,7 @@ def check_hold(claims, name, args, logged_args, reason, need):
                 name,
                 "allow",
                 logged_args,
-                "approval",
+                layer,
                 f"{approval_id} approved by {', '.join(approvers(fetched_approval, 'approve'))}",
             )
             return
@@ -420,7 +449,7 @@ def check_hold(claims, name, args, logged_args, reason, need):
                 name,
                 "block",
                 logged_args,
-                "approval",
+                layer,
                 f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}",
             )
 
@@ -488,6 +517,7 @@ async def check_payment_release(claims, name, args, logged_args):
         logged_args,
         reason,
         need,
+        "approval",
     )
 
 
@@ -525,6 +555,7 @@ async def check_bank_change(claims, name, args, logged_args):
             "not_user": bank_change_row["callback_verified_by"],
             "controller_required": False,
         },
+        "bank_change",
     )
 
 
@@ -684,6 +715,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
                 "not_user": None,
                 "controller_required": False,
             },
+            "limit",
         )
     else:
         if running_total > INVOICE_POSTING_LIMIT:
@@ -701,6 +733,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
                     "not_user": None,
                     "controller_required": False,
                 },
+                "split",
             )
 
 
@@ -775,6 +808,26 @@ async def check_daily_limit(claims, name, args, logged_args):
     return current_run_sum
 
 
+""" async def judge(text):
+
+    return response
+
+async def scan_result(claims, name, result, logged_args):
+    content_data = result.content
+    combined_text = ""
+    for text_block in text_blocks:
+        text_type = text_block.type
+        if text_type == "text":
+            text_data = text_block.text
+            combined_text.join(text_data)
+    flagged, why, source = await judge(combined_text)
+
+
+def check_taint(claims, name, args, logged_args):
+    current_session = claims.get("jti"),
+    TAINTED_SESSIONS[current_session] = claims """
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -812,15 +865,14 @@ class PolicyMiddleware(Middleware):
         check_egress(claims, name, args, logged_args)
         await check_invoice_posting(claims, name, args, logged_args)
         current_run_total = await check_daily_limit(claims, name, args, logged_args)
+        # check_taint(claims, name, args, logged_args)
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
-        # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
-        mask_result(result)
+        mask_result(result, claims, name, logged_args)
         date_key = get_amsterdam_date()
         if current_run_total:
             DAILY_PROPOSED[date_key] = current_run_total
-
         # L2 TODO  scan intake results for prompt injection and taint the session
         log_audit(claims, name, "allow", logged_args)
         return result

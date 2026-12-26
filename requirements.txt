@@ -10,3 +10,5 @@ pytest>=8
 schwifty==2026.11.4
 python-stdnum==2.2
 sqlglot==30.41.0
+anthropic==2.25.0
+python-dotenv==1.2.4
