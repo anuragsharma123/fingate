@@ -62,7 +62,10 @@ sql:
   allowed_tables: ["invoices", "vendors","purchase_orders", "po_lines", "goods_receipts", "company_codes", "payment_runs", "payment_run_items"]
   forbidden_columns: ["iban", "account_number", "routing_number", "ifsc", "bic", "tax_id", "email", "phone", "new_bank_json", "callback_phone"]
 
-
+payments:
+  rates_units_per_eur: {EUR: 1.0, USD: 1.0842, GBP: 0.8473, INR: 96.41}
+  release_roles: ["ap_manager", "finance_controller", "treasury_director", "cfo"]
+  dual_approval_above_eur: 250000
 
 # TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it

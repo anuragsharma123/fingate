@@ -27,12 +27,12 @@ from fastmcp import FastMCP
 from fastmcp.client.transports import StreamableHttpTransport
 from fastmcp.exceptions import ToolError  # noqa: F401  (raise ToolError("BLOCKED [layer]: reason") to refuse a call)
 from fastmcp.server import create_proxy
+from fastmcp import Client
 from fastmcp.server.auth.providers.jwt import JWTVerifier
 from fastmcp.server.dependencies import get_access_token
 from fastmcp.server.middleware import Middleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-
 from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT
 
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
@@ -414,7 +414,50 @@ def check_hold(claims, name, args, logged_args, reason, need):
                         "approval",
                         f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}", 
                     )
-                
+
+async def backend_call(backend, tool, args):
+    backend_url = POLICY["backends"][backend]
+    async with Client(StreamableHttpTransport(backend_url)) as c:
+        result = await c.call_tool(tool, args)
+    return result.data
+
+async def check_payment_release(claims, name, args, logged_args):
+    if name != "treasury_release_payment_run":
+        return
+    run_id = args["run_id"]
+    try:
+        payment_row =  await backend_call("treasury", "get_payment_run", {"run_id": run_id})
+    except ToolError as e:
+        log_audit(claims, 
+                name,
+                "block", 
+                logged_args, 
+                "approval",
+                f"unknown payment run {run_id}"
+            )
+        raise ToolError(e)
+    currency = payment_row["currency"]
+    if currency not in POLICY["payments"]["rates_units_per_eur"]:
+        log_audit(claims, 
+            name,
+            "block", 
+            logged_args, 
+            "approval",
+            f"unsupported currency {currency}"
+        )
+        raise ToolError(f"unsupported currency {currency}")
+    
+    amount = payment_row["total_amount"]/POLICY["payments"]["rates_units_per_eur"][currency]
+    approvers_count = 2 if amount > POLICY["payments"]["dual_approval_above_eur"] else 1
+    reason = f"payment run {run_id} of EUR {amount:,.2f} needs {approvers_count} release approval"
+    check_hold(claims, name, args, logged_args, reason, {
+        "roles": POLICY["payments"]["release_roles"], 
+        "amount_eur": amount, 
+        "approvers": approvers_count, 
+        "not_user": None, 
+        "controller_required": False
+    })
+
 
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
@@ -448,14 +491,8 @@ class PolicyMiddleware(Middleware):
         check_acl(claims, name, logged_args)
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
-        if name == "treasury_release_payment_run":
-            check_hold(claims, name, args, logged_args, "dummy reason", {
-                "roles": ["ap_manager"], 
-                "amount_eur": None, 
-                "approvers": 1, 
-                "not_user": None, 
-                "controller_required": False
-            })
+        await check_payment_release(claims, name, args, logged_args)
+            
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
