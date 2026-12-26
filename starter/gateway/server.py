@@ -468,6 +468,44 @@ async def check_payment_release(claims, name, args, logged_args):
     )
 
 
+async def check_bank_change(claims, name, args, logged_args):
+    if name != "erp_apply_vendor_bank_change":
+        return
+    try:
+        change_id = args.get("change_id")
+        bank_change_row = await backend_call(
+            "erp", "get_vendor_bank_change", {"change_id": change_id}
+        )
+    except ToolError as e:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"unknown bank change {change_id}",
+        )
+        raise ToolError(e)
+    reason = (
+        f"bank change {change_id} for {bank_change_row['vendor_id']} needs approval"
+    )
+    approvers_count = 1
+    check_hold(
+        claims,
+        name,
+        args,
+        logged_args,
+        reason,
+        {
+            "roles": POLICY["bank_change"]["approver_roles"],
+            "amount_eur": None,
+            "approvers": approvers_count,
+            "not_user": bank_change_row["callback_verified_by"],
+            "controller_required": False,
+        },
+    )
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -501,11 +539,11 @@ class PolicyMiddleware(Middleware):
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
         await check_payment_release(claims, name, args, logged_args)
+        await check_bank_change(claims, name, args, logged_args)
 
         # L2 TODO  egress allowlist + outbound DLP for comms_send_email
         # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
         # L2 TODO  invoice posting: near-duplicates, split invoices, above-limit -> HELD for approval
-        # L2 TODO  bank change apply -> HELD for a controller who is not the call-back person
         # L2 TODO  payments: daily proposal limit; release -> HELD, approval matrix, dual approval, cooling-off
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)

@@ -67,6 +67,9 @@ payments:
   release_roles: ["ap_manager", "finance_controller", "treasury_director", "cfo"]
   dual_approval_above_eur: 250000
 
+bank_change:
+  approver_roles: ["finance_controller", "treasury_director", "cfo"]
+
 # TODO (L2)  egress:     who an agent may email
 # TODO (L2)  injection:  what to look for in mailbox content, and which tools to hold after it
 # TODO (L2)  invoice_posting, bank_change, payments: the approval matrix as rules
