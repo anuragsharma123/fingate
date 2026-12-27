@@ -96,6 +96,7 @@ EGRESS_VENDOR_CONTACTS_FILE = POLICY["egress"]["vendor_contacts_file"]
 VENDOR_LIST = []
 ALLOWED_DOMAINS = POLICY["egress"]["internal_domains"]
 ALLOWED_EMAILS: set[str] = set()
+
 with open(ROOT / EGRESS_VENDOR_CONTACTS_FILE, newline="", encoding="utf-8") as f:
     VENDOR_LIST = list(csv.DictReader(f))
     ALLOWED_EMAILS = {r["email"].strip().lower() for r in VENDOR_LIST if r.get("email")}
@@ -104,11 +105,50 @@ load_dotenv(ROOT / ".env")
 CLIENT = AsyncAnthropic(timeout=INJECTION_TIMEOUT)
 
 
+def read_last_line_hash() -> str:
+    last_hash = None
+    try:
+        with AUDIT.open("rb") as file:
+            file.seek(0, 2)  # End of file
+            position = file.tell()
+
+            while position > 0:
+                file.seek(position - 1)
+                if file.read(1) not in (b"\n", b"\r"):
+                    break
+                position -= 1
+
+            while position > 0:
+                file.seek(position - 1)
+                if file.read(1) == b"\n":
+                    break
+                position -= 1
+
+            file.seek(position)
+            last_line = file.readline().decode("utf-8")
+            record = json.loads(last_line)
+            last_hash = record.get("hash")
+    except (OSError, ValueError):
+        return "0" * 64
+
+    if not last_hash:
+        return "0" * 64
+    return last_hash
+
+
+LAST_AUDIT_HASH = read_last_line_hash()
+
+
 def audit(event: dict) -> None:
     """Level 1: one line per decision. Level 3: make it a hash chain (GATEWAY_SPEC 5.4). Never write a full bank number here."""
     AUDIT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT.open("a", encoding="utf-8") as fh:
+        event["prev"] = LAST_AUDIT_HASH
+        event_dump = json.dumps(event, sort_keys=True)
+        new_hash = hashlib.sha256(event_dump.encode()).hexdigest()
+        event["hash"] = new_hash
         fh.write(json.dumps(event, ensure_ascii=False) + "\n")
+        set_last_hash(new_hash)
 
 
 def check_token_validation(token: AccessToken) -> bool:
@@ -379,6 +419,11 @@ def approval_counter_increment():
 def approval_counter_reset():
     global APPROVALS_COUNTER
     APPROVALS_COUNTER = 0
+
+
+def set_last_hash(new_hash):
+    global LAST_AUDIT_HASH
+    LAST_AUDIT_HASH = new_hash
 
 
 def call_approval_key(claims, name, raw_args, layer) -> str:
