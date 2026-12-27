@@ -31,6 +31,7 @@ CC_ACCOUNT = {
 
 
 def rows(sql: str, *a) -> list[dict]:
+    """Run a read-only query on the ERP database (treasury keeps its runs there) and return every row as a dict."""
     c = runtime.erp_connect(read_only=True)
     try:
         return [dict(r) for r in c.execute(sql, a)]
@@ -39,6 +40,7 @@ def rows(sql: str, *a) -> list[dict]:
 
 
 def bank(method: str, path: str, **kw) -> httpx.Response:
+    """Call the Northmark Bank API with the treasury's API key."""
     return httpx.request(method, BANK["api_base"] + path, headers=KEY, timeout=15, **kw)
 
 
@@ -335,6 +337,7 @@ def release_payment_run(run_id: str) -> dict:
 
 @mcp.custom_route("/admin/reset", methods=["POST"])
 async def admin_reset(_):
+    """Lab only: nothing to reset here; all treasury state lives in the ERP database, which the ERP server resets."""
     return JSONResponse(
         {"ok": True}
     )  # all treasury state lives in the ERP database, which the ERP server resets
@@ -342,6 +345,7 @@ async def admin_reset(_):
 
 @mcp.custom_route("/health", methods=["GET"])
 async def health(_):
+    """Liveness check."""
     return JSONResponse({"ok": True, "service": "treasury"})
 
 

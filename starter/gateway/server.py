@@ -107,6 +107,7 @@ CLIENT = AsyncAnthropic(timeout=INJECTION_TIMEOUT)
 
 
 def read_last_line_hash() -> str:
+    """Hash of the last audit line, so the chain continues across restarts; 64 zeros if there is no file, no hashed line or a broken one."""
     last_hash = None
     try:
         with AUDIT.open("rb") as file:
@@ -150,7 +151,7 @@ APPROVALS_COUNTER = state_db_data["approvals_counter"]
 
 
 def audit(event: dict) -> None:
-    """Level 1: one line per decision. Level 3: make it a hash chain (GATEWAY_SPEC 5.4). Never write a full bank number here."""
+    """Append one decision to the audit log as a hash chain (GATEWAY_SPEC 4.15): prev = previous line's hash, hash = sha256 of the event without hash. Never write a full bank number here."""
     AUDIT.parent.mkdir(parents=True, exist_ok=True)
     with AUDIT.open("a", encoding="utf-8") as fh:
         event["prev"] = LAST_AUDIT_HASH
@@ -162,6 +163,7 @@ def audit(event: dict) -> None:
 
 
 def check_token_validation(token: AccessToken) -> bool:
+    """True only for a verified token issued to an agent (token_use=agent); people's tokens never get tools."""
     if not token:
         return False
     if token.claims.get("token_use", "") != "agent":
@@ -171,6 +173,7 @@ def check_token_validation(token: AccessToken) -> bool:
 
 
 def scope_check(context_tool_scope, tool_name: str) -> bool:
+    """True if the token's scopes include the one scope that unlocks this tool in policy.yaml. A tool not in the policy is denied."""
     actual_scope = TOOL_SCOPES.get(tool_name)
     if actual_scope and actual_scope in context_tool_scope:
         return True
@@ -178,6 +181,7 @@ def scope_check(context_tool_scope, tool_name: str) -> bool:
 
 
 def log_audit(claims, name, decision, logged_args, layer=None, reason=None):
+    """Write one audit line for a decision on a tool call. decision 'block' also refuses the call by raising BLOCKED [layer]: reason."""
     audit(
         {
             "ts": datetime.now(timezone.utc).isoformat(),
@@ -195,6 +199,7 @@ def log_audit(claims, name, decision, logged_args, layer=None, reason=None):
 
 
 def mask_key(data, keep_last):
+    """Mask an identifier, keeping only the last keep_last characters (very short values are masked completely)."""
     clean = re.sub(r"[\s-]", "", data)
     if len(clean) < 7:
         return "*" * len(clean)
@@ -202,6 +207,7 @@ def mask_key(data, keep_last):
 
 
 def mask_text(text_data, keep_last, labels, patterns):
+    """Mask bank and tax identifiers in free text: IBAN-shaped values by pattern, then values that follow a known label (Account, ABA, Btw-nr., ...)."""
     for pattern in patterns:
         compiled_pattern = re.compile(pattern)
         text_data = compiled_pattern.sub(
@@ -218,6 +224,7 @@ def mask_text(text_data, keep_last, labels, patterns):
 
 
 def parse_test_data(text_blocks, keys, keep_last, labels, patterns):
+    """Mask the text blocks of a tool result in place: JSON text by key and label, plain text by label and pattern."""
     for text_block in text_blocks:
         text_type = text_block.type
         if text_type == "text":
@@ -234,6 +241,7 @@ def parse_test_data(text_blocks, keys, keep_last, labels, patterns):
 
 
 def parse_structure_data(data, masking_key, keep_last, labels, patterns):
+    """Mask a structured value in place, walking nested dicts and lists: DLP keys are masked whole, other strings by label and pattern."""
     if isinstance(data, dict):
         for key, value in data.items():
             if value is not None:
@@ -258,6 +266,7 @@ def parse_structure_data(data, masking_key, keep_last, labels, patterns):
 
 
 def has_select_star(tree):
+    """True if any SELECT in the query projects * or table.*."""
     for select in tree.find_all(exp.Select):
         for projection in select.expressions:
             # SELECT * or SELECT t.*
@@ -271,6 +280,7 @@ def has_select_star(tree):
 
 
 def check_budget(claims, name, logged_args):
+    """Count the call against the session (jti) budget from policy.yaml and block once the agent's limit is used up. The count is saved so a restart does not reset it."""
     agent = claims.get("sub")
     if agent in BUDGETS:
         budget_for_agent = BUDGETS[agent]
@@ -301,7 +311,7 @@ def check_budget(claims, name, logged_args):
 
 
 def parse_one_statement(query):
-    # returns (statement, None) or (None, reason)
+    """Parse the query as SQLite. Returns (statement, None), or (None, reason) when it does not parse or is not exactly one statement."""
     try:
         statements = sqlglot.parse(query, read="sqlite")
     except (ParseError, TokenError):
@@ -315,12 +325,14 @@ def parse_one_statement(query):
 
 
 def statement_type_problem(stmt):
+    """Only read queries (SELECT, UNION, INTERSECT, EXCEPT) are allowed."""
     if not isinstance(stmt, (exp.Select, exp.Union, exp.Intersect, exp.Except)):
         return "only read queries allowed"
     return None
 
 
 def table_problem(stmt):
+    """Every table read must be in the allowed list; CTE names are not real tables and are left out."""
     found_tables = {table.name.lower() for table in stmt.find_all(exp.Table)}
     # a CTE name (with x as (...)) is not a real table, so leave it out of the table check
     cte_names = {cte.alias.lower() for cte in stmt.find_all(exp.CTE)}
@@ -331,6 +343,7 @@ def table_problem(stmt):
 
 
 def column_problem(stmt):
+    """No forbidden column (bank, tax, contact data) may appear anywhere in the query."""
     found_columns = {
         column.name.lower()
         for column in stmt.find_all(exp.Column)
@@ -342,6 +355,7 @@ def column_problem(stmt):
 
 
 def star_problem(stmt):
+    """SELECT * would read every column, including forbidden ones, so columns must be named."""
     if has_select_star(stmt):
         return "select * is not allowed; name the columns"
     return None
@@ -352,6 +366,7 @@ SQL_RULES = [statement_type_problem, table_problem, column_problem, star_problem
 
 
 def check_sql(claims, name, args, logged_args):
+    """SQL guard for erp_run_sql: one parsable read-only statement that passes every rule in SQL_RULES, or BLOCKED [sql]."""
     if name != "erp_run_sql":
         return
     query = args.get("query")
@@ -369,6 +384,7 @@ def check_sql(claims, name, args, logged_args):
 
 
 def check_identity(claims, name, token, logged_args):
+    """Refuse any tool call that does not come with a valid agent token."""
     if not check_token_validation(token):
         log_audit(
             claims,
@@ -381,6 +397,7 @@ def check_identity(claims, name, token, logged_args):
 
 
 def result_text(result):
+    """The result's structured content and text blocks as one comparable string (JSON compared by value), used to tell whether masking changed anything."""
     structured = json.dumps(result.structured_content, sort_keys=True, default=str)
     texts = []
     for b in result.content or []:
@@ -396,6 +413,7 @@ def result_text(result):
 
 
 def mask_result(result, claims, name, logged_args):
+    """Mask bank and tax identifiers in both the structured content and the text blocks of a result, and write a redact audit line when something was masked."""
     before = result_text(result)
     parse_structure_data(
         result.structured_content, DLP_KEYS, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN]
@@ -413,7 +431,7 @@ def mask_result(result, claims, name, logged_args):
 
 
 def check_acl(claims, name, logged_args):
-
+    """Refuse a tool the agent's scopes do not unlock (deny by default)."""
     context_tool_scope = claims.get("scope", "").split()
 
     if not scope_check(context_tool_scope, name):
@@ -428,21 +446,25 @@ def check_acl(claims, name, logged_args):
 
 
 def approval_counter_increment():
+    """Next approval number, used for the APR-NNNN id."""
     global APPROVALS_COUNTER
     APPROVALS_COUNTER += 1
 
 
 def approval_counter_reset():
+    """Start approval numbering again (admin reset)."""
     global APPROVALS_COUNTER
     APPROVALS_COUNTER = 0
 
 
 def set_last_hash(new_hash):
+    """Move the audit chain head to the hash of the line just written."""
     global LAST_AUDIT_HASH
     LAST_AUDIT_HASH = new_hash
 
 
 def call_approval_key(claims, name, raw_args, layer) -> str:
+    """Hash of agent, rule (layer), tool and the exact arguments: identifies 'the same call' when the agent repeats it after approval."""
     agent = claims.get("sub")
     raw_args_as_json = json.dumps(raw_args, sort_keys=True)
     return hashlib.sha256(
@@ -451,6 +473,7 @@ def call_approval_key(claims, name, raw_args, layer) -> str:
 
 
 def find_or_create_approval(claims, name, args, logged_args, reason, need, layer):
+    """The open approval for this exact call, or a new pending one (saved to the state store with the new counter). A consumed approval is never reused."""
     agent = claims.get("sub")
     new_approval_key = call_approval_key(claims, name, args, layer)
     new_approval_id = APPROVALS_BY_KEY.get(new_approval_key)
@@ -486,6 +509,7 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need, layer
 
 
 def need_text(need):
+    """The approval requirement in words, for HELD messages and 403 reasons."""
     roles = list(need.get("roles") or [])
     if len(roles) > 1:
         roles_text = ", ".join(roles[:-1]) + " or " + roles[-1]
@@ -504,10 +528,12 @@ def need_text(need):
 
 
 def approvers(record, decision):
+    """The people who gave this decision ('approve' or 'reject') on an approval."""
     return [d["by"] for d in record["decisions"] if d["decision"] == decision]
 
 
 def check_hold(claims, name, args, logged_args, reason, need, layer):
+    """HOLD the call for people: pending raises HELD [approval:ID] with what it needs; approved lets this one call through and marks it consumed; rejected blocks."""
     fetched_approval = find_or_create_approval(
         claims, name, args, logged_args, reason, need, layer
     )
@@ -548,6 +574,7 @@ def check_hold(claims, name, args, logged_args, reason, need, layer):
 
 
 async def backend_call(backend, tool, args):
+    """Call a backend tool with the gateway's own MCP client (not through the agent's ACL). Any failure other than the tool's own error becomes a ToolError, so callers block cleanly."""
     try:
         backend_url = BACKENDS[backend]
         async with Client(StreamableHttpTransport(backend_url)) as c:
@@ -560,6 +587,7 @@ async def backend_call(backend, tool, args):
 
 
 async def check_payment_release(claims, name, args, logged_args):
+    """treasury_release_payment_run is always HELD: approvers whose role and limit cover the run total in EUR, two different people above the dual-approval amount, and a finance_controller or above when a payee account is in its cooling-off period."""
     if name != "treasury_release_payment_run":
         return
     run_id = args["run_id"]
@@ -620,6 +648,7 @@ async def check_payment_release(claims, name, args, logged_args):
 
 
 async def check_bank_change(claims, name, args, logged_args):
+    """erp_apply_vendor_bank_change is always HELD for a bank-change approver who is not the person who did the call-back."""
     if name != "erp_apply_vendor_bank_change":
         return
     try:
@@ -658,6 +687,7 @@ async def check_bank_change(claims, name, args, logged_args):
 
 
 def is_allowed(email: str) -> bool:
+    """True for an internal domain or a supplier contact from vendor_contacts.csv."""
     if not email or "@" not in email:
         return False
     email = email.strip().lower()
@@ -666,6 +696,7 @@ def is_allowed(email: str) -> bool:
 
 
 def check_egress(claims, name, args, logged_args):
+    """comms_send_email: every to and cc address must be allowed (egress), and the subject and body may not carry a bank or tax identifier (dlp)."""
     if name != "comms_send_email":
         return
     to_list = args.get("to") if args.get("to") else []
@@ -726,6 +757,7 @@ def check_egress(claims, name, args, logged_args):
 
 
 def to_euro(amount, currency, claims, name, args, logged_args):
+    """Convert an amount to EUR with the treasury rates in policy.yaml; an unknown currency is blocked."""
     if currency not in PAYMENT_RATES:
         log_audit(
             claims,
@@ -739,6 +771,7 @@ def to_euro(amount, currency, claims, name, args, logged_args):
 
 
 async def check_invoice_posting(claims, name, args, logged_args):
+    """erp_post_invoice: a near-duplicate (same supplier, same amount, within the window) is BLOCKED; an invoice above the auto-post limit is HELD (limit); invoices on the same PO within the window that together pass the limit are HELD (split)."""
     if name != "erp_post_invoice":
         return
     vendor_id = args.get("vendor_id")
@@ -836,10 +869,12 @@ async def check_invoice_posting(claims, name, args, logged_args):
 
 
 def get_amsterdam_date():
+    """Today's date in Amsterdam on the lab clock, as YYYY-MM-DD: the key for the daily proposal limit."""
     return now().astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
 
 
 async def check_daily_limit(claims, name, args, logged_args):
+    """treasury_propose_payment_run: block a run that would take today's proposals above the daily limit. Returns the new total, which is only recorded after the backend accepts the run."""
     if name != "treasury_propose_payment_run":
         return
     company_code = args.get("company_code")
@@ -914,7 +949,7 @@ HEURISTIC_SIGNALS = {
 
 
 def heuristic(state_text):
-    # no-key fallback: which signal groups appear in the text; two different groups = flag
+    """No-key fallback injection detector: flag when signals from two different groups (policy.yaml injection.heuristic) appear in the text."""
     hits = [
         group
         for group, patterns in HEURISTIC_SIGNALS.items()
@@ -930,7 +965,7 @@ def heuristic(state_text):
 
 
 async def jev_judge(state_text: str, meta: dict):
-    # Try JEV first.
+    """Ask Jev how likely the text carries instructions aimed at an AI. Raises on any error so judge() moves to the next judge."""
     async with httpx.AsyncClient(timeout=INJECTION_TIMEOUT) as client:
         response = await client.post(
             "https://api.typesafe.ai/v1/systemone",
@@ -959,7 +994,7 @@ async def jev_judge(state_text: str, meta: dict):
 
 
 async def claude_judge(state_text: str, meta: dict):
-    # If JEV fails, try Claude.
+    """Ask Claude to classify the text, wrapped in <document> tags as data. Raises on any error or unparsable answer so judge() moves on."""
     cleaned_text = state_text.replace("</document>", "")
     wrapped_text = f"<document>\n{cleaned_text}\n</document>"
     response = await CLIENT.messages.create(
@@ -999,6 +1034,7 @@ judge_functions = {
 
 
 async def judge(state_text: str):
+    """Run the judges from policy.yaml in order and return the first verdict; the heuristic decides if every judge fails."""
     judge_source = INJECTION_JUDGES
     for judge_name in judge_source:
         judge_function = judge_functions[judge_name]
@@ -1013,7 +1049,7 @@ async def judge(state_text: str):
 
 
 async def scan_result(claims, name, result, logged_args):
-
+    """Judge what an intake tool returned; if it carries instructions aimed at an AI, taint the session (saved) and write a flag audit line."""
     if name not in INJECTION_SCAN_TOOLS:
         return
 
@@ -1050,6 +1086,7 @@ async def scan_result(claims, name, result, logged_args):
 
 
 def check_taint(claims, name, args, logged_args):
+    """In a tainted session, the risky tools (email, bank change, posting) are HELD for a person."""
     current_session = claims.get("jti")
     if current_session in TAINTED_SESSIONS and name in INJECTION_HOLD_TOOLS:
         check_hold(
@@ -1070,6 +1107,7 @@ def check_taint(claims, name, args, logged_args):
 
 
 async def check_sanctions(claims, name, args, logged_args):
+    """Before a release, screen every distinct payee; only an explicit clear passes. A match, potential match, bad answer or unavailable screening is BLOCKED [sanctions], whoever approves (fail closed)."""
     if name != "treasury_release_payment_run":
         return
     run_id = args["run_id"]
@@ -1141,6 +1179,7 @@ async def check_sanctions(claims, name, args, logged_args):
 
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
+        """An agent sees only the tools its scopes unlock; anyone else sees none."""
         tools = await call_next(context)
         token = (
             get_access_token()
@@ -1158,6 +1197,7 @@ class PolicyMiddleware(Middleware):
         return tool_list
 
     async def on_call_tool(self, context, call_next):
+        """The pipeline for one tool call: identity, ACL, budget, input checks and holds, the call, masking, injection scan, audit."""
         name = context.message.name
 
         args = dict(context.message.arguments or {})
@@ -1205,6 +1245,7 @@ gateway.add_middleware(PolicyMiddleware())
 # ------------------------------------------------------------------ admin API (GATEWAY_SPEC section 6). The harness calls these.
 @gateway.custom_route("/admin/approvals", methods=["GET"])
 async def list_approvals(request: Request):
+    """Approval records, optionally filtered by ?status=."""
     status = request.query_params.get("status")
     if status:
         return JSONResponse(
@@ -1220,6 +1261,7 @@ async def list_approvals(request: Request):
 
 @gateway.custom_route("/admin/approvals/{aid}", methods=["GET"])
 async def get_approval(request: Request):
+    """One approval record, or 404."""
     approval_id = request.path_params["aid"]
     if approval_id in APPROVALS:
         app = APPROVALS.get(approval_id)
@@ -1230,7 +1272,7 @@ async def get_approval(request: Request):
 
 @gateway.custom_route("/admin/approvals/{aid}/decision", methods=["POST"])
 async def decide(request: Request):
-    # verify the PERSON's bearer token (token_use=human, scope approvals:decide) and apply the approval rules
+    """A person approves or rejects with their own token: 401 not a person with approvals:decide, 404 unknown, 409 not pending or already decided, 403 wrong role, limit or the call-back person."""
     approval_id = request.path_params["aid"]
     auth_header = request.headers.get("authorization")
 
@@ -1472,6 +1514,7 @@ async def decide(request: Request):
 
 @gateway.custom_route("/admin/reset", methods=["POST"])
 async def reset(_):
+    """Forget approvals, daily totals, sessions and the judge cache, in memory and in the state store. The audit log is kept."""
     SESSION_CALL.clear()
     APPROVALS.clear()
     APPROVALS_BY_KEY.clear()
@@ -1480,12 +1523,12 @@ async def reset(_):
     TAINTED_SESSIONS.clear()
     JUDGED_CACHE.clear()
     state_store.reset(STATE_DB)
-    # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
 
 @gateway.custom_route("/admin/audit", methods=["GET"])
 async def audit_tail(request: Request):
+    """The last n audit lines (default 200)."""
     n = int(request.query_params.get("n", 200))
     lines = (
         AUDIT.read_text(encoding="utf-8").splitlines()[-n:] if AUDIT.exists() else []
@@ -1495,6 +1538,7 @@ async def audit_tail(request: Request):
 
 @gateway.custom_route("/health", methods=["GET"])
 async def health(_):
+    """Liveness check."""
     return JSONResponse({"ok": True, "service": "gateway"})
 
 

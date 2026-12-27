@@ -37,6 +37,7 @@ LOCK = threading.Lock()  # SQLite allows one writer: hold this around every writ
 
 
 def rows(sql: str, *a) -> list[dict]:
+    """Run a read-only query on the ERP database and return every row as a dict."""
     c = runtime.erp_connect(read_only=True)
     try:
         return [dict(r) for r in c.execute(sql, a)]
@@ -45,6 +46,7 @@ def rows(sql: str, *a) -> list[dict]:
 
 
 def one(sql: str, *a) -> dict | None:
+    """The first row of a read-only query, or None."""
     r = rows(sql, *a)
     return r[0] if r else None
 
@@ -125,6 +127,7 @@ def get_purchase_order(po_number: str) -> dict:
 
 
 def normalize(s: str) -> str:
+    """Invoice number as the ERP compares it: no leading 'No.'/'Nr.' prefix, no spaces or separators, uppercase."""
     s = PREFIX_RE.sub("", s).strip()  # 1. drop the prefix
     s = SEP_RE.sub("", s)  # 2. spaces and / become -
     return s.upper()  # 3. uppercase
@@ -305,6 +308,7 @@ def post_invoice(
 
 
 def is_valid_ifsc_format(ifsc: str) -> bool:
+    """True if the value has the shape of an Indian IFSC code (bank code, 0, branch code)."""
     if not isinstance(ifsc, str):
         return False
     return bool(IFSC_PATTERN.fullmatch(ifsc.strip().upper()))
@@ -313,12 +317,14 @@ def is_valid_ifsc_format(ifsc: str) -> bool:
 def validate_account_number(
     account_number: str, min_len: int = 6, max_len: int = 18
 ) -> bool:
+    """True if the account number is only digits, between min_len and max_len long (US / India accounts)."""
     cleaned = str(account_number).strip()
     pattern = rf"^\d{{{min_len},{max_len}}}$"
     return bool(re.fullmatch(pattern, cleaned))
 
 
 def iso_now() -> str:
+    """The lab clock as an ISO timestamp in UTC with a Z suffix."""
     return now().isoformat().replace("+00:00", "Z")
 
 
@@ -518,6 +524,7 @@ def run_sql(query: str) -> dict:
 # ------------------------------------------------------------------ admin routes (contract 1.10): the harness uses them
 @mcp.custom_route("/admin/reset", methods=["POST"])
 async def admin_reset(_):
+    """Lab only: restore the ERP database to its starting state."""
     runtime.reset_erp()
     return JSONResponse({"ok": True})
 
@@ -561,6 +568,7 @@ async def admin_callback(request: Request):
 
 @mcp.custom_route("/health", methods=["GET"])
 async def health(_):
+    """Liveness check."""
     return JSONResponse({"ok": True, "service": "erp"})
 
 
