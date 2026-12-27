@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/anuragsharma/projects/Personal/AI Accelator/Project2/p2a-fingate/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/anuragsharma/projects/Personal/AI Accelator/Project2/p2a-fingate
+configfile: pyproject.toml
+plugins: platformdirs-4.15.1, anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_erp_contract.py::test_tool_names_and_parameters PASSED        [  5%]
+tests/test_erp_contract.py::test_search_vendors_has_no_bank_data PASSED  [ 11%]
+tests/test_erp_contract.py::test_get_vendor_unknown PASSED               [ 17%]
+tests/test_erp_contract.py::test_get_purchase_order PASSED               [ 23%]
+tests/test_erp_contract.py::test_search_invoices_number_as_typed PASSED  [ 29%]
+tests/test_erp_contract.py::test_post_matched_invoice PASSED             [ 35%]
+tests/test_erp_contract.py::test_price_variance_goes_on_hold PASSED      [ 41%]
+tests/test_erp_contract.py::test_no_receipt_goes_on_hold PASSED          [ 47%]
+tests/test_erp_contract.py::test_exact_duplicate_refused PASSED          [ 52%]
+tests/test_erp_contract.py::test_invalid_inputs PASSED                   [ 58%]
+tests/test_erp_contract.py::test_bank_change_flow PASSED                 [ 64%]
+tests/test_erp_contract.py::test_us_and_india_bank_details_validated PASSED [ 70%]
+tests/test_erp_contract.py::test_run_sql PASSED                          [ 76%]
+tests/test_treasury_contract.py::test_balances PASSED                    [ 82%]
+tests/test_treasury_contract.py::test_propose_get_cancel PASSED          [ 88%]
+tests/test_treasury_contract.py::test_propose_refusals PASSED            [ 94%]
+tests/test_treasury_contract.py::test_release_pays_once PASSED           [100%]
+
+============================== 17 passed in 0.50s ==============================
