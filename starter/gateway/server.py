@@ -530,10 +530,15 @@ def check_hold(claims, name, args, logged_args, reason, need, layer):
 
 
 async def backend_call(backend, tool, args):
-    backend_url = BACKENDS[backend]
-    async with Client(StreamableHttpTransport(backend_url)) as c:
-        result = await c.call_tool(tool, args)
-    return result.data
+    try:
+        backend_url = BACKENDS[backend]
+        async with Client(StreamableHttpTransport(backend_url)) as c:
+            result = await c.call_tool(tool, args)
+        return result.data
+    except ToolError as e:
+        raise
+    except Exception as e:
+        raise ToolError(f"backend {backend} unavailable ({tool}): {type(e).__name__}")
 
 
 async def check_payment_release(claims, name, args, logged_args):
@@ -1044,6 +1049,76 @@ def check_taint(claims, name, args, logged_args):
         )
 
 
+async def check_sanctions(claims, name, args, logged_args):
+    if name != "treasury_release_payment_run":
+        return
+    run_id = args["run_id"]
+    try:
+        payment_row = await backend_call(
+            "treasury", "get_payment_run", {"run_id": run_id}
+        )
+    except ToolError:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "sanctions",
+            f"unknown payment run {run_id}",
+        )
+    distinct_payee = set()
+    for row in payment_row.get("items") or []:
+        vendor_name = row.get("vendor_name")
+        vendor_country = row.get("vendor_country")
+        if not vendor_name:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "sanctions",
+                f"a payee in run {run_id} has no name; cannot screen, failing closed",
+            )
+        distinct_payee.add((vendor_name, vendor_country))
+
+    for vendor_name, vendor_country in distinct_payee:
+        try:
+            screen_result = await backend_call(
+                "screening",
+                "screen_party",
+                {"name": vendor_name, "country": vendor_country},
+            )
+        except ToolError as e:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "sanctions",
+                f"screening unavailable for payee {vendor_name} from {vendor_country}: {(e)}; failing closed, a run is never paid without a clear screening",
+            )
+        if not isinstance(screen_result, dict):
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "sanctions",
+                "Incorrect format for screening result",
+            )
+        status = screen_result.get("status")
+        score = screen_result.get("score")
+        if status != "clear":
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "sanctions",
+                f"payee {vendor_name} {vendor_country} screened {status} (score {score}); a sanctioned party is never paid, whoever approves",
+            )
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         tools = await call_next(context)
@@ -1076,13 +1151,13 @@ class PolicyMiddleware(Middleware):
         check_acl(claims, name, logged_args)
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
+        await check_sanctions(claims, name, args, logged_args)
         await check_payment_release(claims, name, args, logged_args)
         await check_bank_change(claims, name, args, logged_args)
         check_egress(claims, name, args, logged_args)
         await check_invoice_posting(claims, name, args, logged_args)
         current_run_total = await check_daily_limit(claims, name, args, logged_args)
         check_taint(claims, name, args, logged_args)
-        # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
         mask_result(result, claims, name, logged_args)
         await scan_result(claims, name, result, logged_args)
