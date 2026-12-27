@@ -93,14 +93,27 @@ INJECTION_TIMEOUT = INJECTION_POLICY["timeout_seconds"]
 INJECTION_MAX_CHARS = INJECTION_POLICY["max_chars"]
 JUDGE_THRESHOLD = INJECTION_POLICY["threshold"]
 
+INTEGRITY_POLICY = POLICY["integrity"]
+INTEGRITY_PIN_FILE = ROOT / INTEGRITY_POLICY["pin_file_path"]
+
 EGRESS_VENDOR_CONTACTS_FILE = POLICY["egress"]["vendor_contacts_file"]
+
 VENDOR_LIST = []
 ALLOWED_DOMAINS = POLICY["egress"]["internal_domains"]
 ALLOWED_EMAILS: set[str] = set()
 
+INTEGRITY_PIN_LIST = {}
+DISABLED_TOOL = set()
+
 with open(ROOT / EGRESS_VENDOR_CONTACTS_FILE, newline="", encoding="utf-8") as f:
     VENDOR_LIST = list(csv.DictReader(f))
     ALLOWED_EMAILS = {r["email"].strip().lower() for r in VENDOR_LIST if r.get("email")}
+
+try:
+    with open(INTEGRITY_PIN_FILE, newline="", encoding="utf-8") as f:
+        INTEGRITY_PIN_LIST = json.load(f)
+except FileNotFoundError:
+    INTEGRITY_PIN_LIST = {}
 
 load_dotenv(ROOT / ".env")
 CLIENT = AsyncAnthropic(timeout=INJECTION_TIMEOUT)
@@ -148,6 +161,14 @@ DAILY_PROPOSED.update(state_db_data["daily_proposed"])
 SESSION_CALL.update(state_db_data["session_calls"])
 TAINTED_SESSIONS.update(state_db_data["tainted_sessions"])
 APPROVALS_COUNTER = state_db_data["approvals_counter"]
+
+
+def pin_write(key: str, finger_print: str) -> None:
+    """Save every pin to the pins file (whole dict, one JSON object)."""
+    INTEGRITY_PIN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with INTEGRITY_PIN_FILE.open("w", encoding="utf-8") as fh:
+        INTEGRITY_PIN_LIST[key] = finger_print
+        fh.write(json.dumps(INTEGRITY_PIN_LIST, ensure_ascii=False) + "\n")
 
 
 def audit(event: dict) -> None:
@@ -1178,6 +1199,20 @@ async def check_sanctions(claims, name, args, logged_args):
             )
         distinct_payee.add((vendor_name, vendor_country))
 
+    try:
+        finger_print = await fetch_definition_from_backend("screening")
+    except ToolError:
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "sanctions",
+            f"screening unavailable; cannot verify its tool definition, failing closed",
+        )
+    hashed_value = finger_print.get("screening_screen_party")
+    check_integrity("screening_screen_party", hashed_value, claims, logged_args)
+
     for vendor_name, vendor_country in distinct_payee:
         try:
             screen_result = await backend_call(
@@ -1216,10 +1251,87 @@ async def check_sanctions(claims, name, args, logged_args):
             )
 
 
+def make_tool_scope_finger_prints(name, description, inputSchema):
+    scope = {"name": name, "description": description, "inputSchema": inputSchema}
+    scope_dump = json.dumps(scope, sort_keys=True)
+    return hashlib.sha256(scope_dump.encode()).hexdigest()
+
+
+async def call_a_backend(backend):
+    finger_signature_list = {}
+    backend_url = BACKENDS[backend]
+    try:
+        async with Client(StreamableHttpTransport(backend_url)) as c:
+            tool_list = await c.list_tools(cache_mode="bypass")
+            for tool in tool_list:
+                hashed = make_tool_scope_finger_prints(
+                    f"{backend}_{tool.name}", tool.description, tool.input_schema
+                )
+                finger_signature_list[f"{backend}_{tool.name}"] = hashed
+        return finger_signature_list
+    except ToolError as e:
+        raise
+    except Exception as e:
+        raise ToolError(f"backend {backend} tools unavailable: {type(e).__name__}")
+
+
+async def fetch_definition_from_backend(specific_backend=None):
+    finger_signature_list = {}
+    if specific_backend:
+        finger_signature = await call_a_backend(specific_backend)
+        finger_signature_list.update(finger_signature)
+    else:
+        for backend in BACKENDS:
+            try:
+                finger_signature = await call_a_backend(backend)
+                finger_signature_list.update(finger_signature)
+            except (ToolError, Exception):
+                continue
+    return finger_signature_list
+
+
+def check_integrity(tool_key, tool_finger_print, claims, logged_args):
+    if not tool_finger_print:
+        log_audit(
+            claims,
+            tool_key,
+            "block",
+            logged_args,
+            "integrity",
+            f"cannot verify the definition of {tool_key}: backend unreachable or tool removed",
+        )
+    if tool_key not in INTEGRITY_PIN_LIST:
+        INTEGRITY_PIN_LIST[tool_key] = tool_finger_print
+        pin_write(tool_key, tool_finger_print)
+        return
+
+    if tool_key in DISABLED_TOOL:
+        log_audit(
+            claims,
+            tool_key,
+            "block",
+            logged_args,
+            "integrity",
+            f"{tool_key} is disabled after a definition change; a person must review and re-pin",
+        )
+    if INTEGRITY_PIN_LIST[tool_key] != tool_finger_print:
+        if tool_key not in DISABLED_TOOL:
+            DISABLED_TOOL.add(tool_key)
+            log_audit(
+                claims,
+                tool_key,
+                "block",
+                logged_args,
+                "integrity",
+                f"definition of {tool_key} changed since it was pinned (pinned {INTEGRITY_PIN_LIST[tool_key][:12]}..., now {tool_finger_print[:12]}...); hidden and refused until a person reviews and re-pins",
+            )
+
+
 class PolicyMiddleware(Middleware):
     async def on_list_tools(self, context, call_next):
         """An agent sees only the tools its scopes unlock; anyone else sees none."""
         tools = await call_next(context)
+        logged_args = {}
         token = (
             get_access_token()
         )  # claims: sub, scope, token_use (agent|human), roles ...
@@ -1229,10 +1341,20 @@ class PolicyMiddleware(Middleware):
         if not check_token_validation(token):
             return tool_list
         context_tool_scope = token.claims.get("scope", "").split()
+        # fingerprint every tool definition and hide any that changed since you pinned them (rug pull).
+        all_finger_prints = await fetch_definition_from_backend()
         for tool in tools:
+            try:
+                check_integrity(
+                    tool.name,
+                    all_finger_prints.get(tool.name),
+                    token.claims,
+                    logged_args,
+                )
+            except ToolError as e:
+                continue
             if scope_check(context_tool_scope, tool.name):
                 tool_list.append(tool)
-        # L3 TODO: fingerprint every tool definition and hide any that changed since you pinned them (rug pull).
         return tool_list
 
     async def on_call_tool(self, context, call_next):
@@ -1245,9 +1367,23 @@ class PolicyMiddleware(Middleware):
         )
         token = get_access_token()
         claims = token.claims if token else {}
-
         check_identity(claims, name, token, logged_args)
         check_acl(claims, name, logged_args)
+        try:
+            current_tool_finger_print = await fetch_definition_from_backend(
+                name.split("_", 1)[0]
+            )
+        except ToolError:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                "integrity",
+                f"cannot verify the definition of {name}: backend unreachable or tool removed",
+            )
+
+        check_integrity(name, current_tool_finger_print.get(name), claims, logged_args)
         check_budget(claims, name, logged_args)
         check_sql(claims, name, args, logged_args)
         await check_sanctions(claims, name, args, logged_args)
@@ -1582,6 +1718,7 @@ async def reset(_):
     DAILY_PROPOSED.clear()
     TAINTED_SESSIONS.clear()
     JUDGED_CACHE.clear()
+    DISABLED_TOOL.clear()
     state_store.reset(STATE_DB)
     return JSONResponse({"ok": True})
 
