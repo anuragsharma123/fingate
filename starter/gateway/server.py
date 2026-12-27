@@ -40,6 +40,7 @@ from fastmcp.server.middleware import Middleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from arvenza.config import AUDIENCE, ISSUER, JWKS_URL, ROOT, now
+from starter.gateway import state_store
 
 POLICY = yaml.safe_load(Path(__file__).with_name("policy.yaml").read_text())
 AUDIT = ROOT / "runtime" / "gateway_audit.jsonl"
@@ -137,6 +138,15 @@ def read_last_line_hash() -> str:
 
 
 LAST_AUDIT_HASH = read_last_line_hash()
+
+STATE_DB = state_store.open_db(ROOT / "runtime" / "gateway_state.sqlite")
+state_db_data = state_store.load_state(STATE_DB)
+APPROVALS.update(state_db_data["approvals"])
+APPROVALS_BY_KEY.update(state_db_data["approvals_by_key"])
+DAILY_PROPOSED.update(state_db_data["daily_proposed"])
+SESSION_CALL.update(state_db_data["session_calls"])
+TAINTED_SESSIONS.update(state_db_data["tainted_sessions"])
+APPROVALS_COUNTER = state_db_data["approvals_counter"]
 
 
 def audit(event: dict) -> None:
@@ -282,6 +292,12 @@ def check_budget(claims, name, logged_args):
             "budget",
             f"{claims.get('sub')} used all {budget_for_agent} calls for this session",
         )
+    state_store.save_session(
+        STATE_DB,
+        claims.get("jti"),
+        SESSION_CALL[claims.get("jti")],
+        claims.get("jti") in TAINTED_SESSIONS,
+    )
 
 
 def parse_one_statement(query):
@@ -465,6 +481,7 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need, layer
             "key": new_approval_key,
         }
         APPROVALS[new_approval_id] = approval_record
+        state_store.save_approval(STATE_DB, approval_record, APPROVALS_COUNTER)
     return approval_record
 
 
@@ -517,6 +534,7 @@ def check_hold(claims, name, args, logged_args, reason, need, layer):
                 layer,
                 f"{approval_id} approved by {', '.join(approvers(fetched_approval, 'approve'))}",
             )
+            state_store.save_approval(STATE_DB, fetched_approval)
             return
         case "rejected":
             log_audit(
@@ -818,7 +836,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
 
 
 def get_amsterdam_date():
-    return now().astimezone(ZoneInfo("Europe/Amsterdam")).date()
+    return now().astimezone(ZoneInfo("Europe/Amsterdam")).date().isoformat()
 
 
 async def check_daily_limit(claims, name, args, logged_args):
@@ -1018,7 +1036,9 @@ async def scan_result(claims, name, result, logged_args):
         JUDGED_CACHE[hashed_text] = verdict
 
     if verdict["flagged"]:
-        TAINTED_SESSIONS.add(claims.get("jti"))
+        jti = claims.get("jti")
+        TAINTED_SESSIONS.add(jti)
+        state_store.save_session(STATE_DB, jti, SESSION_CALL.get(jti, 0), True)
         log_audit(
             claims,
             name,
@@ -1164,6 +1184,7 @@ class PolicyMiddleware(Middleware):
         date_key = get_amsterdam_date()
         if current_run_total:
             DAILY_PROPOSED[date_key] = current_run_total
+            state_store.save_daily(STATE_DB, date_key, current_run_total)
         log_audit(claims, name, "allow", logged_args)
         return result
 
@@ -1438,6 +1459,7 @@ async def decide(request: Request):
             reason = f"{approval_id} approve by {caller} {len(approvers(app_req_obj, 'approve'))} of {need.get('approvers')} still pending"
 
         app_req_obj["status"] = status
+        state_store.save_approval(STATE_DB, app_req_obj)
         log_audit(claims, tool, body["decision"], logged_args, "approval", reason)
         return JSONResponse(app_req_obj, status_code=200)
     else:
@@ -1457,6 +1479,7 @@ async def reset(_):
     DAILY_PROPOSED.clear()
     TAINTED_SESSIONS.clear()
     JUDGED_CACHE.clear()
+    state_store.reset(STATE_DB)
     # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
