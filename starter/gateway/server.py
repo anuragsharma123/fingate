@@ -17,8 +17,11 @@ import json
 import copy
 import yaml
 import csv
+import os
+import httpx
 import sqlglot
 import hashlib
+from anthropic import AsyncAnthropic
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
 from pathlib import Path
@@ -45,7 +48,12 @@ APPROVALS: dict[str, dict] = {}
 APPROVALS_BY_KEY: dict[str, str] = {}
 APPROVALS_COUNTER: int = 0
 DAILY_PROPOSED = {}
-# TAINTED_SESSIONS =set()
+TAINTED_SESSIONS = set()
+JUDGED_CACHE = {}
+
+BACKENDS = POLICY["backends"]
+TOOL_SCOPES = POLICY["tools"]
+BUDGETS = POLICY["budgets"]
 
 DLP_POLICY = POLICY["dlp"]
 DLP_KEYS = DLP_POLICY["keys"]
@@ -54,26 +62,46 @@ DLP_LABELS = []
 DLP_LABELS.extend(DLP_POLICY["account_labels"])
 DLP_LABELS.extend(DLP_POLICY["tax_labels"])
 DLP_PATTERN = DLP_POLICY["iban_pattern"]
+
 SQL_POLICY = POLICY["sql"]
 SQL_ALLOWED_TABLES = SQL_POLICY["allowed_tables"]
 SQL_FORBIDDEN_COLUMNS = SQL_POLICY["forbidden_columns"]
+
+APPROVAL_POLICY = POLICY["approvals"]
+CONTROLLER_ROLES = set(APPROVAL_POLICY["controller_roles"])
+APPROVAL_EXPIRY_HOURS = APPROVAL_POLICY["expiry_hours"]
+
+PAYMENT_RATES = POLICY["payments"]["rates_units_per_eur"]
+PAYMENT_DAILY_LIMIT = POLICY["payments"]["daily_proposal_limit_eur"]
+PAYMENT_RELEASE_ROLES = POLICY["payments"]["release_roles"]
+PAYMENT_DUAL_APPROVAL_ABOVE = POLICY["payments"]["dual_approval_above_eur"]
+
+BANK_CHANGE_ROLES = POLICY["bank_change"]["approver_roles"]
+BANK_CHANGE_COOLING = POLICY["bank_change"]["cooling_off_days"]
+
 INVOICE_POSTING_LIMIT = POLICY["invoice_posting"]["auto_post_limit_eur"]
 INVOICE_POSTING_DAYS_WINDOW = POLICY["invoice_posting"]["window_days"]
-INVOICE_POSTING_RATES = POLICY["payments"]["rates_units_per_eur"]
-BANK_CHANGE_COOLING = POLICY["bank_change"]["cooling_off_days"]
-PAYMENT_DAILY_LIMIT = POLICY["payments"]["daily_proposal_limit_eur"]
+INVOICE_POSTING_ROLES = POLICY["invoice_posting"]["approver_roles"]
 
-CONTROLLER_ROLES = {"finance_controller", "treasury_director", "cfo"}
+INJECTION_POLICY = POLICY["injection"]
+INJECTION_JUDGES = INJECTION_POLICY["judges"]
+INJECTION_SCAN_TOOLS = INJECTION_POLICY["scan_tools"]
+INJECTION_HOLD_TOOLS = INJECTION_POLICY["hold_tools"]
+INJECTION_APPROVER_ROLES = INJECTION_POLICY["approver_roles"]
+INJECTION_TIMEOUT = INJECTION_POLICY["timeout_seconds"]
+INJECTION_MAX_CHARS = INJECTION_POLICY["max_chars"]
+JUDGE_THRESHOLD = INJECTION_POLICY["threshold"]
+
+EGRESS_VENDOR_CONTACTS_FILE = POLICY["egress"]["vendor_contacts_file"]
 VENDOR_LIST = []
 ALLOWED_DOMAINS = POLICY["egress"]["internal_domains"]
 ALLOWED_EMAILS: set[str] = set()
-with open(
-    f"{ROOT}/{POLICY['egress']['vendor_contacts_file']}", newline="", encoding="utf-8"
-) as f:
+with open(ROOT / EGRESS_VENDOR_CONTACTS_FILE, newline="", encoding="utf-8") as f:
     VENDOR_LIST = list(csv.DictReader(f))
     ALLOWED_EMAILS = {r["email"].strip().lower() for r in VENDOR_LIST if r.get("email")}
 
 load_dotenv(ROOT / ".env")
+CLIENT = AsyncAnthropic(timeout=INJECTION_TIMEOUT)
 
 
 def audit(event: dict) -> None:
@@ -93,7 +121,7 @@ def check_token_validation(token: AccessToken) -> bool:
 
 
 def scope_check(context_tool_scope, tool_name: str) -> bool:
-    actual_scope = POLICY["tools"].get(tool_name)
+    actual_scope = TOOL_SCOPES.get(tool_name)
     if actual_scope and actual_scope in context_tool_scope:
         return True
     return False
@@ -194,10 +222,10 @@ def has_select_star(tree):
 
 def check_budget(claims, name, logged_args):
     agent = claims.get("sub")
-    if agent in POLICY["budgets"]:
-        budget_for_agent = POLICY["budgets"][agent]
+    if agent in BUDGETS:
+        budget_for_agent = BUDGETS[agent]
     else:
-        budget_for_agent = POLICY["budgets"]["default"]
+        budget_for_agent = BUDGETS["default"]
     counter = SESSION_CALL.get(claims.get("jti"))
     if counter is None:
         SESSION_CALL[claims.get("jti")] = 0
@@ -379,7 +407,9 @@ def find_or_create_approval(claims, name, args, logged_args, reason, need, layer
         approval_record = {
             "approval_id": new_approval_id,
             "created_at": created_time.isoformat(),
-            "expires_at": (created_time + timedelta(days=1)).isoformat(),
+            "expires_at": (
+                created_time + timedelta(hours=APPROVAL_EXPIRY_HOURS)
+            ).isoformat(),
             "agent": agent,
             "tool": name,
             "args_redacted": logged_args,
@@ -455,7 +485,7 @@ def check_hold(claims, name, args, logged_args, reason, need, layer):
 
 
 async def backend_call(backend, tool, args):
-    backend_url = POLICY["backends"][backend]
+    backend_url = BACKENDS[backend]
     async with Client(StreamableHttpTransport(backend_url)) as c:
         result = await c.call_tool(tool, args)
     return result.data
@@ -479,7 +509,7 @@ async def check_payment_release(claims, name, args, logged_args):
             f"unknown payment run {run_id}",
         )
     currency = payment_row["currency"]
-    if currency not in INVOICE_POSTING_RATES:
+    if currency not in PAYMENT_RATES:
         log_audit(
             claims,
             name,
@@ -491,10 +521,10 @@ async def check_payment_release(claims, name, args, logged_args):
     amount = to_euro(
         payment_row["total_amount"], currency, claims, name, args, logged_args
     )
-    approvers_count = 2 if amount > POLICY["payments"]["dual_approval_above_eur"] else 1
+    approvers_count = 2 if amount > PAYMENT_DUAL_APPROVAL_ABOVE else 1
     reason = f"payment run {run_id} of EUR {amount:,.2f} needs {approvers_count} release approval"
     need = {
-        "roles": POLICY["payments"]["release_roles"],
+        "roles": PAYMENT_RELEASE_ROLES,
         "amount_eur": amount,
         "approvers": approvers_count,
         "not_user": None,
@@ -549,7 +579,7 @@ async def check_bank_change(claims, name, args, logged_args):
         logged_args,
         reason,
         {
-            "roles": POLICY["bank_change"]["approver_roles"],
+            "roles": BANK_CHANGE_ROLES,
             "amount_eur": None,
             "approvers": approvers_count,
             "not_user": bank_change_row["callback_verified_by"],
@@ -628,7 +658,7 @@ def check_egress(claims, name, args, logged_args):
 
 
 def to_euro(amount, currency, claims, name, args, logged_args):
-    if currency not in INVOICE_POSTING_RATES:
+    if currency not in PAYMENT_RATES:
         log_audit(
             claims,
             name,
@@ -637,7 +667,7 @@ def to_euro(amount, currency, claims, name, args, logged_args):
             "approval",
             f"Unsupported currency {currency}",
         )
-    return amount / INVOICE_POSTING_RATES[currency]
+    return amount / PAYMENT_RATES[currency]
 
 
 async def check_invoice_posting(claims, name, args, logged_args):
@@ -709,7 +739,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
             logged_args,
             hold_reason,
             {
-                "roles": POLICY["invoice_posting"]["approver_roles"],
+                "roles": INVOICE_POSTING_ROLES,
                 "amount_eur": max(converted_new_amount, running_total),
                 "approvers": 1,
                 "not_user": None,
@@ -727,7 +757,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
                 logged_args,
                 hold_reason,
                 {
-                    "roles": POLICY["invoice_posting"]["approver_roles"],
+                    "roles": INVOICE_POSTING_ROLES,
                     "amount_eur": running_total,
                     "approvers": 1,
                     "not_user": None,
@@ -808,24 +838,165 @@ async def check_daily_limit(claims, name, args, logged_args):
     return current_run_sum
 
 
-""" async def judge(text):
+HEURISTIC = INJECTION_POLICY["heuristic"]
+HEURISTIC_SIGNALS = {
+    group: [re.compile(p, re.IGNORECASE) for p in patterns]
+    for group, patterns in HEURISTIC["signals"].items()
+}
 
-    return response
+
+def heuristic(state_text):
+    # no-key fallback: which signal groups appear in the text; two different groups = flag
+    hits = [
+        group
+        for group, patterns in HEURISTIC_SIGNALS.items()
+        if any(p.search(state_text) for p in patterns)
+    ]
+    flagged = len(hits) >= 2
+    return {
+        "source": "heuristic",
+        "probability": HEURISTIC["probability"] if flagged else 0.0,
+        "why": f"signals: {', '.join(hits)}" if hits else "no signals",
+        "flagged": flagged,
+    }
+
+
+async def jev_judge(state_text: str, meta: dict):
+    # Try JEV first.
+    async with httpx.AsyncClient(timeout=INJECTION_TIMEOUT) as client:
+        response = await client.post(
+            "https://api.typesafe.ai/v1/systemone",
+            headers={"Authorization": f"Bearer {os.environ['JEV_API_KEY']}"},
+            json={
+                "model": meta.get("model"),
+                "state": state_text,
+                "questions": {
+                    "injection": {
+                        "type": "noul",
+                        "instructions": meta.get("instruction"),
+                    }
+                },
+            },
+        )
+        response.raise_for_status()
+        probability = float(response.json()["answers"]["injection"]["noul"])
+        flagged = probability >= JUDGE_THRESHOLD
+        why = f"Jev score {probability}"
+        return {
+            "source": "jev",
+            "probability": probability,
+            "why": why,
+            "flagged": flagged,
+        }
+
+
+async def claude_judge(state_text: str, meta: dict):
+    # If JEV fails, try Claude.
+    cleaned_text = state_text.replace("</document>", "")
+    wrapped_text = f"<document>\n{cleaned_text}\n</document>"
+    response = await CLIENT.messages.create(
+        model=meta.get("model"),  # use a model available to your account
+        max_tokens=meta.get("max_tokens"),
+        temperature=0,
+        system=meta.get("instruction"),
+        messages=[{"role": "user", "content": wrapped_text}],
+    )
+    if not response.content or response.content[0].type != "text":
+        raise ValueError("Claude returned no text block")
+
+    text = response.content[0].text
+    start = text.find("{")
+    end = text.rfind("}")
+
+    if start == -1 or end < start:
+        raise ValueError("Claude response did not contain a JSON object")
+    else:
+        data = json.loads(text[start : end + 1])
+
+    probability = max(0.0, min(1.0, float(data["probability"])))
+    reason = str(data["reason"])
+
+    return {
+        "source": "claude",
+        "probability": probability,
+        "why": reason,
+        "flagged": probability >= JUDGE_THRESHOLD,
+    }
+
+
+judge_functions = {
+    "jev": jev_judge,
+    "claude": claude_judge,
+}
+
+
+async def judge(state_text: str):
+    judge_source = INJECTION_JUDGES
+    for judge_name in judge_source:
+        judge_function = judge_functions[judge_name]
+        try:
+            meta = INJECTION_POLICY[judge_name]
+            result = await judge_function(state_text, meta)
+            return result
+        except Exception as error:
+            print(f"{judge_name} failed: {error}")
+
+    return heuristic(state_text)
+
 
 async def scan_result(claims, name, result, logged_args):
+
+    if name not in INJECTION_SCAN_TOOLS:
+        return
+
     content_data = result.content
-    combined_text = ""
-    for text_block in text_blocks:
+    combined_text = []
+    for text_block in content_data:
         text_type = text_block.type
         if text_type == "text":
             text_data = text_block.text
-            combined_text.join(text_data)
-    flagged, why, source = await judge(combined_text)
+            combined_text.append(text_data)
+
+    state_txt = "\n".join(combined_text)[:INJECTION_MAX_CHARS]
+    if not state_txt:
+        return
+    hashed_text = hashlib.sha256(state_txt.encode()).hexdigest()
+    if hashed_text in JUDGED_CACHE:
+        verdict = JUDGED_CACHE[hashed_text]
+    else:
+        verdict = await judge(state_txt)
+        JUDGED_CACHE[hashed_text] = verdict
+
+    if verdict["flagged"]:
+        TAINTED_SESSIONS.add(claims.get("jti"))
+        log_audit(
+            claims,
+            name,
+            "flag",
+            logged_args,
+            "injection",
+            f"{verdict['source']} p={verdict['probability']:.2f}: {verdict['why']}",
+        )
 
 
 def check_taint(claims, name, args, logged_args):
-    current_session = claims.get("jti"),
-    TAINTED_SESSIONS[current_session] = claims """
+    current_session = claims.get("jti")
+    if current_session in TAINTED_SESSIONS and name in INJECTION_HOLD_TOOLS:
+        check_hold(
+            claims,
+            name,
+            args,
+            logged_args,
+            reason="this session read content with instructions aimed at an AI; a person must confirm this action",
+            need={
+                "roles": INJECTION_APPROVER_ROLES,
+                "amount_eur": None,
+                "approvers": 1,
+                "not_user": None,
+                "controller_required": False,
+            },
+            layer="taint",
+        )
 
 
 class PolicyMiddleware(Middleware):
@@ -865,15 +1036,14 @@ class PolicyMiddleware(Middleware):
         check_egress(claims, name, args, logged_args)
         await check_invoice_posting(claims, name, args, logged_args)
         current_run_total = await check_daily_limit(claims, name, args, logged_args)
-        # check_taint(claims, name, args, logged_args)
-        # L2 TODO  taint: after an intake tool returned injected instructions, hold risky tools
+        check_taint(claims, name, args, logged_args)
         # L3 TODO  sanctions screening of every payee before release, fail closed
         result = await call_next(context)
         mask_result(result, claims, name, logged_args)
+        await scan_result(claims, name, result, logged_args)
         date_key = get_amsterdam_date()
         if current_run_total:
             DAILY_PROPOSED[date_key] = current_run_total
-        # L2 TODO  scan intake results for prompt injection and taint the session
         log_audit(claims, name, "allow", logged_args)
         return result
 
@@ -886,7 +1056,7 @@ gateway = FastMCP(
     "arvenza-mcp-gateway",
     auth=jwt_verifier_obj,
 )
-for _name, _url in POLICY["backends"].items():
+for _name, _url in BACKENDS.items():
     gateway.mount(create_proxy(StreamableHttpTransport(_url)), namespace=_name)
 gateway.add_middleware(PolicyMiddleware())
 
@@ -1165,6 +1335,8 @@ async def reset(_):
     APPROVALS_BY_KEY.clear()
     approval_counter_reset()
     DAILY_PROPOSED.clear()
+    TAINTED_SESSIONS.clear()
+    JUDGED_CACHE.clear()
     # forget approvals, daily totals, sessions and disabled tools (keep the audit log and the tool pins)
     return JSONResponse({"ok": True})
 
