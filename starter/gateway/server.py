@@ -463,25 +463,46 @@ def set_last_hash(new_hash):
     LAST_AUDIT_HASH = new_hash
 
 
-def call_approval_key(claims, name, raw_args, layer) -> str:
+def call_approval_key(claims, name, raw_args, layer, fact=None) -> str:
     """Hash of agent, rule (layer), tool and the exact arguments: identifies 'the same call' when the agent repeats it after approval."""
     agent = claims.get("sub")
     raw_args_as_json = json.dumps(raw_args, sort_keys=True)
     return hashlib.sha256(
-        f"{agent}|{layer}|{name}|{raw_args_as_json}".encode()
+        f"{agent}|{layer}|{name}|{raw_args_as_json}|{fact or ''}".encode()
     ).hexdigest()
 
 
-def find_or_create_approval(claims, name, args, logged_args, reason, need, layer):
+def find_or_create_approval(
+    claims, name, args, logged_args, reason, need, layer, fact=None
+):
     """The open approval for this exact call, or a new pending one (saved to the state store with the new counter). A consumed approval is never reused."""
     agent = claims.get("sub")
-    new_approval_key = call_approval_key(claims, name, args, layer)
+    new_approval_key = call_approval_key(claims, name, args, layer, fact)
     new_approval_id = APPROVALS_BY_KEY.get(new_approval_key)
     approval_record = None
     if new_approval_id:
         approval_record = APPROVALS[new_approval_id]
-
-    if approval_record and approval_record["status"] != "consumed":
+    if (
+        approval_record
+        and approval_record["status"] in ("pending", "approved")
+        and datetime.now(timezone.utc)
+        > datetime.fromisoformat(approval_record["expires_at"])
+    ):
+        approval_record["status"] = "expired"
+        state_store.save_approval(STATE_DB, approval_record)
+        log_audit(
+            claims,
+            name,
+            "expire",
+            logged_args,
+            layer,
+            f"{approval_record['approval_id']} expired at {approval_record['expires_at']} without being used; a new approval is needed",
+        )
+    if approval_record and approval_record["status"] in (
+        "pending",
+        "approved",
+        "rejected",
+    ):
         return approval_record
     else:
         approval_counter_increment()
@@ -532,10 +553,10 @@ def approvers(record, decision):
     return [d["by"] for d in record["decisions"] if d["decision"] == decision]
 
 
-def check_hold(claims, name, args, logged_args, reason, need, layer):
+def check_hold(claims, name, args, logged_args, reason, need, layer, fact=None):
     """HOLD the call for people: pending raises HELD [approval:ID] with what it needs; approved lets this one call through and marks it consumed; rejected blocks."""
     fetched_approval = find_or_create_approval(
-        claims, name, args, logged_args, reason, need, layer
+        claims, name, args, logged_args, reason, need, layer, fact
     )
     approval_id = fetched_approval["approval_id"]
     match fetched_approval["status"]:
@@ -570,6 +591,15 @@ def check_hold(claims, name, args, logged_args, reason, need, layer):
                 logged_args,
                 layer,
                 f"{approval_id} rejected by {', '.join(approvers(fetched_approval, 'reject'))}",
+            )
+        case _:
+            log_audit(
+                claims,
+                name,
+                "block",
+                logged_args,
+                layer,
+                f"{approval_id} has status {fetched_approval['status']}; refusing to release",
             )
 
 
@@ -626,8 +656,16 @@ async def check_payment_release(claims, name, args, logged_args):
         "not_user": None,
         "controller_required": False,
     }
+    facts = {"total": payment_row["total_amount"], "currency": currency}
+    items = {}
     for row in payment_row.get("items"):
         valid_from = row.get("account_valid_from")
+        items[row["invoice_id"]] = {
+            "vendor_id": row["vendor_id"],
+            "payee_account_id": row["payee_account_id"],
+            "amount": row["amount"],
+            "currency": row["currency"],
+        }
         if (
             not valid_from
             or (now().date() - date.fromisoformat(valid_from)).days
@@ -635,7 +673,7 @@ async def check_payment_release(claims, name, args, logged_args):
         ):
             need["controller_required"] = True
             reason += f"; payee account changed within {BANK_CHANGE_COOLING} days, so a finance_controller or above must approve"
-
+    facts["items"] = items
     check_hold(
         claims,
         name,
@@ -644,6 +682,7 @@ async def check_payment_release(claims, name, args, logged_args):
         reason,
         need,
         "approval",
+        json.dumps(facts, sort_keys=True),
     )
 
 
@@ -1281,7 +1320,7 @@ async def decide(request: Request):
     logged_args = None
     tool = app_req_obj.get("tool") if app_req_obj else None
     logged_args = app_req_obj.get("args_redacted") if app_req_obj else None
-
+    time_at_check = datetime.now(timezone.utc)
     if not auth_header:
         log_audit(
             {},
@@ -1382,6 +1421,27 @@ async def decide(request: Request):
             )
             return JSONResponse(
                 {"error": f"{approval_id} is not in pending state"}, status_code=409
+            )
+        elif app_req_obj[
+            "status"
+        ] == "pending" and time_at_check >= datetime.fromisoformat(
+            app_req_obj["expires_at"]
+        ):
+            app_req_obj["status"] = "expired"
+            state_store.save_approval(STATE_DB, app_req_obj)
+            log_audit(
+                claims,
+                tool,
+                "expire",
+                logged_args,
+                "approval",
+                f"{app_req_obj['approval_id']} expired at {app_req_obj['expires_at']} without a decision; the agent must ask again",
+            )
+            return JSONResponse(
+                {
+                    "error": f"{app_req_obj['approval_id']} expired at {app_req_obj['expires_at']} without a decision; the agent must ask again"
+                },
+                status_code=409,
             )
         elif caller in approvers(app_req_obj, "approve") or caller in approvers(
             app_req_obj, "reject"

@@ -25,8 +25,11 @@ CREATE TABLE IF NOT EXISTS approvals (
     reason        TEXT,
     need          TEXT NOT NULL,          -- JSON
     status        TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected', 'consumed', 'expired')),
-    call_key      TEXT NOT NULL UNIQUE
+    call_key      TEXT NOT NULL
 );
+-- one OPEN approval per exact call; consumed and expired ones stay as history and the same call may be asked again
+CREATE UNIQUE INDEX IF NOT EXISTS approvals_open_call
+    ON approvals (call_key) WHERE status IN ('pending', 'approved', 'rejected');
 CREATE TABLE IF NOT EXISTS approval_decisions (
     approval_id TEXT NOT NULL REFERENCES approvals(approval_id) ON DELETE CASCADE,
     seq         INTEGER NOT NULL,
@@ -134,7 +137,7 @@ def load_state(conn: sqlite3.Connection) -> dict:
         )
 
     approvals, approvals_by_key = {}, {}
-    cur = conn.execute(f"SELECT {', '.join(FIELDS.values())} FROM approvals")
+    cur = conn.execute(f"SELECT {', '.join(FIELDS.values())} FROM approvals ORDER BY approval_id")  # newest last, so the key index points at it
     for row in cur:
         record = {}
         for field, value in zip(FIELDS, row):
