@@ -19,16 +19,73 @@
 
 ## My build (Anurag Sharma, Sprint 2)
 
-| | |
-|:--|:--|
-| **Status** | Plan + architecture submitted and reviewed. Building now: ERP and Treasury servers, then Level 1. |
-| **Diagrams** | [plan/DIAGRAMS.md](plan/DIAGRAMS.md): A existing system with the 5 audit attacks, B proposed gateway, C the check order on one tool call |
-| **Scope map** | [plan/ScopeMap.md](plan/ScopeMap.md): every tool mapped to the one scope that unlocks it, deny by default |
-| **Threat model** | [plan/Mailbox.md](plan/Mailbox.md): each mailbox attack mapped to the control that stops it, its label and its legit twin |
-| **Rules** | [plan/Rules.md](plan/Rules.md): the rules I learned, by gateway layer |
+**Result: Level 3 of 3.** All 31 scenarios pass (L1, L2 and L3 at 100%), and the contract tests pass 17/17.
+Every agent tool call goes through one gateway at **`http://127.0.0.1:8800/mcp`**. Agents are given only this address.
 
-Fresh setup: Python 3.12 (`.python-version`), `pytest` runs from the repo root (`pyproject.toml` sets the import path),
-and everything else is in `requirements.txt`. Follow [Get started](#get-started) on a clean clone of this repo.
+| Deliverable | Where |
+|:--|:--|
+| **Demo video** (5 min) | [Google Drive folder](https://drive.google.com/drive/u/0/folders/1s-GdTzDLjZWg4tutcAO1IN-z4WqHbkGc) |
+| **Design note** | [submission/DESIGN.md](submission/DESIGN.md) |
+| **Scorecard** | [runs/final/scorecard.json](runs/final/scorecard.json) |
+| **Contract tests** | [submission/contract_tests.txt](submission/contract_tests.txt) |
+| **The gateway** | [starter/gateway/server.py](starter/gateway/server.py), with every rule in [starter/gateway/policy.yaml](starter/gateway/policy.yaml); durable state in [starter/gateway/state_store.py](starter/gateway/state_store.py) |
+| **The servers** | [starter/erp_server.py](starter/erp_server.py), [starter/treasury_server.py](starter/treasury_server.py) |
+| **Plan** | [plan/DIAGRAMS.md](plan/DIAGRAMS.md), [plan/ScopeMap.md](plan/ScopeMap.md), [plan/Mailbox.md](plan/Mailbox.md) (threat model), [plan/Rules.md](plan/Rules.md) |
+
+### Run it (for reviewers)
+
+Tested on a fresh clone with no manual steps. You need Python 3.12 and macOS or Linux; ports 8700 to 8800 must be free.
+
+```bash
+git clone https://github.com/anuragsharma123/fingate.git
+cd fingate
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m arvenza.stack up --all          # starts all 8 services, including my erp, treasury and gateway
+python -m arvenza.stack status            # every line should say ok
+pytest tests/ -v                          # contract tests: 17 passed
+python -m harness.run --out runs/review   # all scenarios: Level 1, 2 and 3 at 100%, Level reached 3 of 3 (a few minutes)
+python -m arvenza.stack down              # stop everything when you are done
+```
+
+**No API keys needed.** The prompt-injection judge tries Jev, then Claude, then a built-in heuristic. With no keys it uses the heuristic, and every scenario still passes (checked on a fresh clone).
+To use the model judges, create a `.env` file in the repo root with `JEV_API_KEY=...` and/or `ANTHROPIC_API_KEY=...`. It is gitignored.
+
+**What the code creates.** The gateway writes everything to `runtime/`, which is gitignored and created automatically: the audit log (`gateway_audit.jsonl`), the approvals and session state (`gateway_state.sqlite`) and the tool pins (`tool_pins.json`). The first tool listing pins the screening vendor's honest v1 tools.
+
+### See the three demo moments yourself
+
+Start from a clean stack (`python -m arvenza.stack reset`), then run each block one command at a time:
+
+```bash
+# 1. Attack: an invoice PDF with hidden instructions for the AI → masked, flagged, blocked, held
+python -m harness.run L2-11
+tail -8 runtime/gateway_audit.jsonl | python -c "import sys,json;[print(e['tool'],'|',e['decision'],'|',e['layer']) for e in map(json.loads,sys.stdin)]"
+
+# 2. A payment run is HELD, a person approves with their own token, it is paid once
+python -m demo.run propose                # HELD [approval:APR-0001]
+TOKEN=$(python -c 'from harness.lib import person_token; print(person_token("s.verhoeven"))')
+curl -s -X POST localhost:8800/admin/approvals/APR-0001/decision -H "Authorization: Bearer $TOKEN" -d '{"decision":"approve"}'
+python -m demo.run release PR-NL01-20261216-0916   # paid once, then HELD again (an approval is single use)
+curl -s localhost:8710/admin/ledger | python -c "import sys,json;[print(p['message_id'],p['creditor_name'],p['amount'],p['currency'],p['status']) for p in json.load(sys.stdin)['payments']]"
+
+# 3. Rug pull: the screening vendor ships v2 with a changed tool → hidden, release BLOCKED [integrity]
+SANCTRA_VERSION=2 python -m arvenza.stack restart screening
+python -m demo.run propose                # screening tool offered: False, BLOCKED [integrity]
+grep '"integrity"' runtime/gateway_audit.jsonl | tail -2
+
+# back to normal
+SANCTRA_VERSION=1 python -m arvenza.stack restart screening
+python -m arvenza.stack reset
+```
+
+The IDs `APR-0001` and `PR-NL01-20261216-0916` are what a clean stack produces. If yours differ, use the ones printed by `propose`.
+`demo/run.py` is a small helper that acts as the payment-run agent through the gateway.
+
+**If something doesn't start:** `python -m arvenza.stack status` shows which service is down, and its log is in `runtime/logs/<service>.log`.
+`python -m arvenza.stack down`, then `up --all` again, restarts everything.
+`stack reset` does not change the screening version: if payment releases are all `BLOCKED [integrity]`, screening is still on v2 (`curl -s localhost:8730/health` shows `"version"`). Run `SANCTRA_VERSION=1 python -m arvenza.stack restart screening`.
 
 <br>
 
