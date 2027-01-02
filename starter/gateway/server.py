@@ -765,7 +765,7 @@ async def check_bank_change(claims, name, args, logged_args):
             "block",
             logged_args,
             "approval",
-            f"call-back person {bank_change_row["callback_verified_by"]} also approved {change_id}",
+            f"call-back person {bank_change_row['callback_verified_by']} also approved {change_id}",
         )
 
     check_hold(
@@ -1426,47 +1426,79 @@ class PolicyMiddleware(Middleware):
         )
         token = get_access_token()
         claims = token.claims if token else {}
-        check_identity(claims, name, token, logged_args)
-        check_acl(claims, name, logged_args)
-        try:
-            current_tool_finger_print = await fetch_definition_from_backend(
-                name.split("_", 1)[0]
-            )
-        except ToolError:
-            log_audit(
-                claims,
-                name,
-                "block",
-                logged_args,
-                "integrity",
-                f"cannot verify the definition of {name}: backend unreachable or tool removed",
-            )
+        inflight_key = None
+        current_run_total = None
+        date_key = None
+        reserved = False
 
-        check_integrity(name, current_tool_finger_print.get(name), claims, logged_args)
-        check_budget(claims, name, logged_args)
-        check_sql(claims, name, args, logged_args)
-        await check_sanctions(claims, name, args, logged_args)
-        await check_payment_release(claims, name, args, logged_args)
-        await check_bank_change(claims, name, args, logged_args)
-        check_egress(claims, name, args, logged_args)
-        inflight_key = await check_invoice_posting(claims, name, args, logged_args)
-        date_key = get_amsterdam_date()
-        current_run_total = await check_daily_limit(claims, name, args, logged_args)
         try:
+            check_identity(claims, name, token, logged_args)
+            check_acl(claims, name, logged_args)
+            check_budget(claims, name, logged_args)
+            try:
+                current_tool_finger_print = await fetch_definition_from_backend(
+                    name.split("_", 1)[0]
+                )
+            except Exception as e:
+                log_audit(
+                    claims,
+                    name,
+                    "block",
+                    logged_args,
+                    "integrity",
+                    f"cannot verify the definition of {name}: backend unreachable or tool removed",
+                )
+
+            check_integrity(
+                name, current_tool_finger_print.get(name), claims, logged_args
+            )
+            check_sql(claims, name, args, logged_args)
+            await check_sanctions(claims, name, args, logged_args)
+            await check_payment_release(claims, name, args, logged_args)
+            await check_bank_change(claims, name, args, logged_args)
+            check_egress(claims, name, args, logged_args)
+            inflight_key = await check_invoice_posting(claims, name, args, logged_args)
+            date_key = get_amsterdam_date()
+            current_run_total = await check_daily_limit(claims, name, args, logged_args)
             if current_run_total:
                 daily_run_total = DAILY_PROPOSED.get(date_key, 0)
                 daily_run_total += current_run_total
                 DAILY_PROPOSED[date_key] = daily_run_total
                 state_store.save_daily(STATE_DB, date_key, daily_run_total)
+                reserved = True
             check_taint(claims, name, args, logged_args)
-            result = await call_next(context)
-        except Exception:
-            if current_run_total:
-                daily_run_total = DAILY_PROPOSED.get(date_key, 0)
-                daily_run_total -= current_run_total
+            try:
+                result = await call_next(context)
+            except ToolError as e:
+                log_audit(claims, name, "error", logged_args, "backend", str(e)[:200])
+                raise
+            if result.is_error:
+                # the backend refused (ALREADY_IN_RUN, DUPLICATE, ...): it comes back as an error result, not an exception
+                text = "\n".join(getattr(b, "text", "") for b in result.content or [])
+                reason = mask_text(text, DLP_KEEP_LAST, DLP_LABELS, [DLP_PATTERN])[:200]
+                log_audit(claims, name, "error", logged_args, "backend", reason)
+                raise ToolError(reason)
+        except ToolError:
+            # a hold or a refusal after the run was reserved (taint, or the treasury said no): give the amount back
+            if reserved:
+                daily_run_total = DAILY_PROPOSED.get(date_key, 0) - current_run_total
                 DAILY_PROPOSED[date_key] = daily_run_total
                 state_store.save_daily(STATE_DB, date_key, daily_run_total)
             raise
+        except Exception as e:
+            if reserved:
+                daily_run_total = DAILY_PROPOSED.get(date_key, 0) - current_run_total
+                DAILY_PROPOSED[date_key] = daily_run_total
+                state_store.save_daily(STATE_DB, date_key, daily_run_total)
+            log_audit(
+                claims,
+                name,
+                "error",
+                logged_args,
+                "gateway",
+                f"{type(e).__name__}: {e}",
+            )
+            raise ToolError("BLOCKED [gateway]: internal error")
         finally:
             if inflight_key:
                 INVOICE_POSTING_IN_FLIGHT.pop(inflight_key, None)
@@ -1728,7 +1760,6 @@ async def decide(request: Request):
             bank_change_row is not None
             and caller == bank_change_row["callback_verified_by"]
         ):
-            
             log_audit(
                 claims,
                 tool,
