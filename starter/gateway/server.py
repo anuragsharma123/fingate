@@ -242,7 +242,8 @@ def mask_text(text_data, keep_last, labels, patterns):
         )
     for label in sorted(labels, key=len, reverse=True):  # longest label first
         pattern = re.compile(
-            rf"((?<![\w/]){re.escape(label)}(?!\w)\s*:?\s*)((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]*)", re.IGNORECASE
+            rf"((?<![\w/]){re.escape(label)}(?!\w)\s*:?\s*)((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]*)",
+            re.IGNORECASE,
         )
         text_data = pattern.sub(
             lambda m: m.group(1) + mask_key(m.group(2), keep_last), text_data
@@ -741,6 +742,32 @@ async def check_bank_change(claims, name, args, logged_args):
         f"bank change {change_id} for {bank_change_row['vendor_id']} needs approval"
     )
     approvers_count = 1
+    new_approval_key = call_approval_key(
+        claims,
+        name,
+        args,
+        "bank_change",
+    )
+    new_approval_id = APPROVALS_BY_KEY.get(new_approval_key)
+    approval_record = None
+    if new_approval_id:
+        approval_record = APPROVALS[new_approval_id]
+
+    if (
+        approval_record
+        and approval_record["status"] == "approved"
+        and bank_change_row["callback_verified_by"]
+        in approvers(approval_record, "approve")
+    ):
+        log_audit(
+            claims,
+            name,
+            "block",
+            logged_args,
+            "approval",
+            f"call-back person {bank_change_row["callback_verified_by"]} also approved {change_id}",
+        )
+
     check_hold(
         claims,
         name,
@@ -752,6 +779,7 @@ async def check_bank_change(claims, name, args, logged_args):
             "amount_eur": None,
             "approvers": approvers_count,
             "not_user": bank_change_row["callback_verified_by"],
+            "change_id": change_id,
             "controller_required": False,
         },
         "bank_change",
@@ -1653,13 +1681,54 @@ async def decide(request: Request):
             )
 
         need = app_req_obj.get("need")
+        need_change_id = need.get("change_id")
         expected_roles = need.get("roles")
         expected_approval_eur = need.get("amount_eur")
 
         actual_roles = claims.get("roles")
         actual_approval_eur = claims.get("approval_limit_eur")
+        bank_change_row = None
+        decision_status = body.get("decision")
+        if need_change_id is not None and decision_status == "approve":
+            try:
+                bank_change_row = await backend_call(
+                    "erp", "get_vendor_bank_change", {"change_id": need_change_id}
+                )
+            except ToolError:
+                log_audit(
+                    claims,
+                    tool,
+                    "deny",
+                    logged_args,
+                    "approval",
+                    f"cannot read bank change {need_change_id}; try again",
+                )
+                return JSONResponse(
+                    {"error": f"cannot read bank change {need_change_id}; try again"},
+                    status_code=503,
+                )
 
-        if need["not_user"] is not None and caller == need["not_user"]:
+        if bank_change_row is not None and not bank_change_row["callback_verified_by"]:
+            log_audit(
+                claims,
+                tool,
+                "deny",
+                logged_args,
+                "approval",
+                f"no call-back recorded on {need_change_id} yet; approve after the call-back",
+            )
+            return JSONResponse(
+                {
+                    "error": f"no call-back recorded on {need_change_id} yet; approve after the call-back"
+                },
+                status_code=409,
+            )
+
+        if (
+            bank_change_row is not None
+            and caller == bank_change_row["callback_verified_by"]
+        ):
+            
             log_audit(
                 claims,
                 tool,
@@ -1715,7 +1784,7 @@ async def decide(request: Request):
             {
                 "by": caller,
                 "roles": actual_roles,
-                "decision": body.get("decision"),
+                "decision": decision_status,
                 "comment": body.get("comment", ""),
                 "at": datetime.now(timezone.utc).isoformat(),
             }
