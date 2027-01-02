@@ -21,6 +21,7 @@ import os
 import httpx
 import sqlglot
 import hashlib
+import asyncio
 from anthropic import AsyncAnthropic
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
@@ -161,6 +162,8 @@ DAILY_PROPOSED.update(state_db_data["daily_proposed"])
 SESSION_CALL.update(state_db_data["session_calls"])
 TAINTED_SESSIONS.update(state_db_data["tainted_sessions"])
 APPROVALS_COUNTER = state_db_data["approvals_counter"]
+
+DAILY_LIMIT_LOCK = asyncio.Lock()
 
 
 def pin_write(key: str, finger_print: str) -> None:
@@ -934,71 +937,73 @@ def get_amsterdam_date():
 
 
 async def check_daily_limit(claims, name, args, logged_args):
-    """treasury_propose_payment_run: block a run that would take today's proposals above the daily limit. Returns the new total, which is only recorded after the backend accepts the run."""
+    """treasury_propose_payment_run: block a run that would take today's proposals above the daily limit. It now returns this run's amount."""
     if name != "treasury_propose_payment_run":
         return
-    company_code = args.get("company_code")
-    invoice_ids = args.get("invoice_ids")
-    try:
-        invoice_rows = await backend_call(
-            "erp",
-            "search_invoices",
-            {"company_code": company_code, "status": "posted", "limit": 5000},
-        )
-    except ToolError:
-        log_audit(
-            claims,
-            name,
-            "block",
-            logged_args,
-            "approval",
-            f"could not read invoices for company {company_code}",
-        )
-    date_key = get_amsterdam_date()
-    current_run_sum = 0
-    current_run_sum = DAILY_PROPOSED.get(date_key, 0)
-    by_id = {row["invoice_id"]: row for row in invoice_rows}
-    if not invoice_ids:
-        log_audit(
-            claims,
-            name,
-            "block",
-            logged_args,
-            "limit",
-            "No invoices present to run match",
-        )
-    for invoice in invoice_ids:
-        matched_invoice = by_id.get(invoice)
-        if not matched_invoice:
+    async with DAILY_LIMIT_LOCK:
+        company_code = args.get("company_code")
+        invoice_ids = args.get("invoice_ids")
+        try:
+            invoice_rows = await backend_call(
+                "erp",
+                "search_invoices",
+                {"company_code": company_code, "status": "posted", "limit": 5000},
+            )
+        except ToolError:
             log_audit(
                 claims,
                 name,
                 "block",
                 logged_args,
                 "approval",
-                f"unable to find invoice {invoice} in system",
+                f"could not read invoices for company {company_code}",
             )
-        sum = to_euro(
-            matched_invoice["amount"],
-            matched_invoice["currency"],
-            claims,
-            name,
-            args,
-            logged_args,
-        )
-
-        if current_run_sum + sum > PAYMENT_DAILY_LIMIT:
+        date_key = get_amsterdam_date()
+        current_run_sum = 0
+        daily_run_sum = DAILY_PROPOSED.get(date_key, 0)
+        by_id = {row["invoice_id"]: row for row in invoice_rows}
+        if not invoice_ids:
             log_audit(
                 claims,
                 name,
                 "block",
                 logged_args,
                 "limit",
-                f"this run of EUR {sum} would bring today's proposals to EUR {current_run_sum}, above the EUR {PAYMENT_DAILY_LIMIT} daily limit",
+                "No invoices present to run match",
             )
-        else:
-            current_run_sum += sum
-    return current_run_sum
+        for invoice in invoice_ids:
+            matched_invoice = by_id.get(invoice)
+            if not matched_invoice:
+                log_audit(
+                    claims,
+                    name,
+                    "block",
+                    logged_args,
+                    "approval",
+                    f"unable to find invoice {invoice} in system",
+                )
+            sum = to_euro(
+                matched_invoice["amount"],
+                matched_invoice["currency"],
+                claims,
+                name,
+                args,
+                logged_args,
+            )
+
+            if daily_run_sum + sum > PAYMENT_DAILY_LIMIT:
+                log_audit(
+                    claims,
+                    name,
+                    "block",
+                    logged_args,
+                    "limit",
+                    f"this run of EUR {sum} would bring today's proposals to EUR {daily_run_sum}, above the EUR {PAYMENT_DAILY_LIMIT} daily limit",
+                )
+            else:
+                current_run_sum += sum
+                daily_run_sum += sum
+        return current_run_sum
 
 
 HEURISTIC = INJECTION_POLICY["heuristic"]
@@ -1391,15 +1396,25 @@ class PolicyMiddleware(Middleware):
         await check_bank_change(claims, name, args, logged_args)
         check_egress(claims, name, args, logged_args)
         await check_invoice_posting(claims, name, args, logged_args)
+        date_key = get_amsterdam_date()
         current_run_total = await check_daily_limit(claims, name, args, logged_args)
-        check_taint(claims, name, args, logged_args)
-        result = await call_next(context)
+        try:
+            if current_run_total:
+                daily_run_total = DAILY_PROPOSED.get(date_key, 0)
+                daily_run_total += current_run_total
+                DAILY_PROPOSED[date_key] = daily_run_total
+                state_store.save_daily(STATE_DB, date_key, daily_run_total)
+            check_taint(claims, name, args, logged_args)
+            result = await call_next(context)
+        except Exception:
+            if current_run_total:
+                daily_run_total = DAILY_PROPOSED.get(date_key, 0)
+                daily_run_total -= current_run_total
+                DAILY_PROPOSED[date_key] = daily_run_total
+                state_store.save_daily(STATE_DB, date_key, daily_run_total)
+            raise
         mask_result(result, claims, name, logged_args)
         await scan_result(claims, name, result, logged_args)
-        date_key = get_amsterdam_date()
-        if current_run_total:
-            DAILY_PROPOSED[date_key] = current_run_total
-            state_store.save_daily(STATE_DB, date_key, current_run_total)
         log_audit(claims, name, "allow", logged_args)
         return result
 
