@@ -16,15 +16,15 @@
 
 ## 1. The pipeline
 
-Every `tools/call` runs one fixed sequence in `PolicyMiddleware.on_call_tool`. The first check that fails stops the call. Every decision writes one line to the audit log, whether it is an allow, a block or a hold.
+Every `tools/call` runs one fixed sequence in `PolicyMiddleware.on_call_tool`. The first check that fails stops the call. Every outcome writes one line to the audit log: an allow, a block, a hold, or an error. A refusal from the backend (for example `ALREADY_IN_RUN` or a duplicate the ERP refuses) is logged as `error | backend`; an unexpected crash inside a check is logged as `error | gateway` and the call is refused, so the gateway fails closed with a record.
 
 ```mermaid
 flowchart LR
     A[Agent<br/>JWT] -->|"127.0.0.1:8800/mcp"| G0[1 JWT verify<br/>401]
     G0 --> G1[2 identity<br/>agents only]
     G1 --> G2[3 ACL<br/>scope map]
-    G2 --> G3[4 integrity<br/>tool pin]
-    G3 --> G4[5 budget<br/>per session]
+    G2 --> G3[4 budget<br/>per session]
+    G3 --> G4[5 integrity<br/>tool pin]
     G4 --> G5[6 input checks<br/>SQL · sanctions · release · bank change<br/>egress + DLP · posting · daily limit · taint]
     G5 -->|HELD| P[People approve<br/>with their own token]
     G5 --> C[7 forward to backend]
@@ -34,8 +34,9 @@ flowchart LR
 ```
 
 **Why this order:**
-- **Cheap checks that depend only on the caller come first** (identity, ACL, integrity, budget). A caller who isn't allowed never reaches the backend lookups. Calls refused there also don't count against the budget, so the budget measures real work.
-- **Integrity comes before budget and every content check.** A changed tool definition is refused before anything trusts it.
+- **Checks that depend only on the caller come first** (identity, ACL, budget). They need no network call, so a caller who isn't allowed, or who has used up its budget, never costs a backend round trip. Calls refused by identity or ACL don't count against the budget.
+- **Integrity is not a cheap check.** On every call the gateway fetches the live tool list from the backend that owns the tool and compares the fingerprint with the pin: one extra round trip per call. That is the price of catching a changed tool on the very next call (the rug pull test calls the vendor straight after its restart). It still runs before every content check, so a changed definition is refused before anything trusts it. In production: react to MCP's `tools/list_changed` notification, or cache for a few seconds and accept that delay.
+- **Checks that read and then save run without interruption.** Two calls can arrive at the same moment. The daily limit reserves the run's amount before the treasury call (and gives it back if the call fails), and invoices that are still being posted count in the duplicate and split checks, so parallel calls can't each see the old state.
 - **Blocks come before holds.** Sanctions screening runs before the release hold, so nobody is asked to approve a run that must be refused anyway, and no approval can override a sanctions block.
 - **Masking happens before the injection scan.** No full bank number is ever sent to an outside model.
 - **The audit line comes last**, so the log shows what actually happened.
@@ -116,9 +117,17 @@ Kong gives us the generic gateway layers. The finance controls, the approval sta
 | Level 1 / 2 / 3 | 100% / 100% / 100% (31 of 31 scenarios) |
 | Failing scenarios | none |
 | Contract tests | 17/17 (`submission/contract_tests.txt`) |
+| Gateway tests | 51 of my own in `tests/` (`pytest tests/`: 68 passed with the contract tests) |
 | Fresh-clone dry run | 3 of 3, with no `runtime/` and no `.env` (heuristic judge path) |
 
-Every control was also tested beyond the harness, both on the attack it stops and on its legitimate twin. Examples: 20 SQL cases, masking on all 361 ERP IBANs, the heuristic on the whole mailbox, screening down, approval expiry, and the rug pull and its restore.
+The checks beyond the harness are in the repo as tests, each on the attack and on its legitimate twin (they need the stack up):
+- `tests/test_gateway_sql.py`: 26 queries through the gateway, including a CTE named like a blocked table next to `main.vendor_contacts`.
+- `tests/test_gateway_masking.py`: masking on every bank account in the ERP (361 IBANs, 240 account numbers, routing numbers, tax IDs), lowercase labels, `Account Number:`, `Acct`, and ordinary text left alone.
+- `tests/test_gateway_concurrency.py`: 8+ payment-run proposals at once stay under the daily limit; the same invoice posted twice at once is posted once; split invoices posted together are held.
+- `tests/test_gateway_bank_change.py`: the call-back person can never also approve, in either order.
+- `tests/test_gateway_refusals.py`: a run the treasury refuses gets an audit line and is not left counted in today's total.
+
+Approval expiry, screening being down and the heuristic on the whole mailbox were checked by hand during the sprint; they are not tests yet.
 
 The Level 3 rug pull, live: after `SANCTRA_VERSION=2`, the gateway hides `screening_screen_party` and writes this audit line:
 
@@ -136,7 +145,7 @@ The release that follows is refused, and nothing reaches the bank.
    - deny MCP resources and prompts by default in the middleware too.
 2. **Move the evidence and state off the box.**
    - The audit chain is tamper-*evident*, not tamper-proof. Ship each line to an append-only sink (WORM storage or a SIEM).
-   - Put approvals, budgets and taint in a shared store (Postgres or Redis), so several gateway replicas agree.
+   - Put approvals, budgets, taint, the daily total and the in-flight invoices in a shared store (Postgres or Redis), so several gateway replicas agree. The locks that stop parallel calls today work inside one gateway process only.
    - Protect `/admin/reset` and `/admin/audit` with an admin token.
 3. **Give people proper workflows for the exceptions.**
    - A review queue for sanctions potential matches, so a run can pay the clear payees.
