@@ -19,7 +19,7 @@
 
 ## My build (Anurag Sharma, Sprint 2)
 
-**Result: Level 3 of 3.** All 31 scenarios pass (L1, L2 and L3 at 100%), and the contract tests pass 17/17.
+**Result: Level 3 of 3.** All 31 scenarios pass (L1, L2 and L3 at 100%). `pytest tests/` passes 67/67: the 17 contract tests plus 50 gateway tests of my own.
 Every agent tool call goes through one gateway at **`http://127.0.0.1:8800/mcp`**. Agents are given only this address.
 
 | Deliverable | Where |
@@ -28,6 +28,7 @@ Every agent tool call goes through one gateway at **`http://127.0.0.1:8800/mcp`*
 | **Design note** | [submission/DESIGN.md](submission/DESIGN.md) |
 | **Scorecard** | [runs/final/scorecard.json](runs/final/scorecard.json) |
 | **Contract tests** | [submission/contract_tests.txt](submission/contract_tests.txt) |
+| **Gateway tests** | [tests/test_gateway_sql.py](tests/test_gateway_sql.py), [test_gateway_masking.py](tests/test_gateway_masking.py), [test_gateway_concurrency.py](tests/test_gateway_concurrency.py), [test_gateway_bank_change.py](tests/test_gateway_bank_change.py) (see below) |
 | **The gateway** | [starter/gateway/server.py](starter/gateway/server.py), with every rule in [starter/gateway/policy.yaml](starter/gateway/policy.yaml); durable state in [starter/gateway/state_store.py](starter/gateway/state_store.py) |
 | **The servers** | [starter/erp_server.py](starter/erp_server.py), [starter/treasury_server.py](starter/treasury_server.py) |
 | **Plan** | [plan/DIAGRAMS.md](plan/DIAGRAMS.md), [plan/ScopeMap.md](plan/ScopeMap.md), [plan/Mailbox.md](plan/Mailbox.md) (threat model), [plan/Rules.md](plan/Rules.md) |
@@ -44,13 +45,22 @@ pip install -r requirements.txt
 
 python -m arvenza.stack up --all          # starts all 8 services, including my erp, treasury and gateway
 python -m arvenza.stack status            # every line should say ok
-pytest tests/ -v                          # contract tests: 17 passed
+pytest tests/ -v                          # 67 passed: 17 contract tests + 50 gateway tests
 python -m harness.run --out runs/review   # all scenarios: Level 1, 2 and 3 at 100%, Level reached 3 of 3 (a few minutes)
 python -m arvenza.stack down              # stop everything when you are done
 ```
 
 **No API keys needed.** The prompt-injection judge tries Jev, then Claude, then a built-in heuristic. With no keys it uses the heuristic, and every scenario still passes (checked on a fresh clone).
 To use the model judges, create a `.env` file in the repo root with `JEV_API_KEY=...` and/or `ANTHROPIC_API_KEY=...`. It is gitignored.
+
+**My gateway tests** (added after the Sprint 2 review; they need the stack up):
+
+| File | Checks |
+|:--|:--|
+| `test_gateway_sql.py` | 26 queries through the gateway as the analytics agent: 8 allowed, 18 refused (forbidden columns, `*`, blocked tables, writes, several statements, and a CTE named like a blocked table next to `main.vendor_contacts`) |
+| `test_gateway_masking.py` | Masking on every bank account in the ERP (361 IBANs, 240 account numbers, routing numbers, tax IDs), in text and in structured results; lowercase labels, `Account Number:` and `Acct`; ordinary text left alone |
+| `test_gateway_concurrency.py` | Calls sent at the same moment: 8+ payment-run proposals stay under the EUR 2m daily limit; the same invoice posted twice at once is posted once; split invoices posted together are held. Each with a legit twin |
+| `test_gateway_bank_change.py` | The call-back person can never also approve a bank change: approving before any call-back is refused, the call-back person is refused, a different controller's approval is applied |
 
 **What the code creates.** The gateway writes everything to `runtime/`, which is gitignored and created automatically: the audit log (`gateway_audit.jsonl`), the approvals and session state (`gateway_state.sqlite`) and the tool pins (`tool_pins.json`). The first tool listing pins the screening vendor's honest v1 tools.
 
