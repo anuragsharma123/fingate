@@ -63,25 +63,28 @@ def test_vendor_tax_ids_in_structured_results_are_masked():
         assert data["tax_id"] != v["tax_id"] and data["tax_id"].endswith(v["tax_id"][-KEEP:]), data
 
 
-def test_ordinary_text_is_left_alone():
-    text = "PO 4500101587, invoice INV-2650188, account_id BA500195, amount 19,040.00 EUR"
+@pytest.mark.parametrize("text", [
+    "PO 4500101587, invoice INV-2650188, account_id BA500195, amount 19,040.00 EUR",
+    "Accounts Payable, ein Lieferant aus Utrecht",
+    # lowercase words must not look like an IBAN: only labels ignore case, the IBAN pattern must not
+    "please check order ab12 from your last mail",
+    "Room B2 level 4, see ticket pk77 once more then call",
+])
+def test_ordinary_text_is_left_alone(text):
     assert mask(text) == text
 
 
-# Gaps the mentor found (not fixed yet). strict=True: when a fix lands these start passing and pytest says so; then drop the marker.
-@pytest.mark.xfail(strict=True, reason="labels are matched case-sensitively")
+# Gaps the mentor found in review: lowercase labels, an extra word after the label, short forms.
 def test_lowercase_label_is_masked():
     number = NUMBERS[0][0]
     assert_hidden(mask(f"account no {number}"), number)
 
 
-@pytest.mark.xfail(strict=True, reason="a word between the label and the number (Account Number: ...) stops the match")
 def test_label_with_extra_word_is_masked():
     number = NUMBERS[0][0]
     assert_hidden(mask(f"Account Number: {number}"), number)
 
 
-@pytest.mark.xfail(strict=True, reason="short forms such as Acct are not in the label list")
 def test_short_label_acct_is_masked():
     number = NUMBERS[0][0]
     assert_hidden(mask(f"Acct {number}"), number)

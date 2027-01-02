@@ -242,7 +242,7 @@ def mask_text(text_data, keep_last, labels, patterns):
         )
     for label in sorted(labels, key=len, reverse=True):  # longest label first
         pattern = re.compile(
-            rf"((?<![\w/]){re.escape(label)}(?!\w)\s*:?\s*)((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]*)",
+            rf"((?<![\w/]){re.escape(label)}(?!\w)\s*:?\s*)((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]*)", re.IGNORECASE
         )
         text_data = pattern.sub(
             lambda m: m.group(1) + mask_key(m.group(2), keep_last), text_data
