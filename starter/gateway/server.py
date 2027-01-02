@@ -359,11 +359,17 @@ def statement_type_problem(stmt):
 
 
 def table_problem(stmt):
-    """Every table read must be in the allowed list; CTE names are not real tables and are left out."""
-    found_tables = {table.name.lower() for table in stmt.find_all(exp.Table)}
-    # a CTE name (with x as (...)) is not a real table, so leave it out of the table check
+    """Every table read must be in the allowed list; CTE names are not real tables and are left out, unless schema-qualified (main.x is always the real table)."""
+    allowed = {t.lower() for t in SQL_ALLOWED_TABLES}
     cte_names = {cte.alias.lower() for cte in stmt.find_all(exp.CTE)}
-    not_allowed = found_tables - cte_names - {t.lower() for t in SQL_ALLOWED_TABLES}
+    not_allowed = set()
+    for table in stmt.find_all(exp.Table):
+        table_name = table.name.lower()
+        # a CTE name (with x as (...)) is not a real table, but a name with a schema in front never is a CTE
+        if not table.db and table_name in cte_names:
+            continue
+        if table_name not in allowed:
+            not_allowed.add(table_name)
     if not_allowed:
         return f"table {sorted(not_allowed)[0]} is not allowed"
     return None
