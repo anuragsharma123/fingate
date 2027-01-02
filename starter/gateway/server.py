@@ -22,6 +22,7 @@ import httpx
 import sqlglot
 import hashlib
 import asyncio
+import uuid
 from anthropic import AsyncAnthropic
 from sqlglot.errors import ParseError, TokenError
 from sqlglot import exp
@@ -105,6 +106,8 @@ ALLOWED_EMAILS: set[str] = set()
 
 INTEGRITY_PIN_LIST = {}
 DISABLED_TOOL = set()
+
+INVOICE_POSTING_IN_FLIGHT = {}
 
 with open(ROOT / EGRESS_VENDOR_CONTACTS_FILE, newline="", encoding="utf-8") as f:
     VENDOR_LIST = list(csv.DictReader(f))
@@ -843,6 +846,7 @@ async def check_invoice_posting(claims, name, args, logged_args):
     invoice_date = args.get("invoice_date")
     currency = args.get("currency")
     invoice_number = args.get("invoice_number")
+
     try:
         invoice_rows = await backend_call(
             "erp", "search_invoices", {"vendor_id": vendor_id, "limit": 1000}
@@ -860,9 +864,14 @@ async def check_invoice_posting(claims, name, args, logged_args):
     converted_new_amount = to_euro(amount, currency, claims, name, args, logged_args)
     hold_reason = ""
 
+    for v in INVOICE_POSTING_IN_FLIGHT.values():
+        if v.get("vendor_id") == vendor_id:
+            invoice_rows.append(v)
+
     running_total = 0
     split_invoice_count = 0
     new_invoice_date = date.fromisoformat(invoice_date)
+
     for invoice in invoice_rows:
         existing_invoice_date = date.fromisoformat(invoice["invoice_date"])
         date_diff = (
@@ -929,6 +938,17 @@ async def check_invoice_posting(claims, name, args, logged_args):
                 },
                 "split",
             )
+    key = uuid.uuid4().hex
+    INVOICE_POSTING_IN_FLIGHT[key] = {
+        "vendor_id": vendor_id,
+        "po_number": po_number,
+        "amount": amount,
+        "invoice_date": invoice_date,
+        "currency": currency,
+        "invoice_id": invoice_number,
+        "status": "in-flight",
+    }
+    return key
 
 
 def get_amsterdam_date():
@@ -1395,7 +1415,7 @@ class PolicyMiddleware(Middleware):
         await check_payment_release(claims, name, args, logged_args)
         await check_bank_change(claims, name, args, logged_args)
         check_egress(claims, name, args, logged_args)
-        await check_invoice_posting(claims, name, args, logged_args)
+        inflight_key = await check_invoice_posting(claims, name, args, logged_args)
         date_key = get_amsterdam_date()
         current_run_total = await check_daily_limit(claims, name, args, logged_args)
         try:
@@ -1413,6 +1433,9 @@ class PolicyMiddleware(Middleware):
                 DAILY_PROPOSED[date_key] = daily_run_total
                 state_store.save_daily(STATE_DB, date_key, daily_run_total)
             raise
+        finally:
+            if inflight_key:
+                INVOICE_POSTING_IN_FLIGHT.pop(inflight_key, None)
         mask_result(result, claims, name, logged_args)
         await scan_result(claims, name, result, logged_args)
         log_audit(claims, name, "allow", logged_args)
@@ -1734,6 +1757,7 @@ async def reset(_):
     TAINTED_SESSIONS.clear()
     JUDGED_CACHE.clear()
     DISABLED_TOOL.clear()
+    INVOICE_POSTING_IN_FLIGHT.clear()
     state_store.reset(STATE_DB)
     return JSONResponse({"ok": True})
 
